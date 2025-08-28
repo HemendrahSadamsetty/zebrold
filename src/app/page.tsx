@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import FeatureGenerator from '@/components/feature-generator';
-import { Bot, Cpu, ShieldCheck } from 'lucide-react';
+import { Users, ShieldCheck, Target } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -19,8 +19,8 @@ export default function Home() {
                   Zebrold OS: The Future is Intelligent
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Experience a revolutionary operating system where every application is infused with powerful, intuitive
-                  AI. Zebrold OS anticipates your needs and streamlines your workflow like never before.
+                  Zebrold OS is a future-forward software that analyzes human integration with the most complex defense
+                  analytics, creating a seamless and secure operational environment.
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -36,7 +36,7 @@ export default function Home() {
             </div>
             <Image
               src="https://picsum.photos/600/600"
-              data-ai-hint="abstract technology"
+              data-ai-hint="software mobile"
               alt="Abstract representation of Zebrold OS AI core"
               width={600}
               height={600}
@@ -54,7 +54,7 @@ export default function Home() {
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">Core AI Capabilities</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                 Zebrold OS is built from the ground up with AI at its core, enabling a new class of intelligent
-                applications.
+                applications for defense analytics.
               </p>
             </div>
           </div>
@@ -62,25 +62,25 @@ export default function Home() {
             <div className="grid gap-2 text-center">
               <div className="mb-4 flex items-center justify-center">
                 <div className="rounded-full bg-primary/10 p-4">
-                  <Bot className="h-8 w-8 text-primary" />
+                  <Users className="h-8 w-8 text-primary" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold">Neural Sandbox</h3>
+              <h3 className="text-xl font-bold">Human-in-the-Loop Analytics</h3>
               <p className="text-sm text-muted-foreground">
-                Safely run and test experimental AI models in an isolated environment with real-time performance
-                feedback.
+                Integrates human intuition with complex defense analytics, allowing for real-time collaboration between
+                operator and AI.
               </p>
             </div>
             <div className="grid gap-2 text-center">
               <div className="mb-4 flex items-center justify-center">
                 <div className="rounded-full bg-primary/10 p-4">
-                  <Cpu className="h-8 w-8 text-primary" />
+                  <Target className="h-8 w-8 text-primary" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold">Predictive Resource Allocation</h3>
+              <h3 className="text-xl font-bold">Cognitive Threat Analysis</h3>
               <p className="text-sm text-muted-foreground">
-                The OS intelligently allocates CPU, memory, and GPU resources based on anticipated workload, ensuring
-                peak performance.
+                Analyzes vast datasets to predict and neutralize complex threats before they materialize, enhancing
+                strategic defense capabilities.
               </p>
             </div>
             <div className="grid gap-2 text-center">
@@ -89,10 +89,10 @@ export default function Home() {
                   <ShieldCheck className="h-8 w-8 text-primary" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold">Cognitive Security Shield</h3>
+              <h3 className="text-xl font-bold">Adaptive Defense Matrix</h3>
               <p className="text-sm text-muted-foreground">
-                Proactive threat detection that learns and adapts to new security vectors, protecting your system before
-                attacks happen.
+                A dynamic security framework that evolves with new data, ensuring robust protection against emerging
+                threats.
               </p>
             </div>
           </div>
