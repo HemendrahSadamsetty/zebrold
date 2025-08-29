@@ -418,6 +418,24 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="w-full bg-secondary py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-6">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
+              Ready to Experience the Future?
+            </h2>
+            <p className="max-w-[600px] text-muted-foreground">
+              Download ZebroldOS today and transform how you interact with technology.
+            </p>
+            <Button size="lg" asChild>
+              <a href="/#download">
+                <Download className="mr-2 h-5 w-5" />
+                Download Now
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
