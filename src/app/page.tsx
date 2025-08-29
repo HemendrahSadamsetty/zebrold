@@ -1,6 +1,21 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit, Download, Eye, MessageSquare, Search, Shield, Sparkles, Zap } from 'lucide-react';
+import {
+  BrainCircuit,
+  Download,
+  Eye,
+  MessageSquare,
+  Search,
+  Shield,
+  Zap,
+  Sparkles,
+  Mic,
+  FileText,
+  Image,
+  Code,
+  BarChart,
+  Workflow,
+} from 'lucide-react';
 
 const features = [
   {
@@ -32,6 +47,69 @@ const features = [
     icon: <Zap className="h-10 w-10 text-primary" />,
     title: 'Performance AI',
     description: 'Dynamic resource allocation and predictive performance optimization for a faster experience.',
+  },
+];
+
+const detailedFeatures = [
+  {
+    icon: <Mic className="h-8 w-8 text-primary" />,
+    title: 'Voice & Language',
+    items: [
+      'Natural voice commands in 50+ languages',
+      'Real-time speech-to-text conversion',
+      'AI-powered language translation',
+      'Voice-controlled system operations',
+    ],
+  },
+  {
+    icon: <FileText className="h-8 w-8 text-primary" />,
+    title: 'Document Intelligence',
+    items: [
+      'Automatic document summarization',
+      'Content generation and editing',
+      'Smart file organization',
+      'Context-aware document search',
+    ],
+  },
+  {
+    icon: <Image className="h-8 w-8 text-primary" />,
+    title: 'Visual AI',
+    items: [
+      'Image recognition and tagging',
+      'Real-time object detection',
+      'AI-powered photo editing',
+      'Visual content generation',
+    ],
+  },
+  {
+    icon: <Code className="h-8 w-8 text-primary" />,
+    title: 'Development Tools',
+    items: [
+      'AI code completion and suggestions',
+      'Automated debugging assistance',
+      'Intelligent refactoring tools',
+      'Natural language to code conversion',
+    ],
+  },
+  {
+    icon: <BarChart className="h-8 w-8 text-primary" />,
+    title: 'Analytics & Insights',
+    items: [
+      'Predictive system analytics',
+      'Usage pattern recognition',
+      'Performance optimization suggestions',
+      'Intelligent resource management',
+    ],
+  },
+  {
+    icon: <Workflow className="h-8 w-8 text-primary" />,
+    title: 'Smart Automation',
+    items: [
+      'Workflow automation creation',
+      'Task scheduling and management',
+      'Intelligent notifications',
+      'Cross-application integration',
+    ],
   },
 ];
 
@@ -92,7 +170,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="ai-capabilities" className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
+      <section
+        id="ai-capabilities"
+        className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32"
+      >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
@@ -112,6 +193,30 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {detailedFeatures.map((feature) => (
+              <Card key={feature.title} className="text-left">
+                <CardHeader className="flex-row items-center gap-4">
+                  {feature.icon}
+                  <CardTitle>{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-muted-foreground">
+                    {feature.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}
