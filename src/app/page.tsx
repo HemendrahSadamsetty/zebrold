@@ -133,8 +133,8 @@ export default function Home() {
               <span className="text-primary">ZebroldOS</span>
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
-              Experience the world's most advanced AI-integrated operating system. Built with cutting-edge technology
-              to revolutionize how you interact with your computer.
+              ZebroldOS is a future-forward operating system that redefines human-computer interaction by leveraging
+              advanced AI to analyze complex defense analytics and streamline user integration.
             </p>
             <div className="flex flex-col gap-4 min-[400px]:flex-row">
               <Button size="lg">
@@ -199,6 +199,25 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-sm font-medium text-primary">
+              <BrainCircuit className="h-4 w-4" />
+              Advanced AI Capabilities
+            </span>
+            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+              Everything Powered by AI
+            </h2>
+            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+              ZebroldOS doesn't just use AI - it's built from the ground up to be an intelligent, learning, and
+              adaptive operating system that grows with you.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
