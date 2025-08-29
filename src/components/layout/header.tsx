@@ -19,7 +19,7 @@ export default function Header() {
             Features
           </Link>
           <Link
-            href="#"
+            href="/ai-capabilities"
             className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             prefetch={false}
           >
