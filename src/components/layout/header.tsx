@@ -1,37 +1,44 @@
 import Link from 'next/link';
-import { Bot } from 'lucide-react';
+import { BrainCircuit, Download } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 h-14 w-full border-b bg-card/80 px-4 backdrop-blur-sm lg:px-6">
-      <div className="flex h-full items-center">
+    <header className="sticky top-0 z-50 h-14 w-full border-b border-border/40 bg-background/95 px-4 backdrop-blur-sm lg:px-6">
+      <div className="container mx-auto flex h-full items-center">
         <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
-          <Bot className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg text-foreground">Zebrold OS</span>
+          <BrainCircuit className="h-6 w-6 text-primary" />
+          <span className="font-bold text-lg text-foreground">ZebroldOS</span>
         </Link>
-        <nav className="ml-auto flex gap-4 sm:gap-6">
+        <nav className="ml-10 hidden items-center gap-6 md:flex">
           <Link
-            href="#features"
-            className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+            href="#"
+            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             prefetch={false}
           >
             Features
           </Link>
           <Link
-            href="#generator"
-            className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+            href="#"
+            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             prefetch={false}
           >
-            AI Generator
+            AI Capabilities
           </Link>
           <Link
             href="#"
-            className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             prefetch={false}
           >
-            Documentation
+            About
           </Link>
         </nav>
+        <div className="ml-auto">
+          <Button>
+            <Download className="mr-2" />
+            Download
+          </Button>
+        </div>
       </div>
     </header>
   );

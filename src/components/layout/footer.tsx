@@ -1,9 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="flex w-full shrink-0 flex-col items-center gap-2 border-t bg-card px-4 py-6 sm:flex-row md:px-6">
-      <p className="text-xs text-muted-foreground">&copy; 2024 Zebrold OS. All rights reserved.</p>
-      <div className="sm:ml-auto">
-        <p className="text-xs text-muted-foreground">This is a product created by Hemendrah Kumar.</p>
+    <footer className="w-full border-t bg-transparent px-4 py-6 md:px-6">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-2 sm:flex-row">
+        <p className="text-xs text-muted-foreground">&copy; 2024 ZebroldOS. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">A product by Hemendrah Kumar.</p>
       </div>
     </footer>
   );
