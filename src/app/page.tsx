@@ -21,6 +21,11 @@ import {
   Linkedin,
   Mail,
   User,
+  Monitor,
+  Smartphone,
+  Server,
+  Star,
+  CheckCircle,
 } from 'lucide-react';
 
 const features = [
@@ -119,6 +124,37 @@ const detailedFeatures = [
   },
 ];
 
+const platforms = [
+  {
+    icon: <Monitor className="h-8 w-8 text-primary" />,
+    name: 'ZebroldOS Desktop',
+    version: 'v2.1.0',
+    size: '4.2GB',
+  },
+  {
+    icon: <Smartphone className="h-8 w-8 text-primary" />,
+    name: 'ZebroldOS Mobile',
+    version: 'v2.1.0',
+    size: '1.8GB',
+  },
+  {
+    icon: <Server className="h-8 w-8 text-primary" />,
+    name: 'ZebroldOS Server',
+    version: 'v2.1.0',
+    size: '2.9GB',
+  },
+];
+
+const systemRequirements = [
+  '8GB RAM minimum (16GB recommended)',
+  '50GB available storage',
+  'Intel Core i5 or AMD Ryzen 5 processor',
+  'DirectX 12 compatible graphics',
+  'Internet connection for AI features',
+];
+
+const includedFeatures = ['Full AI Assistant', 'Smart Automation', 'Voice Control', 'Regular Updates'];
+
 export default function Home() {
   return (
     <div
@@ -143,9 +179,11 @@ export default function Home() {
               advanced AI to analyze complex defense analytics and streamline user integration.
             </p>
             <div className="flex flex-col gap-4 min-[400px]:flex-row">
-              <Button size="lg">
-                <Download className="mr-2 h-5 w-5" />
-                Download ZebroldOS
+              <Button size="lg" asChild>
+                <a href="/#download">
+                  <Download className="mr-2 h-5 w-5" />
+                  Download ZebroldOS
+                </a>
               </Button>
               <Button size="lg" variant="outline">
                 Learn More
@@ -312,6 +350,71 @@ export default function Home() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" className="w-full bg-background py-12 md:py-24 lg:py-32">
+        <div className="container grid gap-12 px-4 md:px-6 lg:grid-cols-2">
+          <div className="flex flex-col gap-6">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Choose Your Platform</h2>
+            <div className="flex flex-col gap-4">
+              {platforms.map((platform) => (
+                <Card key={platform.name}>
+                  <CardContent className="flex items-center justify-between p-6">
+                    <div className="flex items-center gap-4">
+                      {platform.icon}
+                      <div>
+                        <p className="font-bold">{platform.name}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {platform.version} &bull; {platform.size}
+                        </p>
+                      </div>
+                    </div>
+                    <Button variant="outline">
+                      <Download className="mr-2 h-4 w-4" />
+                      Download
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <Card className="bg-secondary/50">
+              <CardContent className="flex items-start gap-4 p-6">
+                <Star className="h-6 w-6 text-yellow-400" />
+                <div>
+                  <h3 className="font-bold">Free Beta Access</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Get early access to ZebroldOS during our beta period. No cost, full features, with regular updates
+                    and direct feedback to our development team.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="flex flex-col gap-8">
+            <div>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">System Requirements</h2>
+              <ul className="mt-6 space-y-3">
+                {systemRequirements.map((req) => (
+                  <li key={req} className="flex items-center gap-3">
+                    <CheckCircle className="h-5 w-5 text-green-400" />
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-4">
+              <h3 className="font-headline text-2xl font-bold">What's Included:</h3>
+              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+                {includedFeatures.map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <CheckCircle className="h-5 w-5 text-green-400" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

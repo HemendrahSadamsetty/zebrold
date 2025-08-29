@@ -34,9 +34,11 @@ export default function Header() {
           </Link>
         </nav>
         <div className="ml-auto">
-          <Button>
-            <Download className="mr-2" />
-            Download
+          <Button asChild>
+            <Link href="/#download">
+              <Download className="mr-2" />
+              Download
+            </Link>
           </Button>
         </div>
       </div>
