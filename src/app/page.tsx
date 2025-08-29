@@ -15,6 +15,12 @@ import {
   Code,
   BarChart,
   Workflow,
+  Lightbulb,
+  Cpu,
+  Bookmark,
+  Linkedin,
+  Mail,
+  User,
 } from 'lucide-react';
 
 const features = [
@@ -239,6 +245,73 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="w-full bg-background py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-6">
+            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+              Built by Hemendrah Kumar
+            </h2>
+            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+              Visionary developer and AI researcher dedicated to creating the future of computing.
+            </p>
+            <Card className="max-w-2xl text-left">
+              <CardContent className="p-8">
+                <div className="flex flex-col items-center gap-8 sm:flex-row">
+                  <div className="flex h-32 w-32 items-center justify-center rounded-full bg-primary/20">
+                    <User className="h-20 w-20 text-primary" />
+                  </div>
+                  <div className="flex-1 space-y-4">
+                    <div>
+                      <h3 className="text-2xl font-bold">Hemendrah Kumar</h3>
+                      <p className="text-primary">AI Operating System Architect & Developer</p>
+                    </div>
+                    <p className="text-muted-foreground">
+                      With years of experience in artificial intelligence and systems development, Hemendrah has created
+                      ZebroldOS as a revolutionary platform that seamlessly integrates AI capabilities into every aspect
+                      of the operating system experience.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+                  <div className="flex items-center gap-3">
+                    <Cpu className="h-8 w-8 text-green-400" />
+                    <div>
+                      <p className="font-bold">AI Expert</p>
+                      <p className="text-sm text-muted-foreground">Machine Learning</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Code className="h-8 w-8 text-blue-400" />
+                    <div>
+                      <p className="font-bold">Systems Architect</p>
+                      <p className="text-sm text-muted-foreground">OS Development</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Lightbulb className="h-8 w-8 text-yellow-400" />
+                    <div>
+                      <p className="font-bold">Innovator</p>
+                      <p className="text-sm text-muted-foreground">Future Tech</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-8 flex justify-center gap-4">
+                  <Button variant="outline" size="icon">
+                    <Bookmark className="h-5 w-5" />
+                  </Button>
+                  <Button variant="outline" size="icon">
+                    <Linkedin className="h-5 w-5" />
+                  </Button>
+                  <Button variant="outline" size="icon">
+                    <Mail className="h-5 w-5" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
