@@ -160,10 +160,10 @@ export default function Home() {
     <div
       className="flex w-full flex-col"
     >
-      <section className="flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
+      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-sm font-medium text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
               <Sparkles className="h-4 w-4" />
               Revolutionary AI Operating System
             </span>
@@ -189,23 +189,23 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full border-t border-border/50 py-12">
+      <section className="w-full border-t border-border/50 bg-background/50 py-12 backdrop-blur-sm">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-2 justify-items-center gap-8 text-center md:grid-cols-4">
             <div className="flex flex-col items-center gap-1">
-              <h3 className="text-4xl font-bold text-primary">100+</h3>
+              <h3 className="font-headline text-4xl font-bold text-primary">100+</h3>
               <p className="text-sm font-medium text-muted-foreground">AI Features</p>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <h3 className="text-4xl font-bold text-primary">24/7</h3>
+              <h3 className="font-headline text-4xl font-bold text-primary">24/7</h3>
               <p className="text-sm font-medium text-muted-foreground">AI Assistant</p>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <h3 className="text-4xl font-bold text-primary">99.9%</h3>
+              <h3 className="font-headline text-4xl font-bold text-primary">99.9%</h3>
               <p className="text-sm font-medium text-muted-foreground">Uptime</p>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <h3 className="text-4xl font-bold text-primary">50%</h3>
+              <h3 className="font-headline text-4xl font-bold text-primary">50%</h3>
               <p className="text-sm font-medium text-muted-foreground">Faster</p>
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function Home() {
       </section>
       <section
         id="ai-capabilities"
-        className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
@@ -227,7 +227,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="text-left">
+              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
                 <CardHeader>
                   {feature.icon}
                   <CardTitle className="pt-4">{feature.title}</CardTitle>
@@ -241,10 +241,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-sm font-medium text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
               <BrainCircuit className="h-4 w-4" />
               Advanced AI Capabilities
             </span>
@@ -259,11 +259,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {detailedFeatures.map((feature) => (
-              <Card key={feature.title} className="text-left">
+              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
                 <CardHeader className="flex-row items-center gap-4">
                   {feature.icon}
                   <CardTitle>{feature.title}</CardTitle>
@@ -284,7 +284,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="w-full bg-background py-12 text-center md:py-24 lg:py-32">
+      <section id="about" className="w-full bg-background/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
@@ -293,7 +293,7 @@ export default function Home() {
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
               Developer and AI researcher dedicated to creating the future of computing.
             </p>
-            <Card className="max-w-2xl text-left">
+            <Card className="max-w-2xl text-left bg-card/80 backdrop-blur-sm">
               <CardContent className="p-8">
                 <div className="flex flex-col items-center gap-8 sm:flex-row">
                   <div className="flex h-32 w-32 items-center justify-center rounded-full bg-primary/20">
@@ -301,7 +301,7 @@ export default function Home() {
                   </div>
                   <div className="flex-1 space-y-4">
                     <div>
-                      <h3 className="text-2xl font-bold">Hemendrah Kumar</h3>
+                      <h3 className="font-headline text-2xl font-bold">Hemendrah Kumar</h3>
                       <p className="text-primary">AI Operating System Architect & Developer</p>
                     </div>
                     <p className="text-muted-foreground">
@@ -313,21 +313,21 @@ export default function Home() {
                 </div>
                 <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
                   <div className="flex items-center gap-3">
-                    <Cpu className="h-8 w-8 text-green-400" />
+                    <Cpu className="h-8 w-8 text-primary" />
                     <div>
                       <p className="font-bold">AI Expert</p>
                       <p className="text-sm text-muted-foreground">Machine Learning</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Code className="h-8 w-8 text-blue-400" />
+                    <Code className="h-8 w-8 text-primary" />
                     <div>
                       <p className="font-bold">Systems Architect</p>
                       <p className="text-sm text-muted-foreground">OS Development</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Lightbulb className="h-8 w-8 text-yellow-400" />
+                    <Lightbulb className="h-8 w-8 text-primary" />
                     <div>
                       <p className="font-bold">Innovator</p>
                       <p className="text-sm text-muted-foreground">Future Tech</p>
@@ -351,13 +351,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="download" className="w-full bg-background py-12 md:py-24 lg:py-32">
+      <section id="download" className="w-full bg-background/80 py-12 md:py-24 lg:py-32">
         <div className="container grid gap-12 px-4 md:px-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Choose Your Platform</h2>
             <div className="flex flex-col gap-4">
               {platforms.map((platform) => (
-                <Card key={platform.name}>
+                <Card key={platform.name} className="bg-card/80 backdrop-blur-sm">
                   <CardContent className="flex items-center justify-between p-6">
                     <div className="flex items-center gap-4">
                       {platform.icon}
@@ -376,7 +376,7 @@ export default function Home() {
                 </Card>
               ))}
             </div>
-            <Card className="bg-secondary/50">
+            <Card className="bg-secondary/50 backdrop-blur-sm">
               <CardContent className="flex items-start gap-4 p-6">
                 <Star className="h-6 w-6 text-yellow-400" />
                 <div>
@@ -389,13 +389,13 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 rounded-lg border bg-card/80 p-8 backdrop-blur-sm">
             <div>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">System Requirements</h2>
               <ul className="mt-6 space-y-3">
                 {systemRequirements.map((req) => (
                   <li key={req} className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-green-400" />
+                    <CheckCircle className="h-5 w-5 text-primary" />
                     <span>{req}</span>
                   </li>
                 ))}
@@ -406,7 +406,7 @@ export default function Home() {
               <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
                 {includedFeatures.map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-green-400" />
+                    <CheckCircle className="h-5 w-5 text-primary" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -415,7 +415,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-secondary py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full bg-secondary/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">

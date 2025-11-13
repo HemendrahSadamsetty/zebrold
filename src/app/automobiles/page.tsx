@@ -81,10 +81,10 @@ const articleSections = [
 export default function AutomobilesPage() {
   return (
     <div className="flex w-full flex-col overflow-hidden">
-      <section className="relative flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
+      <section className="relative flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-sm font-medium text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
               <Sparkles className="h-4 w-4" />
               The Future of Driving
             </span>
@@ -107,13 +107,13 @@ export default function AutomobilesPage() {
         </div>
       </section>
 
-      <section className="w-full bg-background py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full bg-background/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12">
             {articleSections.map((section) => (
               <div key={section.title} className="flex flex-col items-center gap-4">
                 {section.icon}
-                <h3 className="text-2xl font-bold">{section.title}</h3>
+                <h3 className="font-headline text-2xl font-bold">{section.title}</h3>
                 <p className="max-w-2xl text-muted-foreground">{section.description}</p>
               </div>
             ))}
@@ -123,7 +123,7 @@ export default function AutomobilesPage() {
 
       <section
         id="auto-features"
-        className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
@@ -136,7 +136,7 @@ export default function AutomobilesPage() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="text-left">
+              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
                 <CardHeader>
                   {feature.icon}
                   <CardTitle className="pt-4">{feature.title}</CardTitle>
@@ -150,7 +150,7 @@ export default function AutomobilesPage() {
         </div>
       </section>
 
-      <section className="w-full bg-secondary py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full bg-secondary/80 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="mx-auto max-w-3xl space-y-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
