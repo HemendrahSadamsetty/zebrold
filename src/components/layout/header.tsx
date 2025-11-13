@@ -33,14 +33,25 @@ export default function Header() {
               Menu <Menu className="h-4 w-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent>
-            <div className="flex h-full flex-col p-6">
-              <nav className="mt-12 flex flex-col items-center justify-center gap-4 text-center flex-1">
+          <SheetContent side="left" className="w-full border-none bg-background/80 p-0 backdrop-blur-sm">
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between p-4 md:p-6">
+                 <Link href="/" className="text-lg font-medium tracking-tight">
+                    ZebroldOS
+                </Link>
+                <SheetClose asChild>
+                    <Button variant="ghost" size="icon">
+                        <X className="h-5 w-5" />
+                        <span className="sr-only">Close menu</span>
+                    </Button>
+                </SheetClose>
+              </div>
+              <nav className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
                 {navLinks.map((link) => (
                   <SheetClose key={link.href} asChild>
                     <Link
                       href={link.href}
-                      className="text-3xl font-light tracking-tight text-foreground transition-colors hover:text-primary"
+                      className="text-4xl font-light tracking-tight text-foreground transition-colors hover:text-primary"
                     >
                       {link.label}
                     </Link>
