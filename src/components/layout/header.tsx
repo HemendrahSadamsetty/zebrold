@@ -16,6 +16,8 @@ const navLinks = [
   { href: '/mobiles', label: 'Mobiles' },
   { href: '/#about', label: 'About' },
   { href: '/#download', label: 'Download' },
+  { href: '/login', label: 'Login' },
+  { href: '/signup', label: 'Sign Up' },
 ];
 
 export default function Header() {
