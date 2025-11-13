@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import DynamicBackground from '@/components/layout/DynamicBackground';
 
 export const metadata: Metadata = {
   title: 'ZebroldOS',
@@ -25,6 +26,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <DynamicBackground />
         <div className="relative flex min-h-dvh flex-col bg-background">
           <Header />
           <main className="flex-1">{children}</main>

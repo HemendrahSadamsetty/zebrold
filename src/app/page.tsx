@@ -159,9 +159,6 @@ export default function Home() {
   return (
     <div
       className="flex w-full flex-col"
-      style={{
-        background: 'radial-gradient(ellipse 80% 50% at 50% -20%,rgba(120,119,198,0.3),hsla(0,0%,100%,0))',
-      }}
     >
       <section className="flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">

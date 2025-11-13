@@ -79,29 +79,8 @@ const articleSections = [
 ];
 
 export default function AutomobilesPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
   return (
     <div className="flex w-full flex-col overflow-hidden">
-      <div
-        className="pointer-events-none fixed inset-0 z-[-1] transition duration-300"
-        style={{
-          background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
-        }}
-      ></div>
-
       <section className="relative flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
