@@ -167,7 +167,7 @@ export default function Home() {
             </div>
             <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {detailedFeatures.map((feature) => (
-                    <div key={feature.title} className="text-left flex flex-col gap-4">
+                    <div key={feature.title} className="text-center flex flex-col items-center gap-4">
                         <div className="flex items-center gap-4">
                             {feature.icon}
                             <h3 className="text-lg font-medium">{feature.title}</h3>
