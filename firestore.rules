@@ -2,67 +2,89 @@
  * @fileoverview Firestore Security Rules for Zebrold OS Web Showcase.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user profiles. Each user can only access and modify their own profile data.
+ * This ruleset enforces a strict user-ownership model for user profiles, agreements, and appointments.
  *
  * Data Structure:
- * User profiles are stored in the `/users/{userId}` collection. The `userId` parameter in the path corresponds to the Firebase Authentication UID of the user.
- * The user document includes a `userType` field, which can be 'client', 'company', or 'admin'. This field is denormalized to enable role-based access control without additional reads.
+ * - User profiles: /users/{userId}
+ * - Agreements: /agreements/{agreementId}
+ * - Appointments: /appointments/{appointmentId}
  *
  * Key Security Decisions:
- * - Users can only create, read, update, and delete their own user profile.
- * - The `userType` field is immutable after creation.
- * - Listing all users is disallowed.
- *
- * Denormalization for Authorization:
- * The `userType` is stored directly on the user document to avoid needing a `get()` call to a separate roles collection. This allows for simpler and more performant security rules based on user type.
+ * - Users can only manage their own data.
+ * - The `userType` field is immutable.
+ * - Listing all users, agreements, or appointments is disallowed for clients.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Helper function to check if the user is signed in.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if the authenticated user is the owner of the resource.
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    // Helper function to check if a user has the 'client' role.
+    function isClient() {
+        return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'client';
+    }
+
     /**
      * @description Controls access to individual user profiles.
-     * @path /users/{userId}
-     * @allow (create) - Authenticated user with matching UID can create their own profile.
-     * @allow (get, update, delete) - Authenticated user with matching UID can read, update, and delete their own profile.
-     * @deny (create) - Authenticated user attempts to create a profile with a different UID.
-     * @deny (get, update, delete) - Authenticated user attempts to access another user's profile.
-     * @principle Enforces user-ownership for profile data.
      */
     match /users/{userId} {
-      // Helper function to check if the user is signed in.
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the authenticated user is the owner of the resource.
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      // Helper function to check if the authenticated user is the existing owner of the resource.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      // Allow a user to create their own profile if the UID matches.
       allow create: if isSignedIn()
                   && isOwner(userId)
                   && request.resource.data.id == userId;
 
-      // Allow a user to get their own profile if the UID matches.
-      allow get: if isSignedIn()
-                 && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
 
-      // Disallow listing all users.
       allow list: if false;
 
-      // Allow a user to update their own profile if the UID matches and the user exists.  Enforce immutability of the id field.
-      allow update: if isExistingOwner(userId)
-                  && request.resource.data.id == resource.data.id;
+      // Allow client to update their own profile to mark agreement signed or add phone number.
+      // Other fields like userType remain immutable.
+      allow update: if isSignedIn()
+                    && isOwner(userId)
+                    && request.resource.data.id == resource.data.id
+                    && request.resource.data.userType == resource.data.userType;
 
-      // Allow a user to delete their own profile if the UID matches and the user exists.
-      allow delete: if isExistingOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
+    }
+
+    /**
+     * @description Controls access to agreements.
+     */
+    match /agreements/{agreementId} {
+        // A client can create an agreement for themselves.
+        allow create: if isSignedIn() 
+                    && isClient() 
+                    && request.resource.data.userId == request.auth.uid;
+        
+        // Only the user who signed the agreement can read it.
+        allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+        
+        // No one can list, update or delete agreements.
+        allow list, update, delete: if false;
+    }
+
+    /**
+     * @description Controls access to appointments.
+     */
+    match /appointments/{appointmentId} {
+        // A client can create an appointment for themselves.
+        allow create: if isSignedIn() 
+                    && isClient() 
+                    && request.resource.data.userId == request.auth.uid;
+        
+        // Only the client or an authorized company user can view the appointment.
+        allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'company');
+
+        // No one can list, update or delete appointments directly.
+        allow list, update, delete: if false;
     }
   }
 }

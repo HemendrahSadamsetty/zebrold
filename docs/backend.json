@@ -30,6 +30,14 @@
         "userType": {
           "type": "string",
           "description": "The type of user, such as 'client', 'company', or 'admin'."
+        },
+        "hasSignedAgreement": {
+          "type": "boolean",
+          "description": "Indicates whether the user has signed the agreement."
+        },
+        "assignedPhoneNumber": {
+          "type": "string",
+          "description": "The phone number assigned to the client by the company."
         }
       },
       "required": [
@@ -40,6 +48,55 @@
         "lastName",
         "userType"
       ]
+    },
+    "Agreement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Agreement",
+      "type": "object",
+      "description": "Represents a digitally signed agreement by a user.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who signed the agreement."
+        },
+        "signedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the agreement was signed."
+        },
+        "version": {
+          "type": "string",
+          "description": "The version of the agreement document that was signed."
+        }
+      },
+      "required": ["userId", "signedAt", "version"]
+    },
+    "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents a scheduled appointment for a client.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the client for whom the appointment is scheduled."
+        },
+        "companyId": {
+          "type": "string",
+          "description": "The ID of the company user handling the appointment."
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time of the appointment."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "completed", "cancelled"],
+          "description": "The current status of the appointment."
+        }
+      },
+      "required": ["userId", "scheduledAt", "status"]
     }
   },
   "auth": {
@@ -65,8 +122,40 @@
             }
           ]
         }
+      },
+      {
+        "path": "/agreements/{agreementId}",
+        "definition": {
+          "entityName": "Agreement",
+          "schema": {
+            "$ref": "#/backend/entities/Agreement"
+          },
+          "description": "Stores records of digitally signed user agreements.",
+          "params": [
+            {
+              "name": "agreementId",
+              "description": "The unique identifier for the agreement."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/appointments/{appointmentId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/backend/entities/Appointment"
+          },
+          "description": "Stores scheduled appointments for clients.",
+          "params": [
+            {
+              "name": "appointmentId",
+              "description": "The unique identifier for the appointment."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to accommodate different user types (client, company, admin) while ensuring authorization independence and clear security rules. User data is segregated by user ID for private data and roles are managed through the user document itself. This approach eliminates the need for `get()` calls in security rules and enables atomic operations.  The structure supports QAPs by segregating data based on access requirements and using path-based ownership for user data."
+    "reasoning": "The Firestore structure is designed to accommodate different user types (client, company, admin) while ensuring authorization independence and clear security rules. User data is segregated by user ID for private data and roles are managed through the user document itself. This approach eliminates the need for `get()` calls in security rules and enables atomic operations. The structure supports QAPs by segregating data based on access requirements and using path-based ownership for user data. The 'agreements' and 'appointments' collections are added to manage the client onboarding flow."
   }
 }
