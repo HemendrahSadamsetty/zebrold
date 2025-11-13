@@ -24,10 +24,10 @@ export default function Header() {
   return (
     <header className="fixed left-0 top-0 z-50 w-full p-4 md:p-6">
       <div className="relative h-16 w-full">
-        <div className="absolute left-0 top-0">
+        <div className="absolute left-0 top-0 flex h-12 items-center px-6">
           <Link
             href="/"
-            className="flex h-12 items-center border border-border bg-background/50 px-6 backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="transition-colors hover:text-primary"
           >
             <span className="text-lg font-medium tracking-tight">ZebroldOS</span>
           </Link>
