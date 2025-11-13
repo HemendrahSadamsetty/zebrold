@@ -291,10 +291,10 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-              Built by Hemendrah Kumar
+              A Product by Hemendrah Kumar
             </h2>
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
-              Visionary developer and AI researcher dedicated to creating the future of computing.
+              Developer and AI researcher dedicated to creating the future of computing.
             </p>
             <Card className="max-w-2xl text-left">
               <CardContent className="p-8">

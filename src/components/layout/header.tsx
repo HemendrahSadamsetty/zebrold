@@ -12,18 +12,25 @@ export default function Header() {
         </Link>
         <nav className="ml-10 hidden items-center gap-6 md:flex">
           <Link
-            href="#"
-            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-            prefetch={false}
-          >
-            Features
-          </Link>
-          <Link
             href="/#ai-capabilities"
             className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             prefetch={false}
           >
             AI Capabilities
+          </Link>
+          <Link
+            href="/automobiles"
+            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            prefetch={false}
+          >
+            Automobiles
+          </Link>
+          <Link
+            href="/mobiles"
+            className="text-sm font-medium text-muted-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            prefetch={false}
+          >
+            Mobiles
           </Link>
           <Link
             href="/#about"
