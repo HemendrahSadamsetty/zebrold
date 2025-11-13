@@ -16,7 +16,7 @@ import {
   Users,
   TrendingUp,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const features = [
   {
@@ -79,8 +79,36 @@ const articleSections = [
 ];
 
 export default function AutomobilesPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const blobRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handlePointerMove = (event: PointerEvent) => {
+      const { clientX, clientY } = event;
+      if (blobRef.current) {
+        blobRef.current.animate(
+          {
+            left: `${clientX}px`,
+            top: `${clientY}px`,
+          },
+          { duration: 3000, fill: 'forwards' }
+        );
+      }
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+    };
+  }, []);
+
   return (
-    <div className="flex w-full flex-col overflow-hidden">
+    <div ref={containerRef} className="flex w-full flex-col overflow-hidden">
+      <div
+        ref={blobRef}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,_rgba(45,212,191,0.2)_0%,_rgba(45,212,191,0)_50%)]"
+      ></div>
       <section className="relative flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
