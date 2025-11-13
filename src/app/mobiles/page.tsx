@@ -84,7 +84,7 @@ export default function MobilesPage() {
 
       <section
         id="mobile-features"
-        className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
@@ -97,7 +97,7 @@ export default function MobilesPage() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
+              <Card key={feature.title} className="text-left border-border/80 bg-card/50 backdrop-blur-sm">
                 <CardHeader>
                   {feature.icon}
                   <CardTitle className="pt-4">{feature.title}</CardTitle>

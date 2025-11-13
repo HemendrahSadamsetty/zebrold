@@ -34,7 +34,7 @@ export default function DynamicBackground() {
         this.radius = Math.random() * 1.5 + 0.5;
         this.vx = (Math.random() - 0.5) * 0.5;
         this.vy = (Math.random() - 0.5) * 0.5;
-        this.color = 'hsl(142.1 76.2% 36.3% / 0.5)';
+        this.color = 'hsl(332.9 83.3% 52.4% / 0.5)';
       }
 
       draw() {

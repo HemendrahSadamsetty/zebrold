@@ -213,7 +213,7 @@ export default function Home() {
       </section>
       <section
         id="ai-capabilities"
-        className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
@@ -227,7 +227,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
+              <Card key={feature.title} className="text-left border-border/80 bg-card/50 backdrop-blur-sm">
                 <CardHeader>
                   {feature.icon}
                   <CardTitle className="pt-4">{feature.title}</CardTitle>
@@ -241,7 +241,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
@@ -259,11 +259,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-background/80 py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {detailedFeatures.map((feature) => (
-              <Card key={feature.title} className="text-left bg-card/80 backdrop-blur-sm">
+              <Card key={feature.title} className="text-left border-border/80 bg-card/50 backdrop-blur-sm">
                 <CardHeader className="flex-row items-center gap-4">
                   {feature.icon}
                   <CardTitle>{feature.title}</CardTitle>
@@ -284,7 +284,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="w-full bg-background/80 py-12 text-center md:py-24 lg:py-32">
+      <section id="about" className="w-full bg-transparent py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
@@ -293,7 +293,7 @@ export default function Home() {
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
               Developer and AI researcher dedicated to creating the future of computing.
             </p>
-            <Card className="max-w-2xl text-left bg-card/80 backdrop-blur-sm">
+            <Card className="max-w-2xl text-left border-border/80 bg-card/50 backdrop-blur-sm">
               <CardContent className="p-8">
                 <div className="flex flex-col items-center gap-8 sm:flex-row">
                   <div className="flex h-32 w-32 items-center justify-center rounded-full bg-primary/20">
@@ -351,13 +351,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="download" className="w-full bg-background/80 py-12 md:py-24 lg:py-32">
+      <section id="download" className="w-full bg-transparent py-12 md:py-24 lg:py-32">
         <div className="container grid gap-12 px-4 md:px-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Choose Your Platform</h2>
             <div className="flex flex-col gap-4">
               {platforms.map((platform) => (
-                <Card key={platform.name} className="bg-card/80 backdrop-blur-sm">
+                <Card key={platform.name} className="border-border/80 bg-card/50 backdrop-blur-sm">
                   <CardContent className="flex items-center justify-between p-6">
                     <div className="flex items-center gap-4">
                       {platform.icon}
@@ -389,7 +389,7 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
-          <div className="flex flex-col gap-8 rounded-lg border bg-card/80 p-8 backdrop-blur-sm">
+          <div className="flex flex-col gap-8 rounded-lg border border-border/80 bg-card/50 p-8 backdrop-blur-sm">
             <div>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">System Requirements</h2>
               <ul className="mt-6 space-y-3">

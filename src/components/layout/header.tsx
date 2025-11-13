@@ -43,7 +43,7 @@ export default function Header() {
         <div className="ml-auto">
           <Button asChild>
             <Link href="/#download">
-              <Download className="mr-2" />
+              <Download className="mr-2 h-4 w-4" />
               Download
             </Link>
           </Button>
