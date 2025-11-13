@@ -5,6 +5,7 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Inter } from 'next/font/google';
 import { FirebaseClientProvider } from '@/firebase';
+import Cursor from '@/components/layout/Cursor';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -21,6 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="!scroll-smooth">
       <body className={`${inter.variable} font-sans antialiased`}>
+        <Cursor />
         <FirebaseClientProvider>
           <div className="relative flex min-h-dvh flex-col bg-background">
             <Header />
