@@ -79,7 +79,7 @@ export default function AutomobilesPage() {
       <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
-            <h1 className="text-4xl font-light tracking-tight sm:text-5xl md:text-6xl lg:text-7xl/none">
+            <h1 className="text-5xl font-extralight tracking-tight sm:text-6xl md:text-7xl/none">
               How the Next Generation of Vehicles Will Run on an AI-OS
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
@@ -96,7 +96,7 @@ export default function AutomobilesPage() {
               <div key={section.title} className="flex flex-col items-center gap-4 text-center">
                 {section.icon}
                 <h3 className="text-xl font-medium">{section.title}</h3>
-                <p className="max-w-2xl text-muted-foreground text-sm">{section.description}</p>
+                <p className="max-w-2xl text-muted-foreground">{section.description}</p>
               </div>
             ))}
           </div>
@@ -105,7 +105,7 @@ export default function AutomobilesPage() {
 
       <section
         id="auto-features"
-        className="flex w-full flex-col items-center border-t p-6 text-center md:p-10"
+        className="flex w-full flex-col items-center border-t bg-muted/30 p-6 text-center md:p-10"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
@@ -118,17 +118,17 @@ export default function AutomobilesPage() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <div key={feature.title} className="text-left flex flex-col gap-4 p-6 border rounded-lg">
+              <div key={feature.title} className="text-left flex flex-col gap-4 rounded-lg">
                   {feature.icon}
                   <h3 className="text-xl font-medium">{feature.title}</h3>
-                  <p className="text-muted-foreground text-sm">{feature.description}</p>
+                  <p className="text-muted-foreground">{feature.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="w-full border-t bg-muted/20 p-6 text-center md:p-10">
+      <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="mx-auto max-w-3xl space-y-4">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
