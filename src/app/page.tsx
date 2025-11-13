@@ -119,7 +119,7 @@ const detailedFeatures = [
 export default function Home() {
   return (
     <div className="w-full">
-      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
+      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center pt-24 text-center">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
             <h1 className="text-5xl font-extralight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl/none">
