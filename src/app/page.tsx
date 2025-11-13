@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import {
   BrainCircuit,
@@ -130,10 +131,10 @@ export default function Home() {
             </p>
             <div className="flex gap-4">
                 <Button asChild variant="outline">
-                    <Link href="/#download">Download</Link>
+                    <Link href="/automobiles">Automobiles</Link>
                 </Button>
-                <Button asChild variant="secondary">
-                    <Link href="/automobiles">Learn More</Link>
+                <Button asChild variant="outline">
+                    <Link href="/mobiles">Mobiles</Link>
                 </Button>
             </div>
           </div>

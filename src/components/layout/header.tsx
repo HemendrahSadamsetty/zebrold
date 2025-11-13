@@ -12,8 +12,6 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 
 const navLinks = [
-  { href: '/automobiles', label: 'Automobiles' },
-  { href: '/mobiles', label: 'Mobiles' },
   { href: '/#about', label: 'About' },
   { href: '/#download', label: 'Download' },
   { href: '/login', label: 'Login' },
