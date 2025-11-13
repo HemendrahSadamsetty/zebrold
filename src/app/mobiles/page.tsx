@@ -7,8 +7,6 @@ import {
   Zap,
   Bot,
   Layers,
-  Sparkles,
-  Download,
 } from 'lucide-react';
 
 const features = [
@@ -42,20 +40,14 @@ const features = [
     description:
       'ZebroldOS connects effortlessly with your car, home, and other devices, creating a unified and intelligent ecosystem around you.',
   },
-  {
-    icon: <Smartphone className="h-8 w-8 text-muted-foreground" />,
-    title: 'Adaptive Interface',
-    description:
-      'The user interface intelligently adapts to your context, showing you the right information and controls at the right time.',
-  },
 ];
 
 export default function MobilesPage() {
   return (
     <div
-      className="flex w-full flex-col"
+      className="flex w-full flex-col bg-background text-foreground"
     >
-      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
+      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
             <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
@@ -64,22 +56,13 @@ export default function MobilesPage() {
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               Experience a mobile operating system that is more than just smart—it's intuitive, predictive, and designed to be an extension of you.
             </p>
-            <div className="flex flex-col gap-4 min-[400px]:flex-row">
-              <Button size="lg" variant="link" className="text-primary">
-                <Download className="mr-2 h-5 w-5" />
-                Join the Beta
-              </Button>
-              <Button size="lg" variant="link" className="text-muted-foreground hover:text-primary">
-                Learn More
-              </Button>
-            </div>
           </div>
         </div>
       </section>
 
       <section
         id="mobile-features"
-        className="flex w-full flex-col items-center py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center border-t p-6 text-center md:p-10"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
@@ -92,7 +75,7 @@ export default function MobilesPage() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <div key={feature.title} className="text-left flex flex-col gap-4">
+              <div key={feature.title} className="text-left flex flex-col gap-4 p-6 border rounded-lg">
                 {feature.icon}
                 <h3 className="text-xl font-medium">{feature.title}</h3>
                 <p className="text-muted-foreground text-sm">{feature.description}</p>

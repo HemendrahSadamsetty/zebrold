@@ -1,7 +1,6 @@
 
 'use client';
 
-import { Button } from '@/components/ui/button';
 import {
   Car,
   Shield,
@@ -9,7 +8,6 @@ import {
   GaugeCircle,
   Wind,
   Settings2,
-  Download,
   Building,
   Users,
   TrendingUp,
@@ -77,30 +75,25 @@ const articleSections = [
 
 export default function AutomobilesPage() {
   return (
-    <div className="flex w-full flex-col">
-      <section className="relative flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
+    <div className="flex w-full flex-col bg-background text-foreground">
+      <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
-            <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
+            <h1 className="text-4xl font-light tracking-tight sm:text-5xl md:text-6xl lg:text-7xl/none">
               How the Next Generation of Vehicles Will Run on an AI-OS
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               The shift from hardware-centric cars to software-defined vehicles is here. Discover what it means for drivers, OEMs, and mobility startups.
             </p>
-            <Button size="lg" variant="link" className="text-primary">
-                <a href="#auto-features">
-                    explore
-                </a>
-            </Button>
           </div>
         </div>
       </section>
 
-      <section className="w-full py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12 md:grid-cols-3">
             {articleSections.map((section) => (
-              <div key={section.title} className="flex flex-col items-center gap-4">
+              <div key={section.title} className="flex flex-col items-center gap-4 text-center">
                 {section.icon}
                 <h3 className="text-xl font-medium">{section.title}</h3>
                 <p className="max-w-2xl text-muted-foreground text-sm">{section.description}</p>
@@ -112,7 +105,7 @@ export default function AutomobilesPage() {
 
       <section
         id="auto-features"
-        className="flex w-full flex-col items-center py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center border-t p-6 text-center md:p-10"
       >
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
@@ -120,12 +113,12 @@ export default function AutomobilesPage() {
               Core AI-OS Capabilities
             </h2>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
-              ZebroldOS for Automobiles leverages cutting-edge AI to make every drive safer, smarter, and more enjoyable, forming the backbone of the software-defined vehicle.
+              ZebroldOS for Automobiles leverages cutting-edge AI to make every drive safer, smarter, and more enjoyable.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <div key={feature.title} className="text-left flex flex-col gap-4">
+              <div key={feature.title} className="text-left flex flex-col gap-4 p-6 border rounded-lg">
                   {feature.icon}
                   <h3 className="text-xl font-medium">{feature.title}</h3>
                   <p className="text-muted-foreground text-sm">{feature.description}</p>
@@ -135,16 +128,15 @@ export default function AutomobilesPage() {
         </div>
       </section>
 
-      <section className="w-full bg-secondary/20 py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full border-t bg-muted/20 p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="mx-auto max-w-3xl space-y-4">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
               Meeting the Challenge
             </h2>
             <p className="text-muted-foreground">
-              Success in this new automotive era demands excellence in software architecture, robust safety and regulatory compliance, seamless localization, and, most importantly, earning user trust through reliability and transparency.
+              Success in this new automotive era demands excellence in software architecture, robust safety and regulatory compliance, and earning user trust through reliability.
             </p>
-            <Button size="lg" variant='link' className='text-primary'>Join the Revolution</Button>
           </div>
         </div>
       </section>
