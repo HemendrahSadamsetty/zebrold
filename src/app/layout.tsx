@@ -3,7 +3,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import DynamicBackground from '@/components/layout/DynamicBackground';
 
 export const metadata: Metadata = {
   title: 'ZebroldOS',
@@ -21,12 +20,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="font-body antialiased">
-        <DynamicBackground />
         <div className="relative flex min-h-dvh flex-col bg-transparent">
           <Header />
           <main className="flex-1">{children}</main>

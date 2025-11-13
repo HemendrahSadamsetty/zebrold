@@ -30,32 +30,32 @@ import {
 
 const features = [
   {
-    icon: <BrainCircuit className="h-10 w-10 text-primary" />,
+    icon: <BrainCircuit className="h-8 w-8 text-muted-foreground" />,
     title: 'AI-Powered Interface',
     description: 'Natural language commands and intelligent automation that learns from your behavior.',
   },
   {
-    icon: <Eye className="h-10 w-10 text-primary" />,
+    icon: <Eye className="h-8 w-8 text-muted-foreground" />,
     title: 'Computer Vision',
     description: 'Advanced visual recognition for content understanding and context-aware assistance.',
   },
   {
-    icon: <MessageSquare className="h-10 w-10 text-primary" />,
+    icon: <MessageSquare className="h-8 w-8 text-muted-foreground" />,
     title: 'Conversational AI',
     description: 'Chat with your OS using natural language for any task or question.',
   },
   {
-    icon: <Search className="h-10 w-10 text-primary" />,
+    icon: <Search className="h-8 w-8 text-muted-foreground" />,
     title: 'Intelligent Search',
     description: 'Find files, information, and even abstract concepts with our AI-powered search.',
   },
   {
-    icon: <Shield className="h-10 w-10 text-primary" />,
+    icon: <Shield className="h-8 w-8 text-muted-foreground" />,
     title: 'AI Security',
     description: 'Proactive threat detection and intelligent security protocols to keep your data safe.',
   },
   {
-    icon: <Zap className="h-10 w-10 text-primary" />,
+    icon: <Zap className="h-8 w-8 text-muted-foreground" />,
     title: 'Performance AI',
     description: 'Dynamic resource allocation and predictive performance optimization for a faster experience.',
   },
@@ -63,7 +63,7 @@ const features = [
 
 const detailedFeatures = [
   {
-    icon: <Mic className="h-8 w-8 text-primary" />,
+    icon: <Mic className="h-6 w-6 text-muted-foreground" />,
     title: 'Voice & Language',
     items: [
       'Natural voice commands in 50+ languages',
@@ -73,7 +73,7 @@ const detailedFeatures = [
     ],
   },
   {
-    icon: <FileText className="h-8 w-8 text-primary" />,
+    icon: <FileText className="h-6 w-6 text-muted-foreground" />,
     title: 'Document Intelligence',
     items: [
       'Automatic document summarization',
@@ -83,7 +83,7 @@ const detailedFeatures = [
     ],
   },
   {
-    icon: <Image className="h-8 w-8 text-primary" />,
+    icon: <Image className="h-6 w-6 text-muted-foreground" />,
     title: 'Visual AI',
     items: [
       'Image recognition and tagging',
@@ -93,7 +93,7 @@ const detailedFeatures = [
     ],
   },
   {
-    icon: <Code className="h-8 w-8 text-primary" />,
+    icon: <Code className="h-6 w-6 text-muted-foreground" />,
     title: 'Development Tools',
     items: [
       'AI code completion and suggestions',
@@ -103,7 +103,7 @@ const detailedFeatures = [
     ],
   },
   {
-    icon: <BarChart className="h-8 w-8 text-primary" />,
+    icon: <BarChart className="h-6 w-6 text-muted-foreground" />,
     title: 'Analytics & Insights',
     items: [
       'Predictive system analytics',
@@ -113,7 +113,7 @@ const detailedFeatures = [
     ],
   },
   {
-    icon: <Workflow className="h-8 w-8 text-primary" />,
+    icon: <Workflow className="h-6 w-6 text-muted-foreground" />,
     title: 'Smart Automation',
     items: [
       'Workflow automation creation',
@@ -126,19 +126,19 @@ const detailedFeatures = [
 
 const platforms = [
   {
-    icon: <Monitor className="h-8 w-8 text-primary" />,
+    icon: <Monitor className="h-8 w-8 text-muted-foreground" />,
     name: 'ZebroldOS Desktop',
     version: 'v2.1.0',
     size: '4.2GB',
   },
   {
-    icon: <Smartphone className="h-8 w-8 text-primary" />,
+    icon: <Smartphone className="h-8 w-8 text-muted-foreground" />,
     name: 'ZebroldOS Mobile',
     version: 'v2.1.0',
     size: '1.8GB',
   },
   {
-    icon: <Server className="h-8 w-8 text-primary" />,
+    icon: <Server className="h-8 w-8 text-muted-foreground" />,
     name: 'ZebroldOS Server',
     version: 'v2.1.0',
     size: '2.9GB',
@@ -157,101 +157,59 @@ const includedFeatures = ['Full AI Assistant', 'Smart Automation', 'Voice Contro
 
 export default function Home() {
   return (
-    <div
-      className="flex w-full flex-col"
-    >
+    <div className="flex w-full flex-col">
       <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
-              <Sparkles className="h-4 w-4" />
-              Revolutionary AI Operating System
-            </span>
-            <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
-              Welcome to the Future <br />
-              <span className="text-primary">ZebroldOS</span>
+          <div className="flex flex-col items-center space-y-4">
+            <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
+              Welcome to ZebroldOS
             </h1>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+            <p className="max-w-[700px] text-muted-foreground md:text-lg">
               ZebroldOS is a future-forward operating system that redefines human-computer interaction by leveraging
               advanced AI to analyze complex defense analytics and streamline user integration.
             </p>
-            <div className="flex flex-col gap-4 min-[400px]:flex-row">
-              <Button size="lg" asChild>
-                <a href="/#download">
-                  <Download className="mr-2 h-5 w-5" />
-                  Download ZebroldOS
-                </a>
-              </Button>
-              <Button size="lg" variant="outline">
-                Learn More
-              </Button>
-            </div>
+            <Button size="lg" variant="link" className="text-primary">
+              <a href="/#download">
+                explore
+              </a>
+            </Button>
           </div>
         </div>
       </section>
-      <section className="w-full border-t border-border/50 bg-background/50 py-12 backdrop-blur-sm">
-        <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-2 justify-items-center gap-8 text-center md:grid-cols-4">
-            <div className="flex flex-col items-center gap-1">
-              <h3 className="font-headline text-4xl font-bold text-primary">100+</h3>
-              <p className="text-sm font-medium text-muted-foreground">AI Features</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <h3 className="font-headline text-4xl font-bold text-primary">24/7</h3>
-              <p className="text-sm font-medium text-muted-foreground">AI Assistant</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <h3 className="font-headline text-4xl font-bold text-primary">99.9%</h3>
-              <p className="text-sm font-medium text-muted-foreground">Uptime</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <h3 className="font-headline text-4xl font-bold text-primary">50%</h3>
-              <p className="text-sm font-medium text-muted-foreground">Faster</p>
-            </div>
-          </div>
-        </div>
-      </section>
+
       <section
         id="ai-capabilities"
-        className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32"
+        className="flex w-full flex-col items-center py-12 text-center md:py-24 lg:py-32"
       >
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-6">
-            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+          <div className="flex flex-col items-center space-y-4">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
               AI-First Operating System
             </h2>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+            <p className="max-w-[700px] text-muted-foreground md:text-lg">
               ZebroldOS integrates artificial intelligence into every aspect of computing, making technology more
               intuitive and powerful than ever before.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="text-left border-border/80 bg-card/50 backdrop-blur-sm">
-                <CardHeader>
-                  {feature.icon}
-                  <CardTitle className="pt-4">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
+              <div key={feature.title} className="flex flex-col items-center text-center gap-4">
+                {feature.icon}
+                <h3 className="text-xl font-medium">{feature.title}</h3>
+                <p className="text-muted-foreground text-sm">{feature.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-primary">
-              <BrainCircuit className="h-4 w-4" />
-              Advanced AI Capabilities
-            </span>
-            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+          <div className="flex flex-col items-center space-y-4">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
               Everything Powered by AI
             </h2>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+            <p className="max-w-[700px] text-muted-foreground md:text-lg">
               ZebroldOS doesn't just use AI - it's built from the ground up to be an intelligent, learning, and
               adaptive operating system that grows with you.
             </p>
@@ -259,155 +217,113 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center bg-transparent py-12 text-center md:py-24 lg:py-32">
+      <section className="flex w-full flex-col items-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
             {detailedFeatures.map((feature) => (
-              <Card key={feature.title} className="text-left border-border/80 bg-card/50 backdrop-blur-sm">
-                <CardHeader className="flex-row items-center gap-4">
+              <div key={feature.title} className="text-left">
+                <div className="flex items-center gap-4">
                   {feature.icon}
-                  <CardTitle>{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-muted-foreground">
-                    {feature.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary"></span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+                  <h3 className="text-lg font-medium">{feature.title}</h3>
+                </div>
+                <ul className="mt-4 space-y-2 text-muted-foreground text-sm">
+                  {feature.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                       - {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="about" className="w-full bg-transparent py-12 text-center md:py-24 lg:py-32">
+      <section id="about" className="w-full py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-6">
-            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+          <div className="flex flex-col items-center space-y-4">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
               A Product by Hemendrah Kumar
             </h2>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl">
+            <p className="max-w-[700px] text-muted-foreground md:text-lg">
               Developer and AI researcher dedicated to creating the future of computing.
             </p>
-            <Card className="max-w-2xl text-left border-border/80 bg-card/50 backdrop-blur-sm">
-              <CardContent className="p-8">
-                <div className="flex flex-col items-center gap-8 sm:flex-row">
-                  <div className="flex h-32 w-32 items-center justify-center rounded-full bg-primary/20">
-                    <User className="h-20 w-20 text-primary" />
-                  </div>
-                  <div className="flex-1 space-y-4">
-                    <div>
-                      <h3 className="font-headline text-2xl font-bold">Hemendrah Kumar</h3>
-                      <p className="text-primary">AI Operating System Architect & Developer</p>
-                    </div>
-                    <p className="text-muted-foreground">
-                      With years of experience in artificial intelligence and systems development, Hemendrah has created
-                      ZebroldOS as a revolutionary platform that seamlessly integrates AI capabilities into every aspect
-                      of the operating system experience.
-                    </p>
-                  </div>
+            <div className="max-w-2xl text-left mt-8">
+              <div className="flex flex-col items-center gap-8 sm:flex-row">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full border">
+                  <User className="h-12 w-12 text-muted-foreground" />
                 </div>
-                <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-                  <div className="flex items-center gap-3">
-                    <Cpu className="h-8 w-8 text-primary" />
-                    <div>
-                      <p className="font-bold">AI Expert</p>
-                      <p className="text-sm text-muted-foreground">Machine Learning</p>
-                    </div>
+                <div className="flex-1 space-y-2">
+                  <div>
+                    <h3 className="text-xl font-medium">Hemendrah Kumar</h3>
+                    <p className="text-primary">AI Operating System Architect & Developer</p>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Code className="h-8 w-8 text-primary" />
-                    <div>
-                      <p className="font-bold">Systems Architect</p>
-                      <p className="text-sm text-muted-foreground">OS Development</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Lightbulb className="h-8 w-8 text-primary" />
-                    <div>
-                      <p className="font-bold">Innovator</p>
-                      <p className="text-sm text-muted-foreground">Future Tech</p>
-                    </div>
-                  </div>
+                  <p className="text-muted-foreground text-sm">
+                    With years of experience in artificial intelligence and systems development, Hemendrah has created
+                    ZebroldOS as a revolutionary platform that seamlessly integrates AI capabilities into every aspect
+                    of the operating system experience.
+                  </p>
                 </div>
-                <div className="mt-8 flex justify-center gap-4">
-                  <Button variant="outline" size="icon">
+              </div>
+              <div className="mt-8 flex justify-center gap-4">
+                  <Button variant="link" size="icon" className="text-muted-foreground hover:text-primary">
                     <Bookmark className="h-5 w-5" />
                   </Button>
-                  <Button variant="outline" size="icon">
+                  <Button variant="link" size="icon" className="text-muted-foreground hover:text-primary">
                     <Linkedin className="h-5 w-5" />
                   </Button>
-                  <Button variant="outline" size="icon">
+                  <Button variant="link" size="icon" className="text-muted-foreground hover:text-primary">
                     <Mail className="h-5 w-5" />
                   </Button>
                 </div>
-              </CardContent>
-            </Card>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="download" className="w-full bg-transparent py-12 md:py-24 lg:py-32">
+      <section id="download" className="w-full py-12 md:py-24 lg:py-32">
         <div className="container grid gap-12 px-4 md:px-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
-            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Choose Your Platform</h2>
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>
             <div className="flex flex-col gap-4">
               {platforms.map((platform) => (
-                <Card key={platform.name} className="border-border/80 bg-card/50 backdrop-blur-sm">
-                  <CardContent className="flex items-center justify-between p-6">
+                <div key={platform.name} className="border rounded-md">
+                  <div className="flex items-center justify-between p-6">
                     <div className="flex items-center gap-4">
                       {platform.icon}
                       <div>
-                        <p className="font-bold">{platform.name}</p>
+                        <p className="font-medium">{platform.name}</p>
                         <p className="text-sm text-muted-foreground">
                           {platform.version} &bull; {platform.size}
                         </p>
                       </div>
                     </div>
-                    <Button variant="outline">
+                    <Button variant="link" className="text-muted-foreground hover:text-primary">
                       <Download className="mr-2 h-4 w-4" />
                       Download
                     </Button>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
-            <Card className="bg-secondary/50 backdrop-blur-sm">
-              <CardContent className="flex items-start gap-4 p-6">
-                <Star className="h-6 w-6 text-yellow-400" />
-                <div>
-                  <h3 className="font-bold">Free Beta Access</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Get early access to ZebroldOS during our beta period. No cost, full features, with regular updates
-                    and direct feedback to our development team.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
           </div>
-          <div className="flex flex-col gap-8 rounded-lg border border-border/80 bg-card/50 p-8 backdrop-blur-sm">
+          <div className="flex flex-col gap-8 rounded-md border p-8">
             <div>
-              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">System Requirements</h2>
-              <ul className="mt-6 space-y-3">
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">System Requirements</h2>
+              <ul className="mt-6 space-y-3 text-muted-foreground">
                 {systemRequirements.map((req) => (
                   <li key={req} className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary" />
-                    <span>{req}</span>
+                    - {req}
                   </li>
                 ))}
               </ul>
             </div>
             <div className="mt-4">
-              <h3 className="font-headline text-2xl font-bold">What's Included:</h3>
-              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+              <h3 className="text-2xl font-light">What's Included:</h3>
+              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-muted-foreground">
                 {includedFeatures.map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary" />
-                    <span>{feature}</span>
+                    - {feature}
                   </li>
                 ))}
               </ul>
@@ -415,18 +331,17 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-secondary/80 py-12 text-center md:py-24 lg:py-32">
+      <section className="w-full bg-secondary/20 py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-6">
-            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
+          <div className="flex flex-col items-center space-y-4">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
               Ready to Experience the Future?
             </h2>
             <p className="max-w-[600px] text-muted-foreground">
               Download ZebroldOS today and transform how you interact with technology.
             </p>
-            <Button size="lg" asChild>
+            <Button size="lg" variant="link" asChild className="text-primary">
               <a href="/#download">
-                <Download className="mr-2 h-5 w-5" />
                 Download Now
               </a>
             </Button>
