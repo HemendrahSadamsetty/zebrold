@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -9,7 +12,11 @@ import {
   Settings2,
   Sparkles,
   Download,
+  Building,
+  Users,
+  TrendingUp,
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const features = [
   {
@@ -50,15 +57,52 @@ const features = [
   },
 ];
 
+const articleSections = [
+  {
+    icon: <Users className="h-8 w-8 text-primary" />,
+    title: 'What it Means for Drivers',
+    description:
+      'Experience a vehicle that is not just a mode of transport, but a proactive co-pilot. An AI-OS offers predictive maintenance, personalized infotainment, and unparalleled safety features, making every journey intuitive and secure.',
+  },
+  {
+    icon: <Building className="h-8 w-8 text-primary" />,
+    title: 'Opportunities for OEMs',
+    description:
+      "The shift to software-defined vehicles allows Original Equipment Manufacturers (OEMs) to create new revenue streams through over-the-air updates, subscription services, and a marketplace for in-car applications, fostering continuous customer engagement.",
+  },
+  {
+    icon: <TrendingUp className="h-8 w-8 text-primary" />,
+    title: 'The Startup Ecosystem',
+    description:
+      'For startups, this is a fertile field. The move from hardware-centric cars to software-defined vehicles opens opportunities in OS platforms, middleware, perception modules, connectivity, data analytics, and user-experience innovation.',
+  },
+];
+
 export default function AutomobilesPage() {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      setMousePosition({ x: event.clientX, y: event.clientY });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   return (
-    <div
-      className="flex w-full flex-col"
-      style={{
-        background: 'radial-gradient(ellipse 80% 50% at 50% -20%,rgba(120,119,198,0.3),hsla(0,0%,100%,0))',
-      }}
-    >
-      <section className="flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
+    <div className="flex w-full flex-col overflow-hidden">
+      <div
+        className="pointer-events-none fixed inset-0 z-[-1] transition duration-300"
+        style={{
+          background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
+        }}
+      ></div>
+
+      <section className="relative flex min-h-[calc(100vh-56px)] flex-1 flex-col items-center justify-center py-12 text-center md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <span className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-sm font-medium text-primary">
@@ -66,10 +110,10 @@ export default function AutomobilesPage() {
               The Future of Driving
             </span>
             <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
-              ZebroldOS for Automobiles
+              How the Next Generation of Vehicles Will Run on an AI-OS
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
-              An intelligent, AI-powered infotainment OS that transforms your vehicle into a safe, intuitive, and connected co-pilot for the road ahead.
+              The shift from hardware-centric cars to software-defined vehicles is here. Discover what it means for drivers, OEMs, and mobility startups.
             </p>
             <div className="flex flex-col gap-4 min-[400px]:flex-row">
               <Button size="lg">
@@ -84,6 +128,20 @@ export default function AutomobilesPage() {
         </div>
       </section>
 
+      <section className="w-full bg-background py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="grid gap-12">
+            {articleSections.map((section) => (
+              <div key={section.title} className="flex flex-col items-center gap-4">
+                {section.icon}
+                <h3 className="text-2xl font-bold">{section.title}</h3>
+                <p className="max-w-2xl text-muted-foreground">{section.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section
         id="auto-features"
         className="flex w-full flex-col items-center bg-background py-12 text-center md:py-24 lg:py-32"
@@ -91,10 +149,10 @@ export default function AutomobilesPage() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
             <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-              An OS That Understands the Road
+              Core AI-OS Capabilities
             </h2>
             <p className="max-w-[700px] text-muted-foreground md:text-xl">
-              ZebroldOS for Automobiles leverages cutting-edge AI to make every drive safer, smarter, and more enjoyable.
+              ZebroldOS for Automobiles leverages cutting-edge AI to make every drive safer, smarter, and more enjoyable, forming the backbone of the software-defined vehicle.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,6 +167,20 @@ export default function AutomobilesPage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full bg-secondary py-12 text-center md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="mx-auto max-w-3xl space-y-6">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
+              Meeting the Challenge
+            </h2>
+            <p className="text-muted-foreground">
+              Success in this new automotive era demands excellence in software architecture, robust safety and regulatory compliance, seamless localization, and, most importantly, earning user trust through reliability and transparency.
+            </p>
+            <Button size="lg">Join the Revolution</Button>
           </div>
         </div>
       </section>
