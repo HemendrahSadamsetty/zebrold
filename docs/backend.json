@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -94,9 +95,13 @@
           "type": "string",
           "enum": ["scheduled", "completed", "cancelled"],
           "description": "The current status of the appointment."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the appointment."
         }
       },
-      "required": ["userId", "scheduledAt", "status"]
+      "required": ["userId", "scheduledAt", "status", "location"]
     }
   },
   "auth": {

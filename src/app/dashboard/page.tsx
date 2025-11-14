@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { useUser, useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking, updateDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Phone, Calendar } from 'lucide-react';
+import { Phone, Calendar, MapPin } from 'lucide-react';
 
 const agreementText = `
 This End-User License Agreement ("EULA") is a legal agreement between you and Zebrold Systems Inc.
@@ -74,6 +74,7 @@ export default function DashboardPage() {
         userId: user.uid,
         scheduledAt: appointmentDate.toISOString(),
         status: 'scheduled',
+        location: 'Zebrold Systems HQ',
     };
     const appointmentDocToUpdate = doc(firestore, 'appointments', user.uid);
     // Using setDoc non-blocking because we know the doc ID.
@@ -128,7 +129,7 @@ export default function DashboardPage() {
                 <CardTitle>Onboarding Complete</CardTitle>
                 <CardDescription>You're all set. Here are your details.</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-6">
                   <div className="flex items-center gap-4">
                       <Phone className="h-6 w-6 text-muted-foreground" />
                       <div>
@@ -138,13 +139,22 @@ export default function DashboardPage() {
                   </div>
                   {isAppointmentLoading && <p>Loading appointment...</p>}
                   {appointmentData && (
-                      <div className="flex items-center gap-4">
-                          <Calendar className="h-6 w-6 text-muted-foreground" />
-                          <div>
-                              <p className="font-semibold">Your Appointment</p>
-                              <p className="text-lg text-primary">{new Date(appointmentData.scheduledAt).toLocaleDateString()}</p>
-                          </div>
-                      </div>
+                      <>
+                        <div className="flex items-center gap-4">
+                            <Calendar className="h-6 w-6 text-muted-foreground" />
+                            <div>
+                                <p className="font-semibold">Your Appointment</p>
+                                <p className="text-lg text-primary">{new Date(appointmentData.scheduledAt).toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-4">
+                            <MapPin className="h-6 w-6 text-muted-foreground" />
+                            <div>
+                                <p className="font-semibold">Location</p>
+                                <p className="text-lg text-primary">{appointmentData.location}</p>
+                            </div>
+                        </div>
+                      </>
                   )}
               </CardContent>
             </Card>
