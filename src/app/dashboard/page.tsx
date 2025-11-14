@@ -100,71 +100,73 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
-      <h1 className="mb-4 text-4xl font-extralight">Client Dashboard</h1>
-      <p className="text-muted-foreground mb-8">Welcome, {userData?.firstName || 'Client'}. Here's your personalized space.</p>
+    <div className="flex min-h-[calc(100vh-128px)] items-center justify-center p-4">
+      <div className="container mx-auto max-w-4xl">
+        <h1 className="mb-4 text-4xl font-extralight">Client Dashboard</h1>
+        <p className="text-muted-foreground mb-8">Welcome, {userData?.firstName || 'Client'}. Here's your personalized space.</p>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Welcome to ZebroldOS</CardTitle>
-            <CardDescription>Your journey into the future of operating systems starts now.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p>ZebroldOS is a revolutionary, AI-integrated operating system designed to make your digital life more intuitive, efficient, and seamless. From your mobile to your car, ZebroldOS creates a unified experience.</p>
-            <h3 className="font-semibold">How to Use:</h3>
-            <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-              <li>Explore the 'Automobiles' and 'Mobiles' sections to learn about platform-specific features.</li>
-              <li>Use natural language to command your OS.</li>
-              <li>Allow the AI to learn your habits for a personalized experience.</li>
-            </ul>
-          </CardContent>
-        </Card>
-
-        {userData?.hasSignedAgreement ? (
+        <div className="grid gap-8 md:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Onboarding Complete</CardTitle>
-              <CardDescription>You're all set. Here are your details.</CardDescription>
+              <CardTitle>Welcome to ZebroldOS</CardTitle>
+              <CardDescription>Your journey into the future of operating systems starts now.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="flex items-center gap-4">
-                    <Phone className="h-6 w-6 text-muted-foreground" />
-                    <div>
-                        <p className="font-semibold">Your Assigned Phone Number</p>
-                        <p className="text-lg font-mono text-primary">{userData.assignedPhoneNumber || 'Generating...'}</p>
-                    </div>
-                </div>
-                {isAppointmentLoading && <p>Loading appointment...</p>}
-                {appointmentData && (
-                    <div className="flex items-center gap-4">
-                        <Calendar className="h-6 w-6 text-muted-foreground" />
-                        <div>
-                            <p className="font-semibold">Your Appointment</p>
-                            <p className="text-lg text-primary">{new Date(appointmentData.scheduledAt).toLocaleDateString()}</p>
-                        </div>
-                    </div>
-                )}
+              <p>ZebroldOS is a revolutionary, AI-integrated operating system designed to make your digital life more intuitive, efficient, and seamless. From your mobile to your car, ZebroldOS creates a unified experience.</p>
+              <h3 className="font-semibold">How to Use:</h3>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>Explore the 'Automobiles' and 'Mobiles' sections to learn about platform-specific features.</li>
+                <li>Use natural language to command your OS.</li>
+                <li>Allow the AI to learn your habits for a personalized experience.</li>
+              </ul>
             </CardContent>
           </Card>
-        ) : (
-          <Card>
-            <CardHeader>
-              <CardTitle>Sign the Agreement</CardTitle>
-              <CardDescription>Please review and sign the agreement to proceed.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Textarea
-                readOnly
-                value={agreementText}
-                className="h-48 max-h-64 text-xs bg-muted/50"
-              />
-              <Button onClick={handleSignAgreement} disabled={isSigning || !user} className="w-full">
-                {isSigning ? 'Processing...' : 'Digitally Sign and Get Appointment'}
-              </Button>
-            </CardContent>
-          </Card>
-        )}
+
+          {userData?.hasSignedAgreement ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Onboarding Complete</CardTitle>
+                <CardDescription>You're all set. Here are your details.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                  <div className="flex items-center gap-4">
+                      <Phone className="h-6 w-6 text-muted-foreground" />
+                      <div>
+                          <p className="font-semibold">Your Assigned Phone Number</p>
+                          <p className="text-lg font-mono text-primary">{userData.assignedPhoneNumber || 'Generating...'}</p>
+                      </div>
+                  </div>
+                  {isAppointmentLoading && <p>Loading appointment...</p>}
+                  {appointmentData && (
+                      <div className="flex items-center gap-4">
+                          <Calendar className="h-6 w-6 text-muted-foreground" />
+                          <div>
+                              <p className="font-semibold">Your Appointment</p>
+                              <p className="text-lg text-primary">{new Date(appointmentData.scheduledAt).toLocaleDateString()}</p>
+                          </div>
+                      </div>
+                  )}
+              </CardContent>
+            </Card>
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle>Sign the Agreement</CardTitle>
+                <CardDescription>Please review and sign the agreement to proceed.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Textarea
+                  readOnly
+                  value={agreementText}
+                  className="h-48 max-h-64 text-xs bg-muted/50"
+                />
+                <Button onClick={handleSignAgreement} disabled={isSigning || !user} className="w-full">
+                  {isSigning ? 'Processing...' : 'Digitally Sign and Get Appointment'}
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
     </div>
   );
