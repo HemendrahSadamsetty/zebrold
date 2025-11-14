@@ -197,10 +197,11 @@ export default function Home() {
                 <div className="flex-1 space-y-2 max-w-lg">
                     <div>
                     <h3 className="text-xl font-medium">Hemendrah Kumar</h3>
-                    <p className="text-primary">AI Operating System Architect & Developer</p>
+                    <p className="text-primary">Machine Learning & Artificial Intelligence Engineer</p>
+                    <p className="text-muted-foreground text-sm"></p>
                     </div>
                     <p className="text-muted-foreground text-sm">
-                    With years of experience in artificial intelligence and systems development, Hemendrah has created
+                    Experience in artificial intelligence and systems development, Hemendrah has created
                     ZebroldOS as a revolutionary platform that seamlessly integrates AI capabilities into every aspect
                     of the operating system experience.
                     </p>

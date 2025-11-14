@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,10 +15,11 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
+import { useAuth, useFirestore, useUser } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc } from 'firebase/firestore';
+import { doc, setDoc } from 'firebase/firestore';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   firstName: z.string().min(1, { message: 'First name is required.' }),
@@ -31,6 +32,8 @@ const formSchema = z.object({
 export default function SignupPage() {
   const auth = useAuth();
   const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -44,14 +47,21 @@ export default function SignupPage() {
     },
   });
 
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setError(null);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-      const user = userCredential.user;
+      const createdUser = userCredential.user;
 
+      // Now that the user is created and signed in, create their profile.
       const userProfile = {
-        id: user.uid,
+        id: createdUser.uid,
         firstName: values.firstName,
         lastName: values.lastName,
         username: values.username,
@@ -59,13 +69,23 @@ export default function SignupPage() {
         userType: 'client',
       };
 
-      const userDocRef = doc(firestore, 'users', user.uid);
-      setDocumentNonBlocking(userDocRef, userProfile, { merge: true });
+      const userDocRef = doc(firestore, 'users', createdUser.uid);
+      // We can await this because we're already in an async function and the user is authenticated
+      await setDoc(userDocRef, userProfile);
+      
+      // The useEffect will handle the redirect.
 
-      // Redirect or handle successful signup
     } catch (e: any) {
       setError(e.message);
     }
+  }
+
+  if (isUserLoading || user) {
+    return (
+      <div className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   return (

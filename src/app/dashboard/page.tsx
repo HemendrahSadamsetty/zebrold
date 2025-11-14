@@ -3,12 +3,12 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { doc, serverTimestamp, collection } from 'firebase/firestore';
+import { doc, serverTimestamp, collection, setDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { useUser, useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking, updateDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Phone, Calendar, Clock } from 'lucide-react';
+import { Phone, Calendar } from 'lucide-react';
 
 const agreementText = `
 This End-User License Agreement ("EULA") is a legal agreement between you and Zebrold Systems Inc.
@@ -76,7 +76,9 @@ export default function DashboardPage() {
         status: 'scheduled',
     };
     const appointmentDocToUpdate = doc(firestore, 'appointments', user.uid);
-    updateDocumentNonBlocking(appointmentDocToUpdate, appointmentData);
+    // Using setDoc non-blocking because we know the doc ID.
+    setDocumentNonBlocking(doc(firestore, 'appointments', user.uid), appointmentData, { merge: true });
+
 
     setIsSigning(false);
   };
