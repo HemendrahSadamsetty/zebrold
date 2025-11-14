@@ -80,8 +80,10 @@ service cloud.firestore {
                     && isClient() 
                     && request.resource.data.userId == request.auth.uid;
         
-        // Only the client or an authorized company user can view the appointment.
-        allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'company');
+        // The client can view their own appointment.
+        // A company user can also view appointments.
+        allow get: if isSignedIn() && 
+                    (isOwner(appointmentId) || resource.data.userId == request.auth.uid || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'company');
 
         // No one can list, update or delete appointments directly.
         allow list, update, delete: if false;
