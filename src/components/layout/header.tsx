@@ -14,8 +14,6 @@ import Link from 'next/link';
 const navLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#download', label: 'Download' },
-  { href: '/login', label: 'Login' },
-  { href: '/signup', label: 'Sign Up' },
 ];
 
 export default function Header() {
