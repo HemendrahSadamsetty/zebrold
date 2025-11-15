@@ -30,7 +30,7 @@ export default function Header() {
             href="/"
             className="transition-colors hover:text-primary"
           >
-            <span className="text-lg font-medium tracking-tight">ZebroldOS</span>
+            <span className="text-lg font-medium tracking-tight">zebrold</span>
           </Link>
         </div>
         <div className="absolute right-0 top-8">
