@@ -44,6 +44,11 @@ const formSchema = z.object({
   personalInterests: z.string().min(10, 'Please tell us about your interests.'),
   careerGoals: z.string().min(20, 'Please describe your career goals.'),
   motivation: z.string().min(20, 'What motivates you to join our company?'),
+  problemSolving: z.string().min(20, "Describe a complex problem you've solved."),
+  teamwork: z.string().min(20, "Describe your ideal team environment."),
+  feedback: z.string().min(20, "How do you handle constructive feedback?"),
+  learning: z.string().min(20, "How do you stay up-to-date with new technologies?"),
+  achievement: z.string().min(20, "What is your greatest professional achievement?"),
   cv: z.any().refine((files) => files?.length == 1, 'CV is required.'),
 });
 
@@ -62,6 +67,11 @@ export default function ApplyPage() {
       personalInterests: '',
       careerGoals: '',
       motivation: '',
+      problemSolving: '',
+      teamwork: '',
+      feedback: '',
+      learning: '',
+      achievement: '',
     },
   });
 
@@ -194,7 +204,7 @@ export default function ApplyPage() {
               {/* Skills and More */}
                <div>
                 <h3 className="text-xl font-semibold mb-4">About You</h3>
-                <div className="space-y-4">
+                <div className="space-y-6">
                   <FormField control={form.control} name="skills" render={({ field }) => (
                     <FormItem><FormLabel>Skills</FormLabel><FormDescription>List your technical and soft skills, separated by commas.</FormDescription><FormControl><Textarea placeholder="React, Next.js, Firebase, Public Speaking..." {...field} /></FormControl><FormMessage /></FormItem>
                   )}/>
@@ -206,6 +216,21 @@ export default function ApplyPage() {
                   )}/>
                    <FormField control={form.control} name="motivation" render={({ field }) => (
                     <FormItem><FormLabel>What interests you about working at Zebrold Systems?</FormLabel><FormControl><Textarea placeholder="I am drawn to Zebrold's mission because..." {...field} /></FormControl><FormMessage /></FormItem>
+                  )}/>
+                  <FormField control={form.control} name="problemSolving" render={({ field }) => (
+                    <FormItem><FormLabel>Describe a complex problem you've solved.</FormLabel><FormDescription>Provide an example of a challenging situation and how you approached it.</FormDescription><FormControl><Textarea placeholder="For example, I once had to debug a critical performance issue in a production system..." {...field} /></FormControl><FormMessage /></FormItem>
+                  )}/>
+                  <FormField control={form.control} name="teamwork" render={({ field }) => (
+                    <FormItem><FormLabel>Describe your ideal team environment.</FormLabel><FormDescription>What kind of team culture do you thrive in?</FormDescription><FormControl><Textarea placeholder="I work best in a collaborative environment where ideas are shared freely..." {...field} /></FormControl><FormMessage /></FormItem>
+                  )}/>
+                  <FormField control={form.control} name="feedback" render={({ field }) => (
+                    <FormItem><FormLabel>How do you approach giving and receiving feedback?</FormLabel><FormControl><Textarea placeholder="I believe feedback is crucial for growth and I always try to provide it constructively..." {...field} /></FormControl><FormMessage /></FormItem>
+                  )}/>
+                  <FormField control={form.control} name="learning" render={({ field }) => (
+                    <FormItem><FormLabel>How do you stay up-to-date with new technologies and industry trends?</FormLabel><FormControl><Textarea placeholder="I follow tech blogs, attend webinars, and work on personal projects..." {...field} /></FormControl><FormMessage /></FormItem>
+                  )}/>
+                  <FormField control={form.control} name="achievement" render={({ field }) => (
+                    <FormItem><FormLabel>What do you consider your greatest professional achievement so far?</FormLabel><FormControl><Textarea placeholder="My greatest achievement was leading a project that resulted in..." {...field} /></FormControl><FormMessage /></FormItem>
                   )}/>
                 </div>
               </div>
