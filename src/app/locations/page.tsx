@@ -2,26 +2,58 @@
 
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 
 const locationsByRegion = {
-  'Asia Pacific': [
-    { name: 'Head Office', city: 'Vishakapatnam, India' },
-    { name: 'Mobile Software', city: 'Seoul, South Korea' },
-  ],
-  'Europe': [
-    { name: 'Automobiles Main Branch', city: 'Frankfurt, Germany' },
-  ],
-  'North America': [],
-  'Latin America': [],
-  'Africa & Middle East': [],
+  'Asia Pacific': {
+    offices: [
+      { name: 'Head Office', city: 'Vishakapatnam, India' },
+      { name: 'Mobile Software', city: 'Seoul, South Korea' },
+    ],
+    image: {
+      src: 'https://picsum.photos/seed/asia/1200/600',
+      hint: 'asia map',
+    }
+  },
+  'Europe': {
+    offices: [
+      { name: 'Automobiles Main Branch', city: 'Frankfurt, Germany' },
+    ],
+    image: {
+        src: 'https://picsum.photos/seed/europe/1200/600',
+        hint: 'europe map',
+    }
+  },
+  'North America': {
+      offices: [],
+      image: {
+        src: 'https://picsum.photos/seed/north-america/1200/600',
+        hint: 'north america map',
+      }
+  },
+  'Latin America': {
+      offices: [],
+      image: {
+        src: 'https://picsum.photos/seed/south-america/1200/600',
+        hint: 'south america map',
+      }
+  },
+  'Africa & Middle East': {
+      offices: [],
+      image: {
+        src: 'https://picsum.photos/seed/africa/1200/600',
+        hint: 'africa map',
+      }
+  },
 };
 
 type Region = keyof typeof locationsByRegion;
 
 export default function LocationsPage() {
   const [activeTab, setActiveTab] = useState<Region>('Asia Pacific');
+
+  const activeRegionData = locationsByRegion[activeTab];
 
   return (
     <div className="w-full bg-background text-foreground">
@@ -47,19 +79,20 @@ export default function LocationsPage() {
             
             <div className="mt-8 relative">
                 <Image
-                    src="https://picsum.photos/seed/map/1200/600"
-                    alt="World map"
+                    key={activeTab}
+                    src={activeRegionData.image.src}
+                    alt={`${activeTab} map`}
                     fill
-                    className="object-cover rounded-lg"
-                    data-ai-hint="world map"
+                    className="object-cover rounded-lg transition-opacity duration-300"
+                    data-ai-hint={activeRegionData.image.hint}
                 />
                 <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
                     <Card className="md:col-span-1 bg-background/80 backdrop-blur-sm">
                         <CardContent className="p-6">
                              <h2 className="text-2xl font-semibold mb-4 text-left">{activeTab}</h2>
                             <div className="space-y-4 text-left">
-                                {locationsByRegion[activeTab].length > 0 ? (
-                                    locationsByRegion[activeTab].map((loc) => (
+                                {activeRegionData.offices.length > 0 ? (
+                                    activeRegionData.offices.map((loc) => (
                                         <div key={loc.name}>
                                             <h3 className="font-semibold text-primary">{loc.name}</h3>
                                             <p className="text-muted-foreground">{loc.city}</p>
