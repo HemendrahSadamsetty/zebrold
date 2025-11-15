@@ -2,13 +2,13 @@
 'use client';
 
 import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-  DialogClose,
-} from '@/components/ui/dialog';
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import Link from 'next/link';
 
 const navLinks = [
@@ -34,30 +34,30 @@ export default function Header() {
           </Link>
         </div>
         <div className="absolute right-0 top-8">
-          <Dialog>
-            <DialogTrigger asChild>
+          <Sheet>
+            <SheetTrigger asChild>
               <Button
                 variant="outline"
                 className="flex h-12 items-center gap-2 border border-border bg-background/50 px-6 backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 Menu <Menu className="h-4 w-4" />
               </Button>
-            </DialogTrigger>
-            <DialogContent className="w-full max-w-xs bg-background/90 backdrop-blur-sm">
-                <nav className="flex flex-col items-stretch justify-center gap-2 text-center p-4">
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full max-w-sm bg-background/90 backdrop-blur-sm p-8">
+                <nav className="flex flex-col items-stretch justify-center gap-2 text-center h-full">
                   {navLinks.map((link) => (
-                    <DialogClose key={link.href} asChild>
+                    <SheetClose key={link.href} asChild>
                       <Link
                         href={link.href}
                         className="rounded-md border p-4 text-xl font-light tracking-tight text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                       >
                         {link.label}
                       </Link>
-                    </DialogClose>
+                    </SheetClose>
                   ))}
                 </nav>
-            </DialogContent>
-          </Dialog>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
