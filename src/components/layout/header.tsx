@@ -15,6 +15,7 @@ const navLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#download', label: 'Download' },
   { href: '/experience', label: 'Share Experience' },
+  { href: '/apply', label: 'Apply for Jobs' },
   { href: '/login', label: 'Login' },
   { href: '/signup', label: 'Sign Up' },
 ];
