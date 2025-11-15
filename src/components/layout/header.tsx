@@ -14,6 +14,7 @@ import Link from 'next/link';
 const navLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#download', label: 'Download' },
+  { href: '/locations', label: 'Locations' },
   { href: '/experience', label: 'Share Experience' },
   { href: '/apply', label: 'Apply for Jobs' },
   { href: '/login', label: 'Login' },
