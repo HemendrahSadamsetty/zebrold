@@ -126,12 +126,12 @@ const detailedFeatures = [
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Automobiles OS',
+      title: 'Automobiles Main Branch',
       address: 'Frankfurt, Germany',
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Mobile OS',
+      title: 'Mobile Software',
       address: 'Seoul, South Korea',
     },
   ];
