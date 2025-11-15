@@ -24,6 +24,8 @@ const workExperienceSchema = z.object({
   role: z.string().min(1, 'Role is required.'),
   duration: z.string().min(1, 'Duration is required.'),
   description: z.string().min(1, 'Description is required.'),
+  projectDetails: z.string().min(20, 'Please describe a key project.'),
+  problemDetails: z.string().min(20, 'Please describe a problem you solved.'),
 });
 
 const educationSchema = z.object({
@@ -61,7 +63,7 @@ export default function ApplyPage() {
       phone: '',
       address: '',
       professionalSummary: '',
-      workExperience: [{ company: '', role: '', duration: '', description: '' }],
+      workExperience: [{ company: '', role: '', duration: '', description: '', projectDetails: '', problemDetails: '' }],
       education: [{ institution: '', degree: '', graduationYear: '' }],
       skills: '',
       personalInterests: '',
@@ -160,7 +162,13 @@ export default function ApplyPage() {
                             <FormItem><FormLabel>Duration</FormLabel><FormControl><Input placeholder="e.g., Jan 2020 - Present" {...field} /></FormControl><FormMessage /></FormItem>
                         )}/>
                         <FormField control={form.control} name={`workExperience.${index}.description`} render={({ field }) => (
-                            <FormItem><FormLabel>Job Description & Achievements</FormLabel><FormControl><Textarea placeholder="Describe your responsibilities and key achievements." {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>Job Description & Responsibilities</FormLabel><FormControl><Textarea placeholder="Describe your main responsibilities." {...field} /></FormControl><FormMessage /></FormItem>
+                        )}/>
+                        <FormField control={form.control} name={`workExperience.${index}.projectDetails`} render={({ field }) => (
+                            <FormItem><FormLabel>Key Project Details</FormLabel><FormControl><Textarea placeholder="Describe a significant project you worked on in this role." {...field} /></FormControl><FormMessage /></FormItem>
+                        )}/>
+                        <FormField control={form.control} name={`workExperience.${index}.problemDetails`} render={({ field }) => (
+                            <FormItem><FormLabel>Problem Solving Example</FormLabel><FormControl><Textarea placeholder="Describe a specific, challenging problem you solved in this role and how you approached it." {...field} /></FormControl><FormMessage /></FormItem>
                         )}/>
                         <Button type="button" variant="ghost" size="icon" onClick={() => removeWork(index)} disabled={workFields.length <= 1} className="absolute top-2 right-2">
                             <Trash2 className="h-5 w-5 text-destructive" />
@@ -168,7 +176,7 @@ export default function ApplyPage() {
                     </div>
                   ))}
                 </div>
-                <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => appendWork({ company: '', role: '', duration: '', description: '' })}>
+                <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => appendWork({ company: '', role: '', duration: '', description: '', projectDetails: '', problemDetails: '' })}>
                   <PlusCircle className="mr-2 h-4 w-4" /> Add Experience
                 </Button>
               </div>
