@@ -41,13 +41,13 @@ export default function Header() {
                 Menu <Menu className="h-4 w-4" />
               </Button>
             </DialogTrigger>
-            <DialogContent className="w-full max-w-sm bg-background/80 backdrop-blur-sm">
-                <nav className="flex flex-col items-center justify-center gap-4 text-center p-8">
+            <DialogContent className="w-full max-w-xs bg-background/90 backdrop-blur-sm">
+                <nav className="flex flex-col items-stretch justify-center gap-2 text-center p-4">
                   {navLinks.map((link) => (
                     <DialogClose key={link.href} asChild>
                       <Link
                         href={link.href}
-                        className="text-2xl font-light tracking-tight text-foreground transition-colors hover:text-primary"
+                        className="rounded-md border p-4 text-xl font-light tracking-tight text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                       >
                         {link.label}
                       </Link>
