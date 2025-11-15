@@ -207,7 +207,7 @@ export default function Home() {
       <div id="about" className="w-full border-t p-6 md:p-10">
        <div className="container px-4 md:px-6">
             <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
-                About Zebrold Systems
+                About Zebrold
             </h2>
             <div className="flex flex-col items-center justify-center text-center gap-8 sm:flex-row sm:text-left sm:items-start">
                 <div className="flex h-24 w-24 items-center justify-center rounded-full border">
@@ -215,7 +215,7 @@ export default function Home() {
                 </div>
                 <div className="flex-1 space-y-4 max-w-2xl">
                     <p className="text-muted-foreground">
-                        Zebrold Systems is a forward-thinking technology company dedicated to redefining the relationship between humans and machines. Founded by Hemendrah Kumar, a visionary Machine Learning and AI Engineer, Zebrold is pioneering the next generation of operating systems. Our flagship product, ZebroldOS, seamlessly integrates advanced artificial intelligence into every layer of the user experience, from desktops and mobile devices to automobiles. Our mission is to create technology that is not just smart, but intuitive, predictive, and a true extension of the user. By focusing on a unified ecosystem, Zebrold Systems is building the future of computing, one intelligent interaction at a time.
+                        Zebrold is a forward-thinking technology company dedicated to redefining the relationship between humans and machines. Founded by Hemendrah Kumar, a visionary Machine Learning and AI Engineer, Zebrold is pioneering the next generation of operating systems. Our flagship product, ZebroldOS, seamlessly integrates advanced artificial intelligence into every layer of the user experience, from desktops and mobile devices to automobiles. Our mission is to create technology that is not just smart, but intuitive, predictive, and a true extension of the user. By focusing on a unified ecosystem, Zebrold is building the future of computing, one intelligent interaction at a time.
                     </p>
                     <div className="flex items-center gap-2 justify-center sm:justify-start">
                          <div className="flex flex-col">
