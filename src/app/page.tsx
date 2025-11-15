@@ -28,18 +28,21 @@ const platforms = [
     name: 'ZebroldOS Desktop',
     version: 'v2.1.0',
     size: '4.2GB',
+    href: '/download/desktop',
   },
   {
     icon: <Smartphone className="h-8 w-8 text-muted-foreground" />,
     name: 'ZebroldOS Mobile',
     version: 'v2.1.0',
     size: '1.8GB',
+    href: '/download/mobile',
   },
   {
     icon: <Server className="h-8 w-8 text-muted-foreground" />,
     name: 'ZebroldOS Server',
     version: 'v2.1.0',
     size: '2.9GB',
+    href: '/download/server',
   },
 ];
 
@@ -245,7 +248,7 @@ export default function Home() {
             <div className="flex flex-col items-center space-y-4 text-center">
                 <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>
                 <p className="max-w-[700px] text-muted-foreground md:text-lg">
-                    Download ZebroldOS today and transform how you interact with technology.
+                    Request a download link for ZebroldOS and transform how you interact with technology.
                 </p>
             </div>
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -258,9 +261,11 @@ export default function Home() {
                             {platform.version} &bull; {platform.size}
                             </p>
                         </div>
-                        <Button variant="outline" className="w-full">
-                            <Download className="mr-2 h-4 w-4" />
-                            Download
+                        <Button variant="outline" className="w-full" asChild>
+                            <Link href={platform.href}>
+                                <Download className="mr-2 h-4 w-4" />
+                                Request Download
+                            </Link>
                         </Button>
                     </div>
                 ))}
