@@ -215,7 +215,7 @@ export default function Home() {
                 </div>
                 <div className="flex-1 space-y-4 max-w-2xl">
                     <p className="text-muted-foreground">
-                        Zebrold is a forward-thinking technology company dedicated to redefining the relationship between humans and machines. Founded by Hemendrah Kumar, a visionary Machine Learning and AI Engineer, Zebrold is pioneering the next generation of operating systems. Our flagship product, ZebroldOS, seamlessly integrates advanced artificial intelligence into every layer of the user experience, from desktops and mobile devices to automobiles. Our mission is to create technology that is not just smart, but intuitive, predictive, and a true extension of the user. By focusing on a unified ecosystem, Zebrold is building the future of computing, one intelligent interaction at a time.
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
                     </p>
                     <div className="flex items-center gap-2 justify-center sm:justify-start">
                          <div className="flex flex-col">
