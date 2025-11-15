@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -19,7 +17,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlusCircle, Trash2 } from 'lucide-react';
-import { useUser } from '@/firebase';
 import { Separator } from '@/components/ui/separator';
 
 const workExperienceSchema = z.object({
@@ -51,9 +48,6 @@ const formSchema = z.object({
 });
 
 export default function ApplyPage() {
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -80,24 +74,12 @@ export default function ApplyPage() {
     control: form.control,
     name: 'education',
   });
-  
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/login');
-    } else if (user) {
-        form.setValue('email', user.email || '');
-    }
-  }, [user, isUserLoading, router, form]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     console.log(values);
     alert('Thank you for your application! We will get back to you soon.');
     form.reset();
   };
-  
-  if (isUserLoading || !user) {
-      return <div className="flex h-screen items-center justify-center">Loading...</div>;
-  }
 
   return (
     <div className="container mx-auto max-w-4xl p-4 md:p-8">
@@ -121,7 +103,7 @@ export default function ApplyPage() {
                   )}/>
                   <div className="grid md:grid-cols-2 gap-4">
                     <FormField control={form.control} name="email" render={({ field }) => (
-                        <FormItem><FormLabel>Email</FormLabel><FormControl><Input placeholder="name@example.com" {...field} readOnly /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel>Email</FormLabel><FormControl><Input placeholder="name@example.com" {...field} /></FormControl><FormMessage /></FormItem>
                     )}/>
                     <FormField control={form.control} name="phone" render={({ field }) => (
                         <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input placeholder="+1 (555) 123-4567" {...field} /></FormControl><FormMessage /></FormItem>
