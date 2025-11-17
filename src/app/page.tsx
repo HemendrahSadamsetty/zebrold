@@ -214,21 +214,16 @@ export default function Home() {
             <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
                 About Zebrold
             </h2>
-            <div className="flex flex-col items-center justify-center text-center gap-8 sm:flex-row sm:text-left sm:items-start">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border">
-                    <User className="h-12 w-12 text-muted-foreground" />
-                </div>
-                <div className="flex-1 space-y-4 max-w-2xl">
-                    <p className="text-muted-foreground">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
-                    </p>
-                    <div className="flex items-center gap-2 justify-center sm:justify-start">
-                         <div className="flex flex-col">
-                            <h3 className="font-medium text-primary">Hemendrah Kumar</h3>
-                            <p className="text-sm text-muted-foreground">Founder & Chief Architect</p>
-                        </div>
+            <div className="grid md:grid-cols-3 gap-8 items-start">
+                <div className="md:col-span-1 flex flex-col items-center text-center gap-4">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full border">
+                        <User className="h-12 w-12 text-muted-foreground" />
                     </div>
-                    <div className="flex gap-1 justify-center sm:justify-start">
+                     <div className="flex flex-col">
+                        <h3 className="font-medium text-primary">Hemendrah Kumar</h3>
+                        <p className="text-sm text-muted-foreground">Founder & Chief Architect</p>
+                    </div>
+                    <div className="flex gap-1 justify-center">
                         <Button variant="ghost" size="icon" asChild>
                             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                                 <Linkedin className="h-5 w-5 text-muted-foreground" />
@@ -240,6 +235,11 @@ export default function Home() {
                             </a>
                         </Button>
                     </div>
+                </div>
+                <div className="md:col-span-2 space-y-4">
+                    <p className="text-muted-foreground leading-relaxed">
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
+                    </p>
                 </div>
             </div>
         </div>
