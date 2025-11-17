@@ -234,7 +234,7 @@ export default function Home() {
             <div className="max-w-3xl mx-auto">
                 <div className="space-y-4 text-center">
                     <p className="text-muted-foreground leading-relaxed">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Under the leadership of founder and CEO Hemendrah Kumar, Zebrold continues to push the boundaries of innovation. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
                     </p>
                 </div>
             </div>
@@ -294,7 +294,7 @@ export default function Home() {
         </div>
       </section>
       
-      <div id="download" className="w-full border-t bg-muted/30 p-6 md:p-10">
+      <div id="download" className="w-full border-t bg-background p-6 md:p-10">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
                 <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>
