@@ -8,7 +8,7 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, MapPin } from 'lucide-react';
 import Link from 'next/link';
 
 const navLinks = [
@@ -33,7 +33,16 @@ export default function Header() {
             <span className="text-3xl font-medium tracking-tight">Zebrold</span>
           </Link>
         </div>
-        <div className="absolute right-0 top-8">
+        <div className="absolute right-0 top-8 flex items-center gap-2">
+            <Button
+                asChild
+                variant="outline"
+                className="flex h-12 items-center gap-2 border border-border bg-background/50 px-6 backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+                <Link href="/locations">
+                    View Locations <MapPin className="h-4 w-4" />
+                </Link>
+            </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button
