@@ -22,6 +22,7 @@ import {
   Briefcase,
   PenSquare,
   BookOpen,
+  TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -261,33 +262,89 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full border-t bg-muted/30">
-        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2">
-          <div className="p-6 text-center md:p-10 flex flex-col items-center justify-center md:border-r">
+      <section className="w-full border-t bg-muted/30 p-6 md:p-10">
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
              <div className="flex flex-col items-center space-y-4 text-center">
-                <div className="mx-auto bg-background rounded-full p-3 w-fit mb-2">
+                <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
                   <Briefcase className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Shape the Future With Us</h2>
-                <p className="max-w-md text-muted-foreground md:text-lg">
+                <h2 className="text-2xl font-light tracking-tighter">Shape the Future With Us</h2>
+                <p className="max-w-md text-muted-foreground text-sm">
                   We are always looking for passionate and talented individuals to join our team. Explore our open roles.
                 </p>
-                <Button asChild>
+                <Button asChild variant="outline">
                   <Link href="/apply">View Careers</Link>
                 </Button>
             </div>
           </div>
-          <div className="p-6 text-center md:p-10 flex flex-col items-center justify-center">
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
             <div className="flex flex-col items-center space-y-4 text-center">
-                  <div className="mx-auto bg-background rounded-full p-3 w-fit mb-2">
+                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
                       <PenSquare className="h-8 w-8 text-muted-foreground" />
                   </div>
-                  <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Help Us Innovate</h2>
-                  <p className="max-w-md text-muted-foreground md:text-lg">
+                  <h2 className="text-2xl font-light tracking-tighter">Help Us Innovate</h2>
+                  <p className="max-w-md text-muted-foreground text-sm">
                       Your feedback is crucial. Share your experience and tell us what you want to see in the future.
                   </p>
-                  <Button asChild>
+                  <Button asChild variant="outline">
                       <Link href="/experience">Share Your Experience</Link>
+                  </Button>
+              </div>
+          </div>
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                      <BookOpen className="h-8 w-8 text-muted-foreground" />
+                  </div>
+                  <h2 className="text-2xl font-light tracking-tighter">Explore Our Blog</h2>
+                  <p className="max-w-md text-muted-foreground text-sm">
+                      Read our latest insights, stories, and news from the team building the future of computing.
+                  </p>
+                  <Button asChild variant="outline">
+                      <Link href="/blog">Read The Blog</Link>
+                  </Button>
+              </div>
+          </div>
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                      <MapPin className="h-8 w-8 text-muted-foreground" />
+                  </div>
+                  <h2 className="text-2xl font-light tracking-tighter">Our Global Presence</h2>
+                  <p className="max-w-md text-muted-foreground text-sm">
+                    Innovating across borders. Our offices are centers of creativity and engineering excellence.
+                  </p>
+                  <Button asChild variant="outline">
+                      <Link href="/locations">View Locations</Link>
+                  </Button>
+              </div>
+          </div>
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                      <Code className="h-8 w-8 text-muted-foreground" />
+                  </div>
+                  <h2 className="text-2xl font-light tracking-tighter">For Developers</h2>
+                  <p className="max-w-md text-muted-foreground text-sm">
+                    Discover powerful APIs, SDKs, and tools for building on the Zebrold ecosystem.
+                  </p>
+                  <Button asChild variant="outline">
+                      <Link href="#">Developer Resources</Link>
+                  </Button>
+              </div>
+          </div>
+          <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                      <TrendingUp className="h-8 w-8 text-muted-foreground" />
+                  </div>
+                  <h2 className="text-2xl font-light tracking-tighter">Investor Relations</h2>
+                  <p className="max-w-md text-muted-foreground text-sm">
+                    Information for our investors, including financial reports, stock information, and company news.
+                  </p>
+                  <Button asChild variant="outline">
+                      <Link href="/investor-relations">View Investor Info</Link>
                   </Button>
               </div>
           </div>
