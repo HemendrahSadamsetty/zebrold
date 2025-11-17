@@ -233,9 +233,7 @@ export default function Home() {
             </h2>
             <div className="grid md:grid-cols-3 gap-8 items-center">
                 <div className="md:col-span-1 flex flex-col items-center text-center gap-4">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border">
-                        <User className="h-12 w-12 text-muted-foreground" />
-                    </div>
+                    <User className="h-12 w-12 text-muted-foreground" />
                      <div className="flex flex-col">
                         <h3 className="font-medium text-primary">Hemendrah Kumar</h3>
                         <p className="text-sm text-muted-foreground">Founder & Chief Architect</p>
