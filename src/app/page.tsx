@@ -278,6 +278,26 @@ export default function Home() {
       <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4 text-center">
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Our Global Presence</h2>
+              <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                Innovating across borders. Our offices are centers of creativity and engineering excellence.
+              </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {locations.map((location) => (
+              <div key={location.title} className="flex flex-col items-center gap-4 text-center">
+                {location.icon}
+                <h3 className="text-xl font-medium">{location.title}</h3>
+                <p className="text-muted-foreground">{location.address}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full border-t bg-muted/30 p-6 text-center md:p-10">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-4 text-center">
               <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
                 <Briefcase className="h-8 w-8 text-muted-foreground" />
               </div>
@@ -292,7 +312,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full border-t bg-muted/30 p-6 text-center md:p-10">
+      <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
                 <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
