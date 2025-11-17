@@ -180,36 +180,6 @@ export default function Home() {
         </div>
       </section>
       
-      <div id="download" className="w-full border-t bg-muted/30 p-6 md:p-10">
-        <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center space-y-4 text-center">
-                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>
-                <p className="max-w-[700px] text-muted-foreground md:text-lg">
-                    Request a download link for ZebroldOS and transform how you interact with technology.
-                </p>
-            </div>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
-                {platforms.map((platform) => (
-                    <div key={platform.name} className="border rounded-lg p-4 flex flex-col items-center text-center gap-4">
-                        {platform.icon}
-                        <div>
-                            <p className="font-medium">{platform.name}</p>
-                            <p className="text-sm text-muted-foreground">
-                            {platform.version} &bull; {platform.size}
-                            </p>
-                        </div>
-                        <Button variant="outline" className="w-full" asChild>
-                            <Link href={platform.href}>
-                                <Download className="mr-2 h-4 w-4" />
-                                Request Download
-                            </Link>
-                        </Button>
-                    </div>
-                ))}
-            </div>
-        </div>
-      </div>
-      
       <section className="w-full border-t bg-background p-6 md:p-10">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
@@ -344,6 +314,36 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <div id="download" className="w-full border-t bg-muted/30 p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>
+                <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                    Request a download link for ZebroldOS and transform how you interact with technology.
+                </p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {platforms.map((platform) => (
+                    <div key={platform.name} className="border rounded-lg p-4 flex flex-col items-center text-center gap-4">
+                        {platform.icon}
+                        <div>
+                            <p className="font-medium">{platform.name}</p>
+                            <p className="text-sm text-muted-foreground">
+                            {platform.version} &bull; {platform.size}
+                            </p>
+                        </div>
+                        <Button variant="outline" className="w-full" asChild>
+                            <Link href={platform.href}>
+                                <Download className="mr-2 h-4 w-4" />
+                                Request Download
+                            </Link>
+                        </Button>
+                    </div>
+                ))}
+            </div>
+        </div>
+      </div>
     </div>
   );
 }
