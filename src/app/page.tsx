@@ -226,42 +226,7 @@ export default function Home() {
             </div>
         </div>
       </section>
-
-      <div id="about" className="w-full border-t p-6 md:p-10">
-       <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
-                About Zebrold
-            </h2>
-            <div className="max-w-3xl mx-auto">
-                <div className="space-y-4 text-center">
-                    <p className="text-muted-foreground leading-relaxed">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Under the leadership of founder and CEO Hemendrah Kumar, Zebrold continues to push the boundaries of innovation. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
-                    </p>
-                </div>
-            </div>
-        </div>
-      </div>
-
-      <section className="w-full border-t p-6 text-center md:p-10">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-4 text-center">
-              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Our Global Presence</h2>
-              <p className="max-w-[700px] text-muted-foreground md:text-lg">
-                Innovating across borders. Our offices are centers of creativity and engineering excellence.
-              </p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {locations.map((location) => (
-              <div key={location.title} className="flex flex-col items-center gap-4 text-center">
-                {location.icon}
-                <h3 className="text-xl font-medium">{location.title}</h3>
-                <p className="text-muted-foreground">{location.address}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       <section className="w-full border-t bg-muted/30 p-6 md:p-10">
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="p-6 text-center flex flex-col items-center justify-center rounded-lg border bg-background">
@@ -350,7 +315,42 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
+      <div id="about" className="w-full border-t p-6 md:p-10">
+       <div className="container px-4 md:px-6">
+            <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
+                About Zebrold
+            </h2>
+            <div className="max-w-3xl mx-auto">
+                <div className="space-y-4 text-center">
+                    <p className="text-muted-foreground leading-relaxed">
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Under the leadership of founder and CEO Hemendrah Kumar, Zebrold continues to push the boundaries of innovation. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
+                    </p>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <section className="w-full border-t p-6 text-center md:p-10">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-4 text-center">
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Our Global Presence</h2>
+              <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                Innovating across borders. Our offices are centers of creativity and engineering excellence.
+              </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {locations.map((location) => (
+              <div key={location.title} className="flex flex-col items-center gap-4 text-center">
+                {location.icon}
+                <h3 className="text-xl font-medium">{location.title}</h3>
+                <p className="text-muted-foreground">{location.address}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <div id="download" className="w-full border-t bg-background p-6 md:p-10">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
