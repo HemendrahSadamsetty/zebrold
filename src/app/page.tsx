@@ -21,6 +21,7 @@ import {
   MapPin,
   Briefcase,
   PenSquare,
+  BookOpen,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -178,72 +179,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <section className="w-full border-t bg-muted/30 p-6 md:p-10">
-        <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center space-y-4 text-center">
-                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
-                A Symphony of Features
-                </h2>
-                <p className="max-w-[700px] text-muted-foreground md:text-lg">
-                Explore the powerful AI capabilities built into the core of ZebroldOS.
-                </p>
-            </div>
-            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {detailedFeatures.map((feature) => (
-                    <div key={feature.title} className="text-center flex flex-col items-center gap-4">
-                        <div className="flex items-center gap-4">
-                            {feature.icon}
-                            <h3 className="text-lg font-medium">{feature.title}</h3>
-                        </div>
-                        <ul className="mt-2 space-y-2 text-muted-foreground text-sm">
-                            {feature.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                               - {item}
-                            </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-        </div>
-      </section>
-
-      <div id="about" className="w-full border-t p-6 md:p-10">
-       <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
-                About Zebrold
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8 items-start">
-                <div className="md:col-span-1 flex flex-col items-center text-center gap-4">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border">
-                        <User className="h-12 w-12 text-muted-foreground" />
-                    </div>
-                     <div className="flex flex-col">
-                        <h3 className="font-medium text-primary">Hemendrah Kumar</h3>
-                        <p className="text-sm text-muted-foreground">Founder & Chief Architect</p>
-                    </div>
-                    <div className="flex gap-1 justify-center">
-                        <Button variant="ghost" size="icon" asChild>
-                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                                <Linkedin className="h-5 w-5 text-muted-foreground" />
-                            </a>
-                        </Button>
-                        <Button variant="ghost" size="icon" asChild>
-                            <a href="mailto:contact@zebrold.com" aria-label="Mail">
-                                <Mail className="h-5 w-5 text-muted-foreground" />
-                            </a>
-                        </Button>
-                    </div>
-                </div>
-                <div className="md:col-span-2 space-y-4">
-                    <p className="text-muted-foreground leading-relaxed">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
-                    </p>
-                </div>
-            </div>
-        </div>
-      </div>
       
       <div id="download" className="w-full border-t bg-muted/30 p-6 md:p-10">
         <div className="container px-4 md:px-6">
@@ -274,6 +209,88 @@ export default function Home() {
             </div>
         </div>
       </div>
+      
+      <section className="w-full border-t bg-background p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
+                What We Do
+                </h2>
+                <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                Explore the powerful AI capabilities built into the core of ZebroldOS.
+                </p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {detailedFeatures.map((feature) => (
+                    <div key={feature.title} className="text-center flex flex-col items-center gap-4">
+                        <div className="flex items-center gap-4">
+                            {feature.icon}
+                            <h3 className="text-lg font-medium">{feature.title}</h3>
+                        </div>
+                        <ul className="mt-2 space-y-2 text-muted-foreground text-sm">
+                            {feature.items.map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                               - {item}
+                            </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+      </section>
+
+      <section className="w-full border-t bg-muted/30 p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
+                What We Think
+                </h2>
+                <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                Insights, stories, and news from the team building the future of computing.
+                </p>
+                 <Button asChild>
+                  <Link href="/blog">Explore our Blog</Link>
+                </Button>
+            </div>
+        </div>
+      </section>
+
+      <div id="about" className="w-full border-t p-6 md:p-10">
+       <div className="container px-4 md:px-6">
+            <h2 className="text-3xl font-light tracking-tight mb-8 text-center">
+                About Zebrold
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 items-center">
+                <div className="md:col-span-1 flex flex-col items-center text-center gap-4">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full border">
+                        <User className="h-12 w-12 text-muted-foreground" />
+                    </div>
+                     <div className="flex flex-col">
+                        <h3 className="font-medium text-primary">Hemendrah Kumar</h3>
+                        <p className="text-sm text-muted-foreground">Founder & Chief Architect</p>
+                    </div>
+                    <div className="flex gap-1 justify-center">
+                        <Button variant="ghost" size="icon" asChild>
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <Linkedin className="h-5 w-5 text-muted-foreground" />
+                            </a>
+                        </Button>
+                        <Button variant="ghost" size="icon" asChild>
+                            <a href="mailto:contact@zebrold.com" aria-label="Mail">
+                                <Mail className="h-5 w-5 text-muted-foreground" />
+                            </a>
+                        </Button>
+                    </div>
+                </div>
+                <div className="md:col-span-2 space-y-4">
+                    <p className="text-muted-foreground leading-relaxed">
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
+                    </p>
+                </div>
+            </div>
+        </div>
+      </div>
 
       <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
@@ -299,7 +316,7 @@ export default function Home() {
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2">
           <div className="p-6 text-center md:p-10 flex flex-col items-center justify-center md:border-r">
              <div className="flex flex-col items-center space-y-4 text-center">
-                <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                <div className="mx-auto bg-background rounded-full p-3 w-fit mb-2">
                   <Briefcase className="h-8 w-8 text-muted-foreground" />
                 </div>
                 <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Shape the Future With Us</h2>
@@ -313,7 +330,7 @@ export default function Home() {
           </div>
           <div className="p-6 text-center md:p-10 flex flex-col items-center justify-center">
             <div className="flex flex-col items-center space-y-4 text-center">
-                  <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                  <div className="mx-auto bg-background rounded-full p-3 w-fit mb-2">
                       <PenSquare className="h-8 w-8 text-muted-foreground" />
                   </div>
                   <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Help Us Innovate</h2>
