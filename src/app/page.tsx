@@ -19,6 +19,8 @@ import {
   Mail,
   Bookmark,
   MapPin,
+  Briefcase,
+  PenSquare,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -272,6 +274,40 @@ export default function Home() {
             </div>
         </div>
       </div>
+
+      <section className="w-full border-t p-6 text-center md:p-10">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-4 text-center">
+              <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                <Briefcase className="h-8 w-8 text-muted-foreground" />
+              </div>
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Shape the Future With Us</h2>
+              <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                We are always looking for passionate and talented individuals to join our team. Explore our open roles and help us build the next generation of computing.
+              </p>
+              <Button asChild>
+                <Link href="/apply">View Careers</Link>
+              </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full border-t bg-muted/30 p-6 text-center md:p-10">
+        <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+                <div className="mx-auto bg-muted rounded-full p-3 w-fit mb-2">
+                    <PenSquare className="h-8 w-8 text-muted-foreground" />
+                </div>
+                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Help Us Innovate</h2>
+                <p className="max-w-[700px] text-muted-foreground md:text-lg">
+                    Your feedback is crucial. Share your experience with your current devices and tell us what you want to see in the future of operating systems.
+                </p>
+                <Button asChild>
+                    <Link href="/experience">Share Your Experience</Link>
+                </Button>
+            </div>
+        </div>
+      </section>
     </div>
   );
 }
