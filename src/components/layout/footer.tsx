@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 
 const footerSections = [
@@ -30,23 +31,23 @@ const footerSections = [
   {
     title: 'Research and technology',
     links: [
-      { label: 'Zebrold AI', href: '#' },
-      { label: 'Zebrold Cloud', href: '#' },
-      { label: 'Zebrold DeepMind', href: '#' },
-      { label: 'For Developers', href: '#' },
-      { label: 'Zebrold Labs', href: '#' },
-      { label: 'Research', href: '#' },
+      { label: 'Zebrold AI', href: '/ai' },
+      { label: 'Zebrold Cloud', href: '/cloud' },
+      { label: 'Zebrold DeepMind', href: '/deepmind' },
+      { label: 'For Developers', href: '/developers' },
+      { label: 'Zebrold Labs', href: '/labs' },
+      { label: 'Research', href: '/research' },
     ],
   },
   {
     title: 'More about us',
     links: [
-      { label: 'Global impact', href: '#' },
-      { label: 'Human rights', href: '#' },
-      { label: 'Safety Center', href: '#' },
-      { label: 'Supplier responsibility', href: '#' },
-      { label: 'Transparency Center', href: '#' },
-      { label: 'Transparency Report', href: '#' },
+      { label: 'Global impact', href: '/global-impact' },
+      { label: 'Human rights', href: '/human-rights' },
+      { label: 'Safety Center', href: '/safety-center' },
+      { label: 'Supplier responsibility', href: '/supplier-responsibility' },
+      { label: 'Transparency Center', href: '/transparency-center' },
+      { label: 'Transparency Report', href: '/transparency-report' },
     ],
   },
 ];
