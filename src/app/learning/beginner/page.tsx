@@ -2,16 +2,54 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, BookOpen, FileText, Edit } from "lucide-react";
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const modules = [
-    { title: "Module 1: The Vision of ZebroldOS", description: "Understanding the why behind AI-integration." },
-    { title: "Module 2: Core Architecture", description: "A high-level look at the components of the OS." },
-    { title: "Module 3: The AI Engine", description: "How ZebroldOS learns and predicts." },
-    { title: "Module 4: Setting Up Your Dev Environment", description: "Tools and setup for building on ZebroldOS." },
-    { title: "Module 5: Your First 'Hello, World' App", description: "Basic application development." },
-    { title: "Module 6: Understanding the UI Kit", description: "Introduction to the native component library." },
-    { title: "Module 7: On-Device vs. Cloud AI", description: "Exploring the security and privacy model." },
-    { title: "Module 8: Course Review and Next Steps", description: "Preparing for the next level." },
+    { 
+        title: "Module 1: The Vision of ZebroldOS", 
+        description: "Understanding the why behind AI-integration.",
+        notes: "This module introduces the core philosophy of ZebroldOS. We explore how integrating AI at the operating system level creates a more intuitive, predictive, and efficient user experience. We'll cover the history of operating systems and the paradigm shift that on-device AI represents."
+    },
+    { 
+        title: "Module 2: Core Architecture", 
+        description: "A high-level look at the components of the OS.",
+        notes: "Discover the building blocks of ZebroldOS. This includes the kernel, the AI sub-system, the application framework, and the security layers. You'll gain a high-level understanding of how these components interact to create a seamless experience."
+    },
+    { 
+        title: "Module 3: The AI Engine", 
+        description: "How ZebroldOS learns and predicts.",
+        notes: "A deep dive into the heart of ZebroldOS. Learn about the neural networks, data models, and learning algorithms that power the AI engine. We discuss how the OS learns from user behavior in a privacy-preserving way to make predictions and suggestions."
+    },
+    { 
+        title: "Module 4: Setting Up Your Dev Environment", 
+        description: "Tools and setup for building on ZebroldOS.",
+        notes: "Get ready to build! This module guides you through installing the ZebroldOS SDK, configuring your editor, and setting up the emulator. We'll ensure your development environment is optimized for a smooth workflow."
+    },
+    { 
+        title: "Module 5: Your First 'Hello, World' App", 
+        description: "Basic application development.",
+        notes: "It's time to code. In this hands-on module, you will create your first simple application for ZebroldOS. We'll cover the basic project structure, the entry point of an application, and how to run it on the emulator."
+    },
+    { 
+        title: "Module 6: Understanding the UI Kit", 
+        description: "Introduction to the native component library.",
+        notes: "Learn how to build beautiful and responsive user interfaces with the native ZebroldOS UI kit. We'll cover common components like buttons, lists, and navigation elements, and how to style them to match the OS aesthetic."
+    },
+    { 
+        title: "Module 7: On-Device vs. Cloud AI", 
+        description: "Exploring the security and privacy model.",
+        notes: "Security is paramount. This module explains the hybrid AI model of ZebroldOS, detailing what processing happens on-device for privacy and speed, and what tasks are handled by the cloud. We'll discuss the benefits of this approach for user data protection."
+    },
+    { 
+        title: "Module 8: Course Review and Next Steps", 
+        description: "Preparing for the next level.",
+        notes: "In this final module, we'll review the key concepts covered in the course. We'll also provide a roadmap for your continued learning journey, pointing you to resources and the intermediate-level course to further develop your skills."
+    },
 ];
 
 export default function BeginnerCoursePage() {
@@ -31,18 +69,27 @@ export default function BeginnerCoursePage() {
                         <CardHeader>
                             <CardTitle>Course Modules</CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-6">
-                            {modules.map((module, index) => (
-                                <div key={index} className="flex items-start gap-4">
-                                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
-                                        {index + 1}
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold">{module.title}</h3>
-                                        <p className="text-sm text-muted-foreground">{module.description}</p>
-                                    </div>
-                                </div>
-                            ))}
+                        <CardContent>
+                             <Accordion type="single" collapsible className="w-full">
+                                {modules.map((module, index) => (
+                                    <AccordionItem value={`item-${index}`} key={module.title}>
+                                        <AccordionTrigger>
+                                            <div className="flex items-start gap-4 text-left">
+                                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                                                    {index + 1}
+                                                </div>
+                                                <div>
+                                                    <h3 className="font-semibold">{module.title}</h3>
+                                                    <p className="text-sm text-muted-foreground">{module.description}</p>
+                                                </div>
+                                            </div>
+                                        </AccordionTrigger>
+                                        <AccordionContent className="pl-16">
+                                            <p className="text-muted-foreground">{module.notes}</p>
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                ))}
+                            </Accordion>
                         </CardContent>
                     </Card>
                 </div>
