@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, BookOpen, FileText, Edit } from "lucide-react";
+import Link from 'next/link';
 import {
     Accordion,
     AccordionContent,
@@ -102,7 +103,9 @@ export default function BeginnerCoursePage() {
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <p className="text-muted-foreground">Access comprehensive notes, code samples, and supplemental resources for each module.</p>
-                            <Button variant="outline" className="w-full">Download Notes</Button>
+                            <Button variant="outline" className="w-full" asChild>
+                                <Link href="/learning/beginner/notes">Access Course Notes</Link>
+                            </Button>
                         </CardContent>
                     </Card>
                      <Card>
