@@ -29,28 +29,32 @@ const courses = [
         title: "Introduction to ZebroldOS",
         description: "Understand the core concepts, architecture, and philosophy behind the world's most advanced AI-integrated operating system.",
         modules: 8,
-        duration: "4 weeks"
+        duration: "4 weeks",
+        href: "/learning/beginner",
     },
     {
         level: "Intermediate",
         title: "Developing Applications for ZebroldOS Mobile",
         description: "A hands-on course on building responsive, AI-powered applications for the ZebroldOS mobile platform using our native SDK.",
         modules: 12,
-        duration: "8 weeks"
+        duration: "8 weeks",
+        href: "/learning/intermediate",
     },
     {
         level: "Advanced",
         title: "Advanced AI: Customizing the Zebrold Core",
         description: "Dive deep into the Zebrold AI core. Learn to create custom conversational agents, computer vision models, and automated workflows.",
         modules: 16,
-        duration: "12 weeks"
+        duration: "12 weeks",
+        href: "/learning/advanced",
     },
      {
         level: "Expert",
         title: "ZebroldOS for Automotive: System Integration",
         description: "A specialized course for engineers on integrating ZebroldOS into next-generation software-defined vehicles.",
         modules: 20,
-        duration: "16 weeks"
+        duration: "16 weeks",
+        href: "/learning/expert",
     }
 ]
 
@@ -99,19 +103,21 @@ export default function LearningPage() {
             </div>
             <div className="grid gap-8 md:grid-cols-2">
                 {courses.map((course) => (
-                    <Card key={course.title} className="flex flex-col">
-                        <CardHeader>
-                            <Badge variant="secondary" className="w-fit">{course.level}</Badge>
-                            <CardTitle className="mt-2">{course.title}</CardTitle>
-                            <CardDescription>{course.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="flex-grow flex flex-col justify-end">
-                            <div className="flex justify-between text-sm text-muted-foreground mt-4">
-                                <span>{course.modules} Modules</span>
-                                <span>{course.duration}</span>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <Link href={course.href} key={course.title} className="block group">
+                        <Card className="flex flex-col h-full transition-all duration-300 group-hover:border-primary group-hover:shadow-lg">
+                            <CardHeader>
+                                <Badge variant="secondary" className="w-fit">{course.level}</Badge>
+                                <CardTitle className="mt-2">{course.title}</CardTitle>
+                                <CardDescription>{course.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="flex-grow flex flex-col justify-end">
+                                <div className="flex justify-between text-sm text-muted-foreground mt-4">
+                                    <span>{course.modules} Modules</span>
+                                    <span>{course.duration}</span>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </Link>
                 ))}
             </div>
         </div>
