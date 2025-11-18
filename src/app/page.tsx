@@ -23,6 +23,7 @@ import {
   PenSquare,
   BookOpen,
   TrendingUp,
+  Atom,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -166,6 +167,26 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="w-full border-y bg-primary text-primary-foreground p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left">
+            <Atom className="h-16 w-16 text-primary-foreground/80" />
+            <div className="flex-1">
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
+                Coming Soon: Zebrold Quantum
+              </h2>
+              <p className="max-w-[700px] text-primary-foreground/80 md:text-lg">
+                We are pioneering the next leap in computation. Get ready to explore the future of quantum computing with Zebrold.
+              </p>
+            </div>
+            <Button asChild variant="secondary" size="lg">
+              <Link href="/quantum">Learn More</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
 
       <section className="w-full border-t p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
@@ -351,7 +372,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div id="download" className="w-full border-t bg-background p-6 md:p-10">
+      <div id="download" className="w-full border-t bg-muted/30 p-6 md:p-10">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
                 <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">Choose Your Platform</h2>

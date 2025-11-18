@@ -34,6 +34,7 @@ const footerSections = [
       { label: 'Zebrold AI', href: '/ai' },
       { label: 'Zebrold Cloud', href: '/cloud' },
       { label: 'Zebrold DeepMind', href: '/deepmind' },
+      { label: 'Zebrold Quantum', href: '/quantum' },
       { label: 'For Developers', href: '/developers' },
       { label: 'Zebrold Labs', href: '/labs' },
       { label: 'Research', href: '/research' },
