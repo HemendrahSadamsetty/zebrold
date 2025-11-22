@@ -104,7 +104,7 @@ export function CheckoutForm({ courseTitle, coursePrice, onPaymentSuccess }: Che
       <CardHeader>
         <CardTitle>Enroll in {courseTitle}</CardTitle>
         <CardDescription>
-          Complete your payment of ${coursePrice} to get instant access.
+          Complete your payment of ₹{coursePrice} to get instant access.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -170,7 +170,7 @@ export function CheckoutForm({ courseTitle, coursePrice, onPaymentSuccess }: Che
 
             <Button type="submit" className="w-full" size="lg" disabled={!stripe || isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {isLoading ? 'Processing...' : `Pay $${coursePrice}`}
+              {isLoading ? 'Processing...' : `Pay ₹${coursePrice}`}
             </Button>
           </form>
         </Form>
