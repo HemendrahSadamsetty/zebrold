@@ -1,7 +1,9 @@
 
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, BookOpen, FileText, Edit } from "lucide-react";
+import { CheckCircle, BookOpen, Edit } from "lucide-react";
 import Link from 'next/link';
 import {
     Accordion,
@@ -9,6 +11,19 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+import { CheckoutForm } from '@/components/CheckoutForm';
+import { useState } from 'react';
+
+// This is your test publishable key.
+const stripePromise = loadStripe('pk_test_51PbydDGP1sODfTtcYj6f3y4N4t5fH3c8d9e7f6a5b4c3d2e1f0g9h8i7j6k5l4m3n2o1');
+
 
 const modules = [
     { 
@@ -54,17 +69,26 @@ const modules = [
 ];
 
 export default function BeginnerCoursePage() {
+    const [isEnrolled, setIsEnrolled] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const coursePrice = 49; // Example price
+    const courseTitle = "Introduction to ZebroldOS";
+
+    const handlePaymentSuccess = () => {
+        setIsEnrolled(true);
+        setIsDialogOpen(false);
+    };
+
     return (
         <div className="container mx-auto max-w-5xl p-4 md:p-8 pt-24 md:pt-32">
             <div className="text-center mb-12">
-                <h1 className="text-5xl font-extralight tracking-tight">Introduction to ZebroldOS</h1>
+                <h1 className="text-5xl font-extralight tracking-tight">{courseTitle}</h1>
                 <p className="max-w-[700px] text-muted-foreground md:text-lg mx-auto mt-4">
                     Understand the core concepts, architecture, and philosophy behind the world's most advanced AI-integrated operating system.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Left Column - Modules */}
                 <div className="md:col-span-2">
                     <Card>
                         <CardHeader>
@@ -95,7 +119,6 @@ export default function BeginnerCoursePage() {
                     </Card>
                 </div>
 
-                {/* Right Column - Materials, Exam, Enrollment */}
                 <div className="space-y-8">
                     <Card>
                         <CardHeader>
@@ -114,7 +137,7 @@ export default function BeginnerCoursePage() {
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <p className="text-muted-foreground">Test your knowledge with a final exam to earn your certificate.</p>
-                             <Button variant="outline" className="w-full" disabled>Exam (Complete Modules First)</Button>
+                             <Button variant="outline" className="w-full" disabled={!isEnrolled}>Exam (Enroll First)</Button>
                         </CardContent>
                     </Card>
                      <Card className="bg-primary text-primary-foreground">
@@ -122,8 +145,25 @@ export default function BeginnerCoursePage() {
                             <CardTitle className="flex items-center gap-2"><CheckCircle className="h-5 w-5"/> Enroll Now</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="mb-4">Start your journey into the future of operating systems today.</p>
-                             <Button variant="secondary" className="w-full">Enroll in Course</Button>
+                            <p className="mb-4">Start your journey into the future of operating systems today for only ${coursePrice}.</p>
+                            {isEnrolled ? (
+                                <Button variant="secondary" className="w-full" disabled>Enrolled</Button>
+                            ) : (
+                                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                                    <DialogTrigger asChild>
+                                        <Button variant="secondary" className="w-full">Enroll in Course</Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="sm:max-w-[425px]">
+                                        <Elements stripe={stripePromise}>
+                                            <CheckoutForm 
+                                                courseTitle={courseTitle}
+                                                coursePrice={coursePrice}
+                                                onPaymentSuccess={handlePaymentSuccess} 
+                                            />
+                                        </Elements>
+                                    </DialogContent>
+                                </Dialog>
+                            )}
                         </CardContent>
                     </Card>
                 </div>
