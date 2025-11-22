@@ -145,7 +145,7 @@ export default function BeginnerCoursePage() {
                             <CardTitle className="flex items-center gap-2"><CheckCircle className="h-5 w-5"/> Enroll Now</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="mb-4">Start your journey into the future of operating systems today for only ${coursePrice}.</p>
+                            <p className="mb-4">Start your journey into artificial intelligence and machine learning for only ${coursePrice}.</p>
                             {isEnrolled ? (
                                 <Button variant="secondary" className="w-full" disabled>Enrolled</Button>
                             ) : (
