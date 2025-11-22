@@ -14,6 +14,8 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Image from 'next/image';
 import {
   CardElement,
   useStripe,
@@ -21,7 +23,7 @@ import {
 } from '@stripe/react-stripe-js';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, QrCode } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(1, 'Name is required.'),
@@ -39,6 +41,7 @@ export function CheckoutForm({ courseTitle, coursePrice, onPaymentSuccess }: Che
   const elements = useElements();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState('card');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,16 +52,19 @@ export function CheckoutForm({ courseTitle, coursePrice, onPaymentSuccess }: Che
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!stripe || !elements) {
-      console.error('Stripe.js has not yet loaded.');
-      return;
-    }
     setIsLoading(true);
 
-    const cardElement = elements.getElement(CardElement);
-    if (!cardElement) {
+    if (paymentMethod === 'card') {
+      if (!stripe || !elements) {
+        console.error('Stripe.js has not yet loaded.');
         setIsLoading(false);
         return;
+      }
+      const cardElement = elements.getElement(CardElement);
+      if (!cardElement) {
+          setIsLoading(false);
+          return;
+      }
     }
 
     // This is a mock payment flow.
@@ -130,12 +136,38 @@ export function CheckoutForm({ courseTitle, coursePrice, onPaymentSuccess }: Che
                 </FormItem>
               )}
             />
-            <FormItem>
-              <FormLabel>Card Details</FormLabel>
-              <div className="p-3 border rounded-md">
-                <CardElement options={cardElementOptions} />
-              </div>
-            </FormItem>
+            
+            <Tabs defaultValue="card" className="w-full" onValueChange={setPaymentMethod}>
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="card">Card</TabsTrigger>
+                    <TabsTrigger value="upi">UPI / QR Code</TabsTrigger>
+                </TabsList>
+                <TabsContent value="card">
+                     <FormItem className="mt-6">
+                        <FormLabel>Card Details</FormLabel>
+                        <div className="p-3 border rounded-md">
+                            <CardElement options={cardElementOptions} />
+                        </div>
+                    </FormItem>
+                </TabsContent>
+                <TabsContent value="upi">
+                    <div className="mt-6 flex flex-col items-center justify-center rounded-lg border p-6">
+                        <p className="text-sm text-muted-foreground mb-4">Scan the QR code with your UPI app</p>
+                        <div className="relative h-40 w-40 bg-muted flex items-center justify-center rounded-md">
+                            <QrCode className="h-20 w-20 text-muted-foreground/50" />
+                            {/* In a real app, you would generate a QR code image */}
+                             <Image 
+                                src="https://picsum.photos/seed/qr/200/200" 
+                                alt="Placeholder QR Code" 
+                                layout="fill" 
+                                className="opacity-20"
+                                data-ai-hint="qr code"
+                            />
+                        </div>
+                    </div>
+                </TabsContent>
+            </Tabs>
+
             <Button type="submit" className="w-full" size="lg" disabled={!stripe || isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isLoading ? 'Processing...' : `Pay $${coursePrice}`}
