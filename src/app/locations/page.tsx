@@ -37,9 +37,7 @@ const locationsByRegion = {
       }
   },
   'Latin America': {
-      offices: [
-        { name: 'Regional Office', city: 'São Paulo, Brazil', status: 'Opening Soon' },
-      ],
+      offices: [],
       image: {
         src: 'https://picsum.photos/seed/south-america/1200/600',
         hint: 'south america map',
