@@ -11,8 +11,8 @@ import { Separator } from '@/components/ui/separator';
 const locationsByRegion = {
   'Asia Pacific': {
     offices: [
-      { name: 'Head Office', city: 'Vishakapatnam, India' },
-      { name: 'Mobile Software', city: 'Seoul, South Korea' },
+      { name: 'Head Office', city: 'Vishakapatnam, India', status: 'Opening Soon' },
+      { name: 'Mobile Software', city: 'Seoul, South Korea', status: 'Opening Soon' },
     ],
     image: {
       src: 'https://picsum.photos/seed/asia/1200/600',
@@ -21,7 +21,7 @@ const locationsByRegion = {
   },
   'Europe': {
     offices: [
-      { name: 'Automobiles Main Branch', city: 'Frankfurt, Germany' },
+      { name: 'Automobiles Main Branch', city: 'Frankfurt, Germany', status: 'Opening Soon' },
     ],
     image: {
         src: 'https://picsum.photos/seed/europe/1200/600',
