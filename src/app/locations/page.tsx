@@ -13,6 +13,7 @@ const locationsByRegion = {
     offices: [
       { name: 'Headquarters', city: 'Vishakapatnam, India', status: 'Opening Soon' },
       { name: 'Mobile Software', city: 'Seoul, South Korea', status: 'Opening Soon' },
+      { name: 'Cloud Services', city: 'Tokyo, Japan', status: 'Opening Soon' },
     ],
     image: {
       src: 'https://picsum.photos/seed/asia/1200/600',
@@ -29,9 +30,7 @@ const locationsByRegion = {
     }
   },
   'North America': {
-      offices: [
-        { name: 'Cloud Services', city: 'Austin, USA', status: 'Opening Soon' },
-      ],
+      offices: [],
       image: {
         src: 'https://picsum.photos/seed/north-america/1200/600',
         hint: 'north america map',
