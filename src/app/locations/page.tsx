@@ -22,7 +22,7 @@ const locationsByRegion = {
   },
   'Europe': {
     offices: [
-      { name: 'Automobiles Main Branch', city: 'Frankfurt, Germany', status: 'Opening Soon' },
+      { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', status: 'Opening Soon' },
     ],
     image: {
         src: 'https://picsum.photos/seed/europe/1200/600',

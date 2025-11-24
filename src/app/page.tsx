@@ -134,7 +134,7 @@ const detailedFeatures = [
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Automobiles Main Branch',
+      title: 'Automotive Innovation Hub',
       address: 'Frankfurt, Germany',
     },
     {
