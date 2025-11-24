@@ -11,7 +11,7 @@ import { Separator } from '@/components/ui/separator';
 const locationsByRegion = {
   'Asia Pacific': {
     offices: [
-      { name: 'Head Office', city: 'Vishakapatnam, India', status: 'Opening Soon' },
+      { name: 'Headquarter', city: 'Vishakapatnam, India', status: 'Opening Soon' },
       { name: 'Mobile Software', city: 'Seoul, South Korea', status: 'Opening Soon' },
     ],
     image: {
