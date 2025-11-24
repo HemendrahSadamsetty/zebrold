@@ -30,7 +30,6 @@ const locationsByRegion = {
   },
   'North America': {
       offices: [
-        { name: 'AI Research Hub', city: 'Toronto, Canada', status: 'Opening Soon' },
         { name: 'Cloud Services', city: 'Austin, USA', status: 'Opening Soon' },
       ],
       image: {
