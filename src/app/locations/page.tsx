@@ -1,9 +1,11 @@
+
 'use client';
 
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
 
 const locationsByRegion = {
   'Asia Pacific': {
@@ -26,14 +28,19 @@ const locationsByRegion = {
     }
   },
   'North America': {
-      offices: [],
+      offices: [
+        { name: 'AI Research Hub', city: 'Toronto, Canada', status: 'Opening Soon' },
+        { name: 'Cloud Services', city: 'Austin, USA', status: 'Opening Soon' },
+      ],
       image: {
         src: 'https://picsum.photos/seed/north-america/1200/600',
         hint: 'north america map',
       }
   },
   'Latin America': {
-      offices: [],
+      offices: [
+        { name: 'Regional Office', city: 'São Paulo, Brazil', status: 'Opening Soon' },
+      ],
       image: {
         src: 'https://picsum.photos/seed/south-america/1200/600',
         hint: 'south america map',
@@ -94,7 +101,10 @@ export default function LocationsPage() {
                                 {activeRegionData.offices.length > 0 ? (
                                     activeRegionData.offices.map((loc) => (
                                         <div key={loc.name}>
-                                            <h3 className="font-semibold text-primary">{loc.name}</h3>
+                                            <div className="flex items-center gap-2">
+                                                <h3 className="font-semibold text-primary">{loc.name}</h3>
+                                                {loc.status && <Badge variant="secondary">{loc.status}</Badge>}
+                                            </div>
                                             <p className="text-muted-foreground">{loc.city}</p>
                                         </div>
                                     ))
