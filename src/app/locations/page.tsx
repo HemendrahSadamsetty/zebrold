@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 
 const locationsByRegion = {
   'Asia Pacific': {
@@ -57,6 +58,13 @@ const locationsByRegion = {
 
 type Region = keyof typeof locationsByRegion;
 
+const upcomingLocations = Object.entries(locationsByRegion).flatMap(([region, data]) => 
+    data.offices
+        .filter(office => office.status === 'Opening Soon')
+        .map(office => ({ ...office, region }))
+);
+
+
 export default function LocationsPage() {
   const [activeTab, setActiveTab] = useState<Region>('Asia Pacific');
 
@@ -75,7 +83,25 @@ export default function LocationsPage() {
             </p>
           </div>
 
-          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-4xl mx-auto mt-12">
+          {upcomingLocations.length > 0 && (
+            <div className="my-12 max-w-4xl mx-auto">
+                <h2 className="text-2xl font-light tracking-tight mb-2">Coming in mid-2026</h2>
+                <p className="text-muted-foreground mb-6">We are excited to announce our global expansion with new offices opening soon.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left">
+                    {upcomingLocations.map(loc => (
+                        <div key={loc.name} className="p-4 rounded-lg border">
+                             <h3 className="font-semibold text-primary">{loc.name}</h3>
+                             <p className="text-sm text-muted-foreground">{loc.city}</p>
+                             <p className="text-xs text-muted-foreground/80">{loc.region}</p>
+                        </div>
+                    ))}
+                </div>
+                 <Separator className="my-12" />
+            </div>
+          )}
+
+
+          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-4xl mx-auto">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-transparent p-0">
               {Object.keys(locationsByRegion).map((region) => (
                 <TabsTrigger key={region} value={region} className="text-muted-foreground data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
@@ -84,7 +110,7 @@ export default function LocationsPage() {
               ))}
             </TabsList>
             
-            <div className="mt-8 relative">
+            <div className="mt-8 relative h-96">
                 <Image
                     key={activeTab}
                     src={activeRegionData.image.src}
