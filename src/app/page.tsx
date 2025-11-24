@@ -129,7 +129,7 @@ const detailedFeatures = [
   const locations = [
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Headquarter',
+      title: 'Headquarters',
       address: 'Vishakapatnam, India',
     },
     {
