@@ -154,7 +154,7 @@ export default function Home() {
               The Future of Operating Systems is Here.
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
-              For artificial intelligence and quantum we use our own processing units.
+              Zebrold is setting a new global standard in technology with proprietary AI and quantum processing units, where innovation meets the future.
             </p>
             <div className="flex gap-4">
                 <Button asChild variant="outline">
