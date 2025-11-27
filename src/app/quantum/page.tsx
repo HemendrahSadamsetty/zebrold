@@ -238,15 +238,15 @@ const applications = [
 export default function QuantumPage() {
   return (
     <main className="flex flex-col">
-      <section className="flex w-full flex-col bg-white text-neutral-900 justify-center p-4 md:p-10 min-h-screen">
+      <section className="flex w-full flex-col items-center justify-center bg-white p-4 text-neutral-900 md:p-10 min-h-screen">
         <div className="relative z-10 container px-4 md:px-6">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl text-center">
             <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
               <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
                 Zebrold Pulsar: The Dawn of Quantum Advantage
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-neutral-600">
+            <p className="mt-4 max-w-xl mx-auto text-lg text-neutral-600">
               Unveiled at the Zebrold Quantum Developer Conference, our Pulsar processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
             </p>
             <Button asChild variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
