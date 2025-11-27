@@ -317,7 +317,7 @@ export default function QuantumPage() {
         </div>
       </section>
       
-      <section className="bg-teal-50/50 text-foreground py-20 md:py-24">
+      <section className="bg-white text-neutral-800 py-20 md:py-24">
         <div className="container mx-auto px-4 md:px-6 text-center">
             <h1 className="text-4xl md:text-5xl font-light tracking-tight text-neutral-800">
                 <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
