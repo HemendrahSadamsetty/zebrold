@@ -4,6 +4,119 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+const qpus = {
+  'Zebrold Crystal 54': {
+    description: 'Zebrold Crystal 54 is a 54-qubit QPU based on superconducting transmon qubits.',
+    features: [
+      '54 qubits with tunable couplers between the qubits',
+      'Square lattice with the highest connectivity available at this scale',
+      'Calibrated to support arbitrary X and Y rotations as the native single-qubit gate and CZ as the native two-qubit gate',
+      'The layout natively supports surface-code error-correction',
+    ],
+    benchmarks: [
+      'Supports full entanglement (across the QPU) - 25-qubit GHZ state with fidelity greater than 0.5',
+      'Quantum volume of 64',
+      'CLOPS (circuit layer operations per second) of 2550',
+      'Solves combinatorial optimisation problems with a Q-score of 24',
+      'median two-qubit gate fidelity 99.5%',
+      'maximum two-qubit gate fidelity up to 99.85%',
+    ],
+    diagram: () => {
+      const qubitPositions = [
+        // Manually map the positions from the image to a grid
+        { id: 54, x: 1, y: 0 }, { id: 53, x: 2, y: 0 }, { id: 46, x: 3, y: 0 }, { id: 45, x: 4, y: 0 }, { id: 38, x: 5, y: 0 }, { id: 39, x: 6, y: 0 },
+        { id: 52, x: 0, y: 1 }, { id: 51, x: 1, y: 1 }, { id: 47, x: 2, y: 1 }, { id: 44, x: 3, y: 1 }, { id: 37, x: 4, y: 1 }, { id: 32, x: 5, y: 1 }, { id: 31, x: 6, y: 1 }, { id: 24, x: 7, y: 1 },
+        { id: 49, x: 0, y: 2 }, { id: 50, x: 1, y: 2 }, { id: 48, x: 2, y: 2 }, { id: 43, x: 3, y: 2 }, { id: 40, x: 4, y: 2 }, { id: 33, x: 5, y: 2 }, { id: 28, x: 6, y: 2 }, { id: 23, x: 7, y: 2 },
+        { id: 42, x: 0, y: 3 }, { id: 41, x: 1, y: 3 }, { id: 43, x: 2, y: 3 }, { id: 4, x: 3, y: 3 }, { id: 27, x: 4, y: 3 }, { id: 20, x: 5, y: 3 }, { id: 21, x: 6, y: 3 }, { id: 22, x: 7, y: 3 },
+        { id: 35, x: 0, y: 4 }, { id: 34, x: 1, y: 4 }, { id: 25, x: 2, y: 4 }, { id: 26, x: 3, y: 4 }, { id: 19, x: 4, y: 4 }, { id: 14, x: 5, y: 4 }, { id: 15, x: 6, y: 4 }, { id: 16, x: 7, y: 4 },
+        { id: 30, x: 0, y: 5 }, { id: 29, x: 1, y: 5 }, { id: 18, x: 2, y: 5 }, { id: 17, x: 3, y: 5 }, { id: 12, x: 4, y: 5 }, { id: 13, x: 6, y: 5 },
+        { id: 22, x: 1, y: 6 }, { id: 11, x: 2, y: 6 }, { id: 10, x: 3, y: 6 }, { id: 9, x: 4, y: 6 }, { id: 8, x: 5, y: 6 },
+      ];
+
+      const scale = 40;
+      const qubitRadius = 10;
+      const offsetX = 30;
+      const offsetY = 30;
+      
+      const findPos = (id: number) => qubitPositions.find(p => p.id === id);
+      
+      const connections = qubitPositions.flatMap(q1 => {
+        const adjacent = qubitPositions.filter(q2 => 
+          (q1.x === q2.x && Math.abs(q1.y - q2.y) === 1) || 
+          (q1.y === q2.y && Math.abs(q1.x - q2.x) === 1)
+        );
+        return adjacent.map(q2 => [q1, q2]);
+      });
+
+      return (
+        <div className="flex flex-col items-center">
+            <svg width="350" height="320" viewBox="0 0 350 320">
+              {/* Draw couplers */}
+              {connections.map(([q1, q2], i) => (
+                <line
+                  key={`conn-${i}`}
+                  x1={q1.x * scale + offsetX}
+                  y1={q1.y * scale + offsetY}
+                  x2={q2.x * scale + offsetX}
+                  y2={q2.y * scale + offsetY}
+                  stroke="#a3a3a3"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 2"
+                />
+              ))}
+              {/* Draw qubits */}
+              {qubitPositions.map(({ id, x, y }) => (
+                <g key={id}>
+                  <circle
+                    cx={x * scale + offsetX}
+                    cy={y * scale + offsetY}
+                    r={qubitRadius}
+                    fill="#4f86f7"
+                  />
+                  <text
+                    x={x * scale + offsetX}
+                    y={y * scale + offsetY}
+                    textAnchor="middle"
+                    dy=".3em"
+                    fill="white"
+                    fontSize="8"
+                    fontWeight="bold"
+                  >
+                    {id}
+                  </text>
+                </g>
+              ))}
+            </svg>
+            <div className="flex items-center gap-6 mt-4">
+                <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded-full bg-[#4f86f7]"></div>
+                    <span className="text-sm">Qubit</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <svg width="20" height="16" viewBox="0 0 20 16"><line x1="2" y1="8" x2="18" y2="8" stroke="#a3a3a3" strokeWidth="2" strokeDasharray="4 2"></line></svg>
+                    <span className="text-sm">Coupler</span>
+                </div>
+            </div>
+        </div>
+      );
+    }
+  },
+  'Zebrold Crystal 20': {
+    description: 'Details for Zebrold Crystal 20 coming soon.',
+    features: [],
+    benchmarks: [],
+    diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Crystal 20 is not yet available.</p>,
+  },
+  'Zebrold Star 24': {
+    description: 'Details for Zebrold Star 24 coming soon.',
+    features: [],
+    benchmarks: [],
+    diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Star 24 is not yet available.</p>,
+  },
+};
+
 
 const features = [
   {
@@ -248,6 +361,57 @@ export default function QuantumPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white text-neutral-800 py-20 md:py-32">
+        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+          <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">
+            Available QPUs
+          </h2>
+          <p className="text-lg text-muted-foreground mb-12">(quantum processing units):</p>
+          
+          <Tabs defaultValue="Zebrold Crystal 54" className="w-full">
+            <TabsList className="mb-8 border-b-0 p-0 gap-8 bg-transparent">
+              {Object.keys(qpus).map(qpuName => (
+                <TabsTrigger key={qpuName} value={qpuName} className="p-0 text-lg data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none bg-transparent text-muted-foreground">
+                  {qpuName}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {Object.entries(qpus).map(([qpuName, qpuData]) => (
+              <TabsContent key={qpuName} value={qpuName}>
+                <div className="rounded-lg border bg-card text-card-foreground p-8 shadow-sm">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="flex justify-center items-center">
+                      {qpuData.diagram()}
+                    </div>
+                    <div className="space-y-6">
+                      <p className="text-lg">{qpuData.description}</p>
+                      
+                      {qpuData.features.length > 0 && (
+                        <div>
+                          <h3 className="font-semibold mb-2">Features</h3>
+                          <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                            {qpuData.features.map((feature, i) => <li key={i}>{feature}</li>)}
+                          </ul>
+                        </div>
+                      )}
+
+                      {qpuData.benchmarks.length > 0 && (
+                        <div>
+                          <h3 className="font-semibold mb-2">Benchmarking results</h3>
+                          <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                            {qpuData.benchmarks.map((benchmark, i) => <li key={i}>{benchmark}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+            ))}
+          </Tabs>
         </div>
       </section>
     </main>
