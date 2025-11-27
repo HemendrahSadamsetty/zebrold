@@ -13,7 +13,7 @@ const locationsByRegion = {
     offices: [
       { name: 'Headquarters & regional office', city: 'Vishakapatnam, India', status: 'Opening Soon' },
       { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', status: 'Opening Soon' },
-      { name: 'Cloud Services', city: 'Tokyo, Japan', status: 'Opening Soon' },
+      { name: 'Cloud Services', city: 'Melbourne, Australia', status: 'Opening Soon' },
     ],
     image: {
       src: 'https://picsum.photos/seed/asia/1200/600',
@@ -58,7 +58,7 @@ const upcomingLocations = [
     { name: 'Headquarters & regional office', city: 'Vishakapatnam, India', region: 'Asia Pacific' },
     { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', region: 'Asia Pacific' },
     { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', region: 'Europe' },
-    { name: 'Cloud Services', city: 'Tokyo, Japan', region: 'Asia Pacific' },
+    { name: 'Cloud Services', city: 'Melbourne, Australia', region: 'Asia Pacific' },
 ];
 
 
