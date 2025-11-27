@@ -139,7 +139,7 @@ const detailedFeatures = [
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Mobile Software',
+      title: 'Mobile Innovation Hub',
       address: 'Seoul, South Korea',
     },
   ];

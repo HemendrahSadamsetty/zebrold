@@ -12,7 +12,7 @@ const locationsByRegion = {
   'Asia Pacific': {
     offices: [
       { name: 'Headquarters & regional office', city: 'Vishakapatnam, India', status: 'Opening Soon' },
-      { name: 'Mobile Software', city: 'Seoul, South Korea', status: 'Opening Soon' },
+      { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', status: 'Opening Soon' },
       { name: 'Cloud Services', city: 'Tokyo, Japan', status: 'Opening Soon' },
     ],
     image: {
