@@ -10,11 +10,11 @@ export default function QuantumPage() {
       
       <div className="absolute top-0 left-0 right-0 h-2/3">
           <Image 
-              src="https://picsum.photos/seed/quantumcomputer/1920/1080"
+              src="https://picsum.photos/seed/quantumAI/1920/1080"
               alt="Zebrold Quantum Processor"
               fill
               className="object-cover opacity-30"
-              data-ai-hint="quantum computer"
+              data-ai-hint="quantum AI"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-neutral-900"></div>
       </div>
