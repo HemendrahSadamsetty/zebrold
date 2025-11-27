@@ -249,8 +249,10 @@ export default function QuantumPage() {
             <p className="mt-4 max-w-xl text-lg text-neutral-600">
               Unveiled at the Zebrold Quantum Developer Conference, our Pulsar processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
             </p>
-            <Button variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
-              Explore the Pulsar Architecture <ArrowRight className="ml-2 h-5 w-5" />
+            <Button asChild variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
+              <Link href="#">
+                Explore the Pulsar Architecture <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
           </div>
         </div>
@@ -268,10 +270,7 @@ export default function QuantumPage() {
             </div>
             <div>
               <p className="text-lg text-neutral-600 leading-relaxed">
-                Zebrold Quantum is making the world’s most powerful quantum computers available
-                to all. Our mission is to help the world get quantum ready. We deliver real
-                quantum computers to do work that matters, advancing science and driving business
-                value.
+                Zebrold Quantum is committed to democratizing access to the world’s most advanced quantum computers. Our mission is not just to build powerful hardware, but to cultivate a global ecosystem of developers, researchers, and industries prepared for the quantum future. We deliver tangible, real-world quantum systems engineered to tackle problems that matter—from accelerating scientific discovery to creating novel business value and solving humanity's most complex challenges.
               </p>
             </div>
           </div>
@@ -336,7 +335,9 @@ export default function QuantumPage() {
                 </span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-x-8 gap-y-12">
-                <h3 className="text-lg font-semibold text-neutral-800">Algorithms</h3>
+                <h3 className="text-lg font-semibold text-neutral-800">
+                    Algorithms
+                </h3>
                 <p className="text-neutral-600">A quantum algorithm is a set of instructions designed to be run on quantum computers. They harness fundamental principles of quantum mechanics, such as superposition- the ability of quantum bits (qubits) to exist in multiple states simultaneously- and entanglement, a phenomenon where qubits become interconnected so that the state of one instantly influences the state of another, even across distances. These properties enable quantum algorithms to outperform classical algorithms for specific problems, offering faster and more efficient solutions.</p>
 
                 <h3 className="text-lg font-semibold text-neutral-800">Applications</h3>
