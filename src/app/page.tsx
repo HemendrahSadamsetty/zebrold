@@ -154,7 +154,7 @@ export default function Home() {
               The Future of Operating Systems is Here.
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
-              ZebroldOS integrates artificial intelligence into every aspect of computing, making technology more intuitive and powerful than ever before.
+              For artificial intelligence and quantum we use our own processing units.
             </p>
             <div className="flex gap-4">
                 <Button asChild variant="outline">
