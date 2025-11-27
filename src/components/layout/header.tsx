@@ -8,19 +8,54 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, MapPin } from 'lucide-react';
+import { Menu, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
 
-const navLinks = [
-  { href: '/#about', label: 'About' },
-  { href: '/#download', label: 'Download' },
-  { href: '/locations', label: 'Locations' },
-  { href: '/learning', label: 'Learning' },
-  { href: '/experience', label: 'Share Experience' },
-  { href: '/apply', label: 'Apply for Jobs' },
-  { href: '/login', label: 'Login' },
-  { href: '/signup', label: 'Sign Up' },
+const navSections = [
+  {
+    title: 'About',
+    links: [
+      { href: '/#about', label: 'About Zebrold' },
+      { href: '/locations', label: 'Locations' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/investor-relations', label: 'Investor Relations' },
+      { href: '/press', label: 'Press' },
+    ],
+  },
+  {
+    title: 'Careers',
+    links: [
+      { href: '/apply', label: 'Apply for a Job' },
+      { href: '/experience', label: 'Share Your Experience' },
+    ],
+  },
+  {
+    title: 'Products',
+    links: [
+      { href: '/automobiles', label: 'Automobiles' },
+      { href: '/mobiles', label: 'Mobiles' },
+      { href: '/quantum', label: 'Quantum' },
+      { href: '/#download', label: 'Download' },
+    ],
+  },
+  {
+    title: 'Learning',
+    links: [
+      { href: '/learning', label: 'Learning Center' },
+      { href: '/learning/beginner', label: 'Beginner Course' },
+      { href: '/learning/intermediate', label: 'Intermediate Course' },
+    ],
+  },
+  {
+      title: 'Account',
+      links: [
+        { href: '/login', label: 'Login' },
+        { href: '/signup', label: 'Sign Up' },
+        { href: '/dashboard', label: 'Dashboard' },
+      ]
+  }
 ];
+
 
 export default function Header() {
   return (
@@ -53,17 +88,37 @@ export default function Header() {
                 Menu <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-sm bg-background/90 backdrop-blur-sm p-8">
-                <nav className="flex flex-col items-stretch justify-center gap-2 text-center h-full">
-                  {navLinks.map((link) => (
-                    <SheetClose key={link.href} asChild>
-                      <Link
-                        href={link.href}
-                        className="rounded-md border p-4 text-xl font-light tracking-tight text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        {link.label}
-                      </Link>
+            <SheetContent side="right" className="h-full w-full bg-background/95 backdrop-blur-sm p-8 md:p-16 overflow-y-auto">
+                <div className="flex justify-between items-start">
+                     <Link
+                        href="/"
+                        className="transition-colors hover:text-primary"
+                    >
+                        <span className="text-3xl font-medium tracking-tight">Zebrold</span>
+                    </Link>
+                    <SheetClose asChild>
+                        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
+                            <X className="h-6 w-6" />
+                        </Button>
                     </SheetClose>
+                </div>
+                <nav className="mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
+                  {navSections.map((section) => (
+                    <div key={section.title}>
+                        <h3 className="text-lg font-semibold text-muted-foreground mb-6">{section.title}</h3>
+                        <div className="flex flex-col gap-4 items-start">
+                            {section.links.map((link) => (
+                                <SheetClose key={link.href} asChild>
+                                <Link
+                                    href={link.href}
+                                    className="text-2xl font-light text-foreground transition-colors hover:text-primary"
+                                >
+                                    {link.label}
+                                </Link>
+                                </SheetClose>
+                            ))}
+                        </div>
+                    </div>
                   ))}
                 </nav>
             </SheetContent>
