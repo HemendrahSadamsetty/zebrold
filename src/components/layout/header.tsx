@@ -7,6 +7,7 @@ import {
   SheetTrigger,
   SheetClose,
 } from '@/components/ui/sheet';
+import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { Menu, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
@@ -88,8 +89,8 @@ export default function Header() {
                 Menu <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="h-full w-full bg-background/95 backdrop-blur-sm p-8 md:p-16 overflow-y-auto">
-                <div className="flex justify-between items-start">
+            <SheetContent side="right" className="h-full w-full bg-background/95 backdrop-blur-sm p-8 md:p-12 overflow-y-auto">
+                <div className="flex justify-between items-start mb-16">
                      <Link
                         href="/"
                         className="transition-colors hover:text-primary"
@@ -102,22 +103,24 @@ export default function Header() {
                         </Button>
                     </SheetClose>
                 </div>
-                <nav className="mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
+                <nav className="flex flex-col gap-8 max-w-2xl mx-auto">
                   {navSections.map((section) => (
-                    <div key={section.title}>
-                        <h3 className="text-lg font-semibold text-muted-foreground mb-6">{section.title}</h3>
-                        <div className="flex flex-col gap-4 items-start">
-                            {section.links.map((link) => (
-                                <SheetClose key={link.href} asChild>
-                                <Link
-                                    href={link.href}
-                                    className="text-2xl font-light text-foreground transition-colors hover:text-primary"
-                                >
-                                    {link.label}
-                                </Link>
-                                </SheetClose>
-                            ))}
-                        </div>
+                    <div key={section.title} className="flex flex-col gap-4">
+                      <h3 className="text-sm font-semibold uppercase text-muted-foreground tracking-wider">{section.title}</h3>
+                      <div className="flex flex-col items-stretch gap-2">
+                          {section.links.map((link) => (
+                              <SheetClose key={link.href} asChild>
+                              <Link
+                                  href={link.href}
+                                  className="flex items-center justify-between rounded-lg border p-4 text-xl font-light text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none"
+                              >
+                                  <span>{link.label}</span>
+                                  <span>→</span>
+                              </Link>
+                              </SheetClose>
+                          ))}
+                      </div>
+                      <Separator className="last-of-type:hidden" />
                     </div>
                   ))}
                 </nav>
