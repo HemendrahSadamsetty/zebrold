@@ -1,25 +1,8 @@
-
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Atom, BrainCircuit, ShieldCheck, AreaChart } from 'lucide-react';
-
-const features = [
-    {
-        icon: <BrainCircuit className="h-8 w-8 text-muted-foreground" />,
-        title: 'Unprecedented Computational Power',
-        description: 'Solving problems that are impossible for even the most powerful classical supercomputers, from drug discovery to materials science.',
-    },
-    {
-        icon: <ShieldCheck className="h-8 w-8 text-muted-foreground" />,
-        title: 'Quantum-Secured Communication',
-        description: 'Developing unbreachable communication networks based on the fundamental principles of quantum mechanics.',
-    },
-    {
-        icon: <AreaChart className="h-8 w-8 text-muted-foreground" />,
-        title: 'Complex System Simulation',
-        description: 'Accurately modeling complex financial markets, climate systems, and molecular interactions with unparalleled precision.',
-    },
-]
+import Image from 'next/image';
+import { Atom, ArrowRight } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function QuantumPage() {
   return (
@@ -27,8 +10,8 @@ export default function QuantumPage() {
       <section className="flex min-h-[calc(100vh-64px)] flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6">
-             <div className="p-4 bg-muted rounded-full">
-                <Atom className="h-12 w-12 text-primary" />
+            <div className="p-4 bg-muted rounded-full">
+              <Atom className="h-12 w-12 text-primary" />
             </div>
             <h1 className="text-5xl font-extralight tracking-tight sm:text-6xl md:text-7xl/none">
               Zebrold Quantum
@@ -40,37 +23,49 @@ export default function QuantumPage() {
         </div>
       </section>
 
-      <section className="w-full border-t bg-muted/30 p-6 md:p-10">
-        <div className="container mx-auto max-w-4xl text-center">
-            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
-                Redefining What's Possible
-            </h2>
-            <p className="mt-4 max-w-3xl text-muted-foreground mx-auto md:text-lg">
-                The principles of quantum mechanics offer the potential to unlock solutions to humanity's most complex challenges. At Zebrold, we are moving beyond theoretical research and building the hardware and software that will power this new world. Our mission is to democratize quantum computing, making its power accessible to researchers, businesses, and innovators everywhere.
-            </p>
-        </div>
-      </section>
+      <section className="w-full border-t p-6 md:p-10">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-      <section
-        className="flex w-full flex-col items-center border-t p-6 text-center md:p-10"
-      >
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center space-y-4">
-            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
-              Core Technologies in Development
-            </h2>
-            <p className="max-w-[700px] text-muted-foreground md:text-lg">
-              Our research is focused on creating tangible, world-changing features.
-            </p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <div key={feature.title} className="text-left flex flex-col gap-4 rounded-lg">
-                  {feature.icon}
-                  <h3 className="text-xl font-medium">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-              </div>
-            ))}
+            <Card className="lg:col-span-2 flex flex-col justify-between bg-muted/30">
+                <div className="p-8">
+                    <CardTitle className="text-3xl font-light mb-4">Hardware for the era of advantage</CardTitle>
+                    <div className="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p className="text-muted-foreground mb-6">
+                                Zebrold quantum computers leverage speed, scale, and quality to power scientific discovery. Their modular design enables integration with classical resources for quantum-centric demonstrations toward advantage.
+                            </p>
+                            <div className="flex items-center gap-4">
+                                <Button>Learn more <ArrowRight className="ml-2" /></Button>
+                                <Button variant="ghost">Get access <ArrowRight className="ml-2" /></Button>
+                            </div>
+                        </div>
+                        <div className="relative aspect-video">
+                             <Image 
+                                src="https://picsum.photos/seed/quantumchip/600/400"
+                                alt="Zebrold Quantum Chip"
+                                fill
+                                className="object-cover rounded-md"
+                                data-ai-hint="quantum chip"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </Card>
+
+            <Card className="bg-purple-100 flex flex-col justify-between dark:bg-purple-900/20">
+                <CardHeader>
+                    <CardTitle className="text-3xl font-light">Functions to support research</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground mb-6">
+                        Accelerate algorithm and application development with Qiskit Functions, a catalog of IBM and third-party services.
+                    </p>
+                    <Button variant="outline" className="w-full bg-transparent border-primary/50 hover:bg-primary/10">
+                        Explore the catalog <ArrowRight className="ml-2" />
+                    </Button>
+                </CardContent>
+            </Card>
           </div>
         </div>
       </section>
