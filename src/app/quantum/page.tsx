@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -136,29 +137,18 @@ const applications = [
 export default function QuantumPage() {
   return (
     <main className="flex flex-col">
-      <section className="flex w-full min-h-screen flex-col bg-gradient-to-b from-neutral-900 to-neutral-700 text-white justify-center p-4 md:p-10 relative overflow-hidden">
-        <div className="absolute inset-0 h-full w-full">
-          <Image
-            src="https://picsum.photos/seed/quantumAI/1800/1200"
-            alt="AI Quantum"
-            fill
-            className="object-cover"
-            data-ai-hint="abstract ai quantum"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/80 via-neutral-900/50 to-transparent"></div>
-        </div>
+      <section className="flex w-full min-h-screen flex-col bg-white text-neutral-900 justify-center p-4 md:p-10 relative overflow-hidden">
         <div className="relative z-10 container px-4 md:px-6">
           <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-100">
+            <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
               Zebrold Nighthawk: Now in flight for advantage
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-neutral-300">
+            <p className="mt-4 max-w-xl text-lg text-neutral-600">
               At the Zebrold Quantum Developer Conference, we unveiled Zebrold Quantum Nighthawk, a
               higher-connectivity quantum processor powering more complex algorithms, along with
               expanded software capabilities to accelerate the path to advantage.
             </p>
-            <Button variant="ghost" className="mt-8 text-lg text-white hover:bg-white/10 p-0 h-auto hover:text-white">
+            <Button variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
               View all announcements <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
