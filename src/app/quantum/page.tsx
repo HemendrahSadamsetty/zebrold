@@ -77,6 +77,61 @@ const features = [
   },
 ];
 
+const partners = [
+    { name: 'Partner 1', logo: 'https://picsum.photos/seed/p1/150/50' },
+    { name: 'Partner 2', logo: 'https://picsum.photos/seed/p2/150/50' },
+    { name: 'Partner 3', logo: 'https://picsum.photos/seed/p3/150/50' },
+    { name: 'Partner 4', logo: 'https://picsum.photos/seed/p4/150/50' },
+    { name: 'Partner 5', logo: 'https://picsum.photos/seed/p5/150/50' },
+    { name: 'Partner 6', logo: 'https://picsum.photos/seed/p6/150/50' },
+];
+
+const applications = [
+  {
+    title: 'Simulation',
+    description: "We are developing early solutions to genuine quantum applications like the simulation of molecules and materials, focusing on time evolution as well as ground state preparation tasks. By 2030 our system's breakthroughs in drug discovery, catalysts, and carbon capture are anticipated.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <circle cx="12" cy="12" r="3"></circle>
+        <circle cx="6" cy="6" r="1.5"></circle>
+        <circle cx="18" cy="18" r="1.5"></circle>
+        <circle cx="6" cy="18" r="1.5"></circle>
+        <circle cx="18" cy="6" r="1.5"></circle>
+        <path d="M13.5 12 l 3.5 -3.5"></path>
+        <path d="M10.5 12 l -3.5 3.5"></path>
+        <path d="M13.5 12 l 3.5 3.5"></path>
+        <path d="M10.5 12 l -3.5 -3.5"></path>
+      </svg>
+    ),
+  },
+  {
+    title: 'Optimization',
+    description: 'Quantum computing is also thought to be delivering advantage over classical computing in complex combinatorial optimization tasks. We develop quantum algorithms and investigate their potential for quantum optimization. Towards 2030 and beyond, we will tackle large-scale challenges in logistics, energy grid optimization, and telecom management.',
+    icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          <path d="M12 9v6m-3-3h6"></path>
+          <circle cx="12" cy="12" r="4" stroke="none" fill="currentColor" className="text-neutral-900"></circle>
+          <path d="M12 10.5v0a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5h-0a1.5 1.5 0 0 1-1.5-1.5v0a1.5 1.5 0 0 1 1.5-1.5h0Z" fill="white" stroke="none"></path>
+           <circle cx="7.5" cy="7.5" r="1" fill="currentColor"></circle>
+           <circle cx="16.5" cy="7.5" r="1" fill="currentColor"></circle>
+           <circle cx="7.5" cy="16.5" r="1" fill="currentColor"></circle>
+           <circle cx="16.5" cy="16.5" r="1" fill="currentColor"></circle>
+        </svg>
+    ),
+  },
+  {
+    title: 'AI & ML',
+    description: 'We are building early proof of concepts complementing classical machine learning models while drawing inspiration from random circuit sampling. We plan to scale up these quantum generative machine learning models with increasing level of error resilience. Withing the next 5 or so years, our aim is to enable advancements in bio-data generation, personalized medicine, market dynamics and smart cities.',
+    icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <rect x="4" y="4" width="16" height="12" rx="2" />
+            <path d="M8 20l4-4 4 4" />
+        </svg>
+    ),
+  },
+];
+
 
 export default function QuantumPage() {
   return (
@@ -168,6 +223,48 @@ export default function QuantumPage() {
                 How we make it happen <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+      
+      <section className="bg-teal-50/50 text-foreground py-20 md:py-24">
+        <div className="container mx-auto px-4 md:px-6 text-center">
+            <h1 className="text-4xl md:text-5xl font-light tracking-tight text-neutral-800">Applications &amp; Algorithms</h1>
+            <p className="mt-2 text-lg text-neutral-600">Revolutionizing Problem Solving Through Quantum Computing</p>
+        </div>
+      </section>
+      
+      <section className="bg-white text-neutral-800 py-20 md:py-24">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-neutral-800 mb-12">What are quantum algorithms &amp; applications?</h2>
+            <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-x-8 gap-y-12">
+                <h3 className="text-lg font-semibold text-teal-600">Algorithms</h3>
+                <p className="text-neutral-600">A quantum algorithm is a set of instructions designed to be run on quantum computers. They harness fundamental principles of quantum mechanics, such as superposition- the ability of quantum bits (qubits) to exist in multiple states simultaneously- and entanglement, a phenomenon where qubits become interconnected so that the state of one instantly influences the state of another, even across distances. These properties enable quantum algorithms to outperform classical algorithms for specific problems, offering faster and more efficient solutions.</p>
+
+                <h3 className="text-lg font-semibold text-teal-600">Applications</h3>
+                <div className="space-y-4 text-neutral-600">
+                    <p>Quantum applications are commercially relevant tasks that quantum computers could efficiently address, particularly problems that are currently challenging or infeasible for classical computers. These applications typically span problems in optimization, simulation, or quantum machine learning. Industries that may benefit significantly from quantum computing include finance, pharmaceuticals and life sciences, logistics and transportation, energy, and defense.</p>
+                    <p>Quantum-enhanced optimization algorithms can dramatically improve resource allocation and decision-making processes. Quantum simulations promise breakthroughs in chemical and materials research, accelerating drug discovery and novel material development. Quantum machine learning offers potential for significant advancements in generative tasks, predictive analytics, and complex data modeling, enhancing capabilities across various sectors.</p>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <section className="bg-neutral-900 text-white py-20 md:py-32">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-16 text-center">
+            Algorithms and applications at Zebrold
+          </h2>
+          <div className="space-y-16">
+            {applications.map((app) => (
+              <div key={app.title} className="grid grid-cols-1 md:grid-cols-[1fr_4fr] gap-8 items-start">
+                <div className="flex flex-col items-start md:items-center gap-4">
+                  {app.icon}
+                  <h3 className="text-2xl font-semibold tracking-tight">{app.title}</h3>
+                </div>
+                <p className="text-neutral-300 leading-relaxed">{app.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
