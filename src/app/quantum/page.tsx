@@ -1,94 +1,65 @@
 
 'use client';
 
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { ArrowRight, ChevronRight } from 'lucide-react';
-
-const sidebarNavLinks = [
-  { href: '#', label: 'Technology home' },
-  { href: '/quantum', label: 'Quantum computing' },
-  { href: '#', label: 'Cloud devices' },
-  { href: '#', label: 'Reservoir computing' },
-  { href: '#', label: 'Remote sensing' },
-  { href: '#', label: 'Imaging' },
-  { href: '#', label: 'Quantum cybersecurity' },
-];
 
 export default function QuantumPage() {
   return (
-    <div className="flex min-h-screen bg-white text-gray-900">
-      <aside className="w-64 flex-shrink-0 bg-white p-8 pt-24 border-r">
-        <h2 className="text-lg font-bold text-purple-800 mb-8">Technology</h2>
-        <nav>
-          <ul>
-            {sidebarNavLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className={`block py-2 text-sm ${
-                    link.href === '/quantum'
-                      ? 'bg-gray-100 font-semibold text-gray-900 rounded-md px-3'
-                      : 'text-gray-600 hover:text-gray-900 px-3'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
+    <main className="flex flex-col">
+      <section className="flex w-full min-h-screen flex-col bg-gradient-to-b from-neutral-900 to-neutral-700 text-white justify-center p-4 md:p-10 relative overflow-hidden">
+        <div className="absolute inset-0 h-full w-full">
+          <Image
+            src="https://picsum.photos/seed/quantumAI/1800/1200"
+            alt="AI Quantum"
+            fill
+            className="object-cover"
+            data-ai-hint="abstract ai quantum"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/80 via-neutral-900/50 to-transparent"></div>
+        </div>
+        <div className="relative z-10 container mx-auto px-4 md:px-6">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-100">
+              Zebrold Nighthawk: Now in flight for advantage
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-neutral-300">
+              At the Zebrold Quantum Developer Conference, we unveiled Zebrold Quantum Nighthawk, a
+              higher-connectivity quantum processor powering more complex algorithms, along with
+              expanded software capabilities to accelerate the path to advantage.
+            </p>
+            <Button variant="ghost" className="mt-8 text-lg text-white hover:bg-white/10 p-0 h-auto hover:text-white">
+              View all announcements <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
 
-      <main className="flex-1 p-8 md:p-16 pt-24">
-        <div className="max-w-4xl">
-          <h1 className="text-4xl font-bold mb-8">Technology</h1>
-
-          <div className="grid md:grid-cols-2 gap-16 items-start">
-            <div className="space-y-6">
-              <h2 className="text-2xl font-semibold">One technology, many applications</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Using quantum optics and nanophotonics to solve real world problems is a new and
-                emerging field with new applications constantly being discovered. We are exploring{' '}
-                <strong className="font-semibold text-gray-800">high performance computing</strong>,{' '}
-                <strong className="font-semibold text-gray-800">cybersecurity</strong>,{' '}
-                <strong className="font-semibold text-gray-800">imaging</strong>, and{' '}
-                <strong className="font-semibold text-gray-800">sensing</strong> all from this same
-                starting point.
-              </p>
-              <Button variant="outline" className="bg-gray-200 hover:bg-gray-300 text-gray-800 border-gray-300">
-                See the applications <ChevronRight className="ml-1 h-4 w-4" />
-              </Button>
+      <section className="bg-white text-neutral-800 py-20 md:py-32">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-tight">
+                Bringing{' '}
+                <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                  useful quantum computing
+                </span>{' '}
+                to the world
+              </h2>
             </div>
-
-            <div className="flex items-center justify-center">
-              <svg
-                width="250"
-                height="250"
-                viewBox="0 0 200 200"
-                className="text-gray-300"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                {/* Simplified server rack illustration */}
-                {[0, 1, 2].map((i) => (
-                    <g key={i} transform={`translate(${i * 20}, ${i * 10})`}>
-                        <rect x="30" y="20" width="100" height="150" rx="5" className="opacity-50" />
-                        {[...Array(6)].map((_, j) => (
-                            <g key={j}>
-                                <rect x="40" y={35 + j * 20} width="80" height="10" rx="2" />
-                                <circle cx="50" cy={40 + j * 20} r="2" fill="currentColor" className="text-gray-400" />
-                                <line x1="65" x2="110" y1={40 + j*20} y2={40+j*20} strokeWidth="2" className="stroke-current text-gray-400/50" />
-                            </g>
-                        ))}
-                    </g>
-                ))}
-              </svg>
+            <div>
+              <p className="text-lg text-neutral-600 leading-relaxed">
+                Zebrold Quantum is making the world’s most powerful quantum computers available
+                to all. Our mission is to help the world get quantum ready. We deliver real
+                quantum computers to do work that matters, advancing science and driving business
+                value.
+              </p>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
