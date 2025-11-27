@@ -1,7 +1,6 @@
 
 'use client';
 
-import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -78,15 +77,6 @@ const features = [
   },
 ];
 
-const partners = [
-    { name: 'Partner 1', logo: 'https://picsum.photos/seed/p1/150/50' },
-    { name: 'Partner 2', logo: 'https://picsum.photos/seed/p2/150/50' },
-    { name: 'Partner 3', logo: 'https://picsum.photos/seed/p3/150/50' },
-    { name: 'Partner 4', logo: 'https://picsum.photos/seed/p4/150/50' },
-    { name: 'Partner 5', logo: 'https://picsum.photos/seed/p5/150/50' },
-    { name: 'Partner 6', logo: 'https://picsum.photos/seed/p6/150/50' },
-];
-
 const applications = [
   {
     title: 'Simulation',
@@ -141,7 +131,9 @@ export default function QuantumPage() {
         <div className="relative z-10 container px-4 md:px-6">
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
-              Zebrold Nighthawk: Now in flight for advantage
+              <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                Zebrold Nighthawk: Now in flight for advantage
+              </span>
             </h1>
             <p className="mt-4 max-w-xl text-lg text-neutral-600">
               At the Zebrold Quantum Developer Conference, we unveiled Zebrold Quantum Nighthawk, a
