@@ -103,15 +103,15 @@ const qpus = {
   },
   'Zebrold Crystal 20': {
     description: 'The Zebrold Crystal 20 is a versatile, mid-scale QPU designed for algorithm testing and educational purposes. Further details will be released soon.',
-    features: [],
-    benchmarks: [],
-    diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Crystal 20 is not yet available.</p>,
+    features: ['20-qubit architecture', 'Optimized for educational use-cases', 'Full software stack support'],
+    benchmarks: ['Quantum Volume of 32', 'Expected CLOPS rate of ~1800'],
+    diagram: () => <p className="text-muted-foreground p-8">Diagram for Zebrold Crystal 20 is not yet available.</p>,
   },
   'Zebrold Star 24': {
     description: 'The Zebrold Star 24 features a unique star-shaped topology for specialized connectivity, aimed at exploring novel quantum error correction codes. More information is forthcoming.',
-    features: [],
-    benchmarks: [],
-    diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Star 24 is not yet available.</p>,
+    features: ['24-qubit star topology', 'Designed for error-correction research', 'High-fidelity gates'],
+    benchmarks: ['Tuned for long coherence times', 'Advanced measurement capabilities'],
+    diagram: () => <p className="text-muted-foreground p-8">Diagram for Zebrold Star 24 is not yet available.</p>,
   },
 };
 
@@ -238,21 +238,19 @@ const applications = [
 export default function QuantumPage() {
   return (
     <main className="flex flex-col">
-      <section className="flex w-full min-h-screen flex-col bg-white text-neutral-900 justify-center p-4 md:p-10 relative overflow-hidden">
+      <section className="flex w-full flex-col bg-white text-neutral-900 justify-center p-4 md:p-10 min-h-screen">
         <div className="relative z-10 container px-4 md:px-6">
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
               <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
-                Zebrold Nighthawk: Now in flight for advantage
+                Zebrold Nighthawk: The Dawn of Quantum Advantage
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-lg text-neutral-600">
-              At the Zebrold Quantum Developer Conference, we unveiled Zebrold Quantum Nighthawk, a
-              higher-connectivity quantum processor powering more complex algorithms, along with
-              expanded software capabilities to accelerate the path to advantage.
+              Unveiled at the Zebrold Quantum Developer Conference, our Nighthawk processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
             </p>
             <Button variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
-              View all announcements <ArrowRight className="ml-2 h-5 w-5" />
+              Explore the Nighthawk Architecture <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
         </div>
@@ -415,3 +413,5 @@ export default function QuantumPage() {
     </main>
   );
 }
+
+    
