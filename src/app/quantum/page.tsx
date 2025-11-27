@@ -243,14 +243,14 @@ export default function QuantumPage() {
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
               <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
-                Zebrold Nighthawk: The Dawn of Quantum Advantage
+                Zebrold Pulsar: The Dawn of Quantum Advantage
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-lg text-neutral-600">
-              Unveiled at the Zebrold Quantum Developer Conference, our Nighthawk processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
+              Unveiled at the Zebrold Quantum Developer Conference, our Pulsar processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
             </p>
             <Button variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
-              Explore the Nighthawk Architecture <ArrowRight className="ml-2 h-5 w-5" />
+              Explore the Pulsar Architecture <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
         </div>
