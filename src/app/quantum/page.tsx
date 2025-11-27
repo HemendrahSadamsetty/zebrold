@@ -3,52 +3,35 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function QuantumPage() {
   return (
-    <div className="flex w-full min-h-screen flex-col bg-muted/30 text-foreground items-center justify-center p-4 md:p-10">
-      <div className="container mx-auto max-w-7xl w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <Card className="lg:col-span-2 flex flex-col justify-between bg-background">
-              <div className="p-8">
-                  <CardTitle className="text-3xl font-light mb-4">Hardware for the era of advantage</CardTitle>
-                  <div className="grid md:grid-cols-2 gap-8 items-center">
-                      <div>
-                          <p className="text-muted-foreground mb-6">
-                              Zebrold quantum computers leverage speed, scale, and quality to power scientific discovery. Their modular design enables integration with classical resources for quantum-centric demonstrations toward advantage.
-                          </p>
-                          <div className="flex items-center gap-4">
-                              <Button>Learn more <ArrowRight className="ml-2" /></Button>
-                              <Button variant="ghost">Get access <ArrowRight className="ml-2" /></Button>
-                          </div>
-                      </div>
-                      <div className="relative aspect-video">
-                           <Image 
-                              src="https://picsum.photos/seed/quantumchip/600/400"
-                              alt="Zebrold Quantum Chip"
-                              fill
-                              className="object-cover rounded-md"
-                              data-ai-hint="quantum chip"
-                          />
-                      </div>
-                  </div>
-              </div>
-          </Card>
+    <div className="flex w-full min-h-screen flex-col bg-gradient-to-b from-neutral-900 to-neutral-700 text-white items-center justify-center p-4 md:p-10 relative overflow-hidden">
+      
+      <div className="absolute top-0 left-0 right-0 h-2/3">
+          <Image 
+              src="https://picsum.photos/seed/quantumprocessor/1920/1080"
+              alt="Zebrold Quantum Processor"
+              fill
+              className="object-cover opacity-30"
+              data-ai-hint="quantum processor dark"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-neutral-900"></div>
+      </div>
 
-          <Card className="bg-purple-100 flex flex-col justify-between dark:bg-purple-900/20">
-              <CardHeader>
-                  <CardTitle className="text-3xl font-light">Functions to support research</CardTitle>
-              </CardHeader>
-              <CardContent>
-                  <p className="text-muted-foreground mb-6">
-                      Accelerate algorithm and application development with Zebrold Functions, a catalog of Zebrold and third-party services.
-                  </p>
-                  <Button variant="outline" className="w-full bg-transparent border-primary/50 hover:bg-primary/10">
-                      Explore the catalog <ArrowRight className="ml-2" />
-                  </Button>
-              </CardContent>
-          </Card>
+      <div className="container mx-auto max-w-4xl w-full z-10 flex flex-col justify-center min-h-screen text-left px-4">
+        <div className="max-w-2xl">
+            <h1 className="text-5xl md:text-7xl font-extralight tracking-tight text-white/90 mb-6">
+                Zebrold Nighthawk: Now in flight for advantage
+            </h1>
+            <p className="text-lg md:text-xl text-white/70 mb-8 leading-relaxed">
+                At the Zebrold Quantum Developer Conference, we unveiled Zebrold Quantum Nighthawk, a higher-connectivity quantum processor powering more complex algorithms, along with expanded software capabilities to accelerate the path to advantage.
+            </p>
+            <Button asChild variant="secondary" size="lg" className="bg-white/90 text-black hover:bg-white">
+                <Link href="/blog">
+                    View all announcements <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+            </Button>
         </div>
       </div>
     </div>
