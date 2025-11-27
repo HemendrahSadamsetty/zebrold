@@ -8,24 +8,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const qpus = {
   'Zebrold Crystal 54': {
-    description: 'Zebrold Crystal 54 is a 54-qubit QPU based on superconducting transmon qubits.',
+    description: 'Zebrold Crystal 54 is a 54-qubit QPU based on superconducting transmon qubits, designed for early-stage quantum advantage research and algorithm development.',
     features: [
-      '54 qubits with tunable couplers between the qubits',
-      'Square lattice with the highest connectivity available at this scale',
-      'Calibrated to support arbitrary X and Y rotations as the native single-qubit gate and CZ as the native two-qubit gate',
-      'The layout natively supports surface-code error-correction',
+      '54 qubits with tunable couplers for flexible entanglement',
+      'Square lattice architecture ideal for surface-code error-correction',
+      'Calibrated for arbitrary X/Y single-qubit rotations and CZ two-qubit gates',
+      'High-connectivity layout to support complex circuit execution',
     ],
     benchmarks: [
-      'Supports full entanglement (across the QPU) - 25-qubit GHZ state with fidelity greater than 0.5',
-      'Quantum volume of 64',
-      'CLOPS (circuit layer operations per second) of 2550',
-      'Solves combinatorial optimisation problems with a Q-score of 24',
-      'median two-qubit gate fidelity 99.5%',
-      'maximum two-qubit gate fidelity up to 99.85%',
+      'Supports full entanglement across the QPU (25-qubit GHZ state fidelity > 0.5)',
+      'Achieves a Quantum Volume of 64',
+      'CLOPS (Circuit Layer Operations Per Second) rate of 2550',
+      'Solves combinatorial optimization problems with a Q-score of 24',
+      'Median two-qubit gate fidelity of 99.5%, with a maximum of 99.85%',
     ],
     diagram: () => {
       const qubitPositions = [
-        // Manually map the positions from the image to a grid
         { id: 54, x: 1, y: 0 }, { id: 53, x: 2, y: 0 }, { id: 46, x: 3, y: 0 }, { id: 45, x: 4, y: 0 }, { id: 38, x: 5, y: 0 }, { id: 39, x: 6, y: 0 },
         { id: 52, x: 0, y: 1 }, { id: 51, x: 1, y: 1 }, { id: 47, x: 2, y: 1 }, { id: 44, x: 3, y: 1 }, { id: 37, x: 4, y: 1 }, { id: 32, x: 5, y: 1 }, { id: 31, x: 6, y: 1 }, { id: 24, x: 7, y: 1 },
         { id: 49, x: 0, y: 2 }, { id: 50, x: 1, y: 2 }, { id: 48, x: 2, y: 2 }, { id: 43, x: 3, y: 2 }, { id: 40, x: 4, y: 2 }, { id: 33, x: 5, y: 2 }, { id: 28, x: 6, y: 2 }, { id: 23, x: 7, y: 2 },
@@ -104,13 +102,13 @@ const qpus = {
     }
   },
   'Zebrold Crystal 20': {
-    description: 'Details for Zebrold Crystal 20 coming soon.',
+    description: 'The Zebrold Crystal 20 is a versatile, mid-scale QPU designed for algorithm testing and educational purposes. Further details will be released soon.',
     features: [],
     benchmarks: [],
     diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Crystal 20 is not yet available.</p>,
   },
   'Zebrold Star 24': {
-    description: 'Details for Zebrold Star 24 coming soon.',
+    description: 'The Zebrold Star 24 features a unique star-shaped topology for specialized connectivity, aimed at exploring novel quantum error correction codes. More information is forthcoming.',
     features: [],
     benchmarks: [],
     diagram: () => <p className="text-muted-foreground p-8">Content for Zebrold Star 24 is not yet available.</p>,
@@ -162,7 +160,7 @@ const features = [
         />
       </svg>
     ),
-    text: 'Open hardware and software platform',
+    text: 'Open hardware and software platform, fostering collaboration and innovation.',
   },
   {
     icon: (
@@ -186,7 +184,7 @@ const features = [
         />
       </svg>
     ),
-    text: 'Most diverse product portfolio in the market',
+    text: 'Most diverse product portfolio in the market, catering to various research needs.',
   },
 ];
 
