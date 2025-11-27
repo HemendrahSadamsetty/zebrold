@@ -4,16 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
-const partners = [
-    { name: 'Bradesco', hint: 'Bradesco logo' },
-    { name: 'Cleveland Clinic', hint: 'Cleveland Clinic logo' },
-    { name: 'Crédit Mutuel', hint: 'Crédit Mutuel logo' },
-    { name: 'E.ON', hint: 'EON logo' },
-    { name: 'FreeYaMind CAMPUS', hint: 'FreeYaMind CAMPUS logo' },
-    { name: 'NERSC', hint: 'NERSC logo' },
-    { name: 'OAK RIDGE National Laboratory', hint: 'Oak Ridge National Laboratory logo' },
-];
-
 export default function QuantumPage() {
   return (
     <div className="w-full">
@@ -59,21 +49,6 @@ export default function QuantumPage() {
               <p className="text-lg">
                 Zebrold Quantum® is a full-stack quantum computing provider. Access the world's largest fleet of 100+ qubit quantum computers and performant Zebrold software tools with the Zebrold Quantum Platform.
               </p>
-            </div>
-          </div>
-          <div className="mt-20">
-            <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-              {partners.map((partner) => (
-                <div key={partner.name} className="relative h-12 w-36">
-                    <Image
-                        src={`https://picsum.photos/seed/${partner.name.replace(/\s+/g, '-')}/200/50`}
-                        alt={partner.name}
-                        fill
-                        className="object-contain"
-                        data-ai-hint={partner.hint}
-                    />
-                </div>
-              ))}
             </div>
           </div>
         </div>
