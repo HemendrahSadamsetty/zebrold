@@ -54,11 +54,12 @@ const locationsByRegion = {
 
 type Region = keyof typeof locationsByRegion;
 
-const upcomingLocations = Object.entries(locationsByRegion).flatMap(([region, data]) => 
-    data.offices
-        .filter(office => office.status === 'Opening Soon')
-        .map(office => ({ ...office, region }))
-);
+const upcomingLocations = [
+    { name: 'Headquarters & regional office', city: 'Vishakapatnam, India', region: 'Asia Pacific' },
+    { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', region: 'Asia Pacific' },
+    { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', region: 'Europe' },
+    { name: 'Cloud Services', city: 'Tokyo, Japan', region: 'Asia Pacific' },
+];
 
 
 export default function LocationsPage() {
