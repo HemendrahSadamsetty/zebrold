@@ -336,10 +336,10 @@ export default function QuantumPage() {
                 </span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-x-8 gap-y-12">
-                <h3 className="text-lg font-semibold text-teal-600">Algorithms</h3>
+                <h3 className="text-lg font-semibold text-neutral-800">Algorithms</h3>
                 <p className="text-neutral-600">A quantum algorithm is a set of instructions designed to be run on quantum computers. They harness fundamental principles of quantum mechanics, such as superposition- the ability of quantum bits (qubits) to exist in multiple states simultaneously- and entanglement, a phenomenon where qubits become interconnected so that the state of one instantly influences the state of another, even across distances. These properties enable quantum algorithms to outperform classical algorithms for specific problems, offering faster and more efficient solutions.</p>
 
-                <h3 className="text-lg font-semibold text-teal-600">Applications</h3>
+                <h3 className="text-lg font-semibold text-neutral-800">Applications</h3>
                 <div className="space-y-4 text-neutral-600">
                     <p>Quantum applications are commercially relevant tasks that quantum computers could efficiently address, particularly problems that are currently challenging or infeasible for classical computers. These applications typically span problems in optimization, simulation, or quantum machine learning. Industries that may benefit significantly from quantum computing include finance, pharmaceuticals and life sciences, logistics and transportation, energy, and defense.</p>
                     <p>Quantum-enhanced optimization algorithms can dramatically improve resource allocation and decision-making processes. Quantum simulations promise breakthroughs in chemical and materials research, accelerating drug discovery and novel material development. Quantum machine learning offers potential for significant advancements in generative tasks, predictive analytics, and complex data modeling, enhancing capabilities across various sectors.</p>
