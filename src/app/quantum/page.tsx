@@ -62,7 +62,6 @@ export default function QuantumPage() {
             </div>
           </div>
           <div className="mt-20">
-            <p className="text-center text-muted-foreground mb-8">Trusted by 300+ clients and partners</p>
             <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
               {partners.map((partner) => (
                 <div key={partner.name} className="relative h-12 w-36">
