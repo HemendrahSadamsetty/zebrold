@@ -239,7 +239,7 @@ export default function QuantumPage() {
   return (
     <main className="flex flex-col">
       <section className="flex w-full flex-col items-center justify-center bg-white p-4 text-neutral-900 md:p-10 min-h-screen">
-        <div className="relative z-10 container px-4 md:px-6">
+        <div className="relative z-10 container px-4 md:px-6 flex items-center justify-center">
           <div className="max-w-2xl text-center">
             <h1 className="text-4xl md:text-6xl font-light leading-tight tracking-tight text-neutral-800">
               <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
