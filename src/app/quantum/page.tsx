@@ -19,7 +19,7 @@ export default function QuantumPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-neutral-900"></div>
       </div>
 
-      <div className="container mx-auto max-w-4xl w-full z-10 flex flex-col justify-center min-h-screen text-left px-4">
+      <div className="container w-full z-10 flex flex-col justify-center min-h-screen text-left px-4">
         <div className="max-w-2xl">
             <h1 className="text-5xl md:text-7xl font-extralight tracking-tight text-white/90 mb-6">
                 Zebrold Nighthawk: Now in flight for advantage
