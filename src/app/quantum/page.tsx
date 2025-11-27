@@ -6,9 +6,9 @@ import { ArrowRight } from 'lucide-react';
 
 export default function QuantumPage() {
   return (
-    <div className="flex w-full min-h-screen flex-col bg-gradient-to-b from-neutral-900 to-neutral-700 text-white items-center justify-center p-4 md:p-10 relative overflow-hidden">
+    <div className="flex w-full min-h-screen flex-col bg-gradient-to-b from-neutral-900 to-neutral-700 text-white items-start justify-center p-4 md:p-10 relative overflow-hidden">
       
-      <div className="absolute top-0 left-0 right-0 h-2/3">
+      <div className="absolute inset-0">
           <Image 
               src="https://picsum.photos/seed/quantumAI/1920/1080"
               alt="Zebrold Quantum Processor"
@@ -16,7 +16,7 @@ export default function QuantumPage() {
               className="object-cover opacity-30"
               data-ai-hint="quantum AI"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-neutral-900"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-neutral-900 via-neutral-900/50 to-neutral-700"></div>
       </div>
 
       <div className="container w-full z-10 flex flex-col justify-center min-h-screen text-left px-4">
