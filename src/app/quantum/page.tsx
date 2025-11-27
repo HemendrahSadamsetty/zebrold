@@ -261,11 +261,9 @@ export default function QuantumPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-tight">
-                Bringing{' '}
                 <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
-                  useful quantum computing
-                </span>{' '}
-                to the world
+                  Bringing useful quantum computing to the world
+                </span>
               </h2>
             </div>
             <div>
@@ -285,8 +283,9 @@ export default function QuantumPage() {
           <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
             <div>
               <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-tight">
-                Why Zebrold{' '}
-                <span className="text-teal-500">quantum computers?</span>
+                <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                  Why Zebrold quantum computers?
+                </span>
               </h2>
             </div>
             <div>
@@ -320,14 +319,22 @@ export default function QuantumPage() {
       
       <section className="bg-teal-50/50 text-foreground py-20 md:py-24">
         <div className="container mx-auto px-4 md:px-6 text-center">
-            <h1 className="text-4xl md:text-5xl font-light tracking-tight text-neutral-800">Applications &amp; Algorithms</h1>
+            <h1 className="text-4xl md:text-5xl font-light tracking-tight text-neutral-800">
+                <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                    Applications & Algorithms
+                </span>
+            </h1>
             <p className="mt-2 text-lg text-neutral-600">Revolutionizing Problem Solving Through Quantum Computing</p>
         </div>
       </section>
       
       <section className="bg-white text-neutral-800 py-20 md:py-24">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-neutral-800 mb-12">What are quantum algorithms &amp; applications?</h2>
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-neutral-800 mb-12">
+                <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                    What are quantum algorithms & applications?
+                </span>
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-x-8 gap-y-12">
                 <h3 className="text-lg font-semibold text-teal-600">Algorithms</h3>
                 <p className="text-neutral-600">A quantum algorithm is a set of instructions designed to be run on quantum computers. They harness fundamental principles of quantum mechanics, such as superposition- the ability of quantum bits (qubits) to exist in multiple states simultaneously- and entanglement, a phenomenon where qubits become interconnected so that the state of one instantly influences the state of another, even across distances. These properties enable quantum algorithms to outperform classical algorithms for specific problems, offering faster and more efficient solutions.</p>
@@ -344,7 +351,9 @@ export default function QuantumPage() {
       <section className="bg-neutral-900 text-white py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-16 text-center">
-            Algorithms and applications at Zebrold
+            <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                Algorithms and applications at Zebrold
+            </span>
           </h2>
           <div className="space-y-16">
             {applications.map((app) => (
@@ -363,7 +372,9 @@ export default function QuantumPage() {
       <section className="bg-white text-neutral-800 py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl">
           <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">
-            Available QPUs
+            <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-transparent bg-clip-text">
+                Available QPUs
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground mb-12">(quantum processing units):</p>
           
@@ -413,5 +424,3 @@ export default function QuantumPage() {
     </main>
   );
 }
-
-    
