@@ -5,6 +5,8 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const qpus = {
   'Zebrold Crystal 54': {
@@ -249,6 +251,16 @@ export default function QuantumPage() {
             <p className="mt-4 max-w-xl mx-auto text-lg text-neutral-600">
               Unveiled at the Zebrold Quantum Developer Conference, our Pulsar processor represents a monumental leap forward. With its higher-connectivity architecture and advanced software stack, we are paving the way for practical quantum advantage.
             </p>
+            <div className="mt-8 relative w-full aspect-video max-w-lg mx-auto">
+                <Image
+                    src={placeholderImages.quantumChip.src}
+                    alt="Zebrold Zcry54 Quantum Chip"
+                    fill
+                    className="object-contain"
+                    data-ai-hint={placeholderImages.quantumChip.hint}
+                />
+            </div>
+            <p className="mt-2 text-sm text-neutral-500">The Zebrold Crystal 54 (Zcry54) Quantum Processor</p>
             <Button asChild variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
               <Link href="#">
                 Explore the Pulsar Architecture <ArrowRight className="ml-2 h-5 w-5" />
