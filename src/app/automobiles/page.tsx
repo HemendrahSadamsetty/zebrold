@@ -108,7 +108,7 @@ export default function AutomobilesPage() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
             <h1 className="text-5xl font-extralight tracking-tight sm:text-6xl md:text-7xl/none">
-              How the Next Generation of Vehicles Will Run on an AI-OS
+              How the Next Generation of Vehicles Will Run on a processor
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               The shift from hardware-centric cars to software-defined vehicles is here. Discover what it means for drivers, OEMs, and mobility startups.
