@@ -12,7 +12,6 @@ const locationsByRegion = {
   'Asia Pacific': {
     offices: [
       { name: 'Headquarters & regional office', city: 'Bangalore, India', status: 'Opening Soon' },
-      { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', status: 'Opening Soon' },
       { name: 'QPUs processing plant', city: 'Melbourne, Australia', status: 'Opening Soon' },
     ],
     image: {
@@ -56,7 +55,6 @@ type Region = keyof typeof locationsByRegion;
 
 const upcomingLocations = [
     { name: 'Headquarters & regional office', city: 'Bangalore, India', region: 'Asia Pacific' },
-    { name: 'Mobile Innovation Hub', city: 'Seoul, South Korea', region: 'Asia Pacific' },
     { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', region: 'Europe' },
     { name: 'QPUs processing plant', city: 'Melbourne, Australia', region: 'Asia Pacific' },
 ];
