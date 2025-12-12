@@ -14,7 +14,7 @@ const locationsByRegion = {
         hint: 'asia cityscape',
     },
     offices: [
-      { name: 'Headquarters & regional office', city: 'Bangalore, India', status: 'Opening Soon' },
+      { name: 'Headquarters & regional office', city: 'Bangalore, India' },
     ],
   },
   'Australia': {
@@ -23,7 +23,7 @@ const locationsByRegion = {
         hint: 'australia landmark',
     },
     offices: [
-      { name: 'QPUs processing plant', city: 'Sydney, Australia', status: 'Opening Soon' },
+      { name: 'QPUs processing plant', city: 'Sydney, Australia' },
     ],
   },
   'Europe': {
@@ -125,7 +125,7 @@ export default function LocationsPage() {
                              <h2 className="text-2xl font-semibold mb-4 text-left">{activeTab}</h2>
                             <div className="space-y-4 text-left">
                                 {activeRegionData.offices.length > 0 ? (
-                                    activeRegionData.offices.map((loc) => (
+                                    activeRegionData.offices.map((loc: any) => (
                                         <div key={loc.name}>
                                             <div className="flex items-center gap-2">
                                                 <h3 className="font-semibold text-primary">{loc.name}</h3>
