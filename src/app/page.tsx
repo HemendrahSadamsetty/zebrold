@@ -130,7 +130,7 @@ const detailedFeatures = [
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
       title: 'Headquarters & regional office',
-      address: 'Vishakapatnam, India',
+      address: 'Bangalore, India',
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
