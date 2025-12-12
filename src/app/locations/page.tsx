@@ -20,9 +20,7 @@ const locationsByRegion = {
     }
   },
   'Europe': {
-    offices: [
-      { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', status: 'Opening Soon' },
-    ],
+    offices: [],
     image: {
         src: 'https://picsum.photos/seed/europe/1200/600',
         hint: 'europe map',
@@ -55,7 +53,6 @@ type Region = keyof typeof locationsByRegion;
 
 const upcomingLocations = [
     { name: 'Headquarters & regional office', city: 'Bangalore, India', region: 'Asia Pacific' },
-    { name: 'Automotive Innovation Hub', city: 'Frankfurt, Germany', region: 'Europe' },
     { name: 'QPUs processing plant', city: 'Sydney, Australia', region: 'Asia Pacific' },
 ];
 
