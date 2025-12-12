@@ -90,21 +90,6 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <section className="w-full border-t p-6 md:p-10">
-        <div className="container px-4 md:px-6">
-             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
-                {cityDescriptions.map((city) => (
-                    <Card key={city.city} className="overflow-hidden">
-                        <CardContent className="p-6 text-left">
-                            <h3 className="text-xl font-semibold">{city.city}</h3>
-                            <p className="mt-2 text-muted-foreground">{city.description}</p>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-        </div>
-      </section>
-
       <section className="flex flex-col items-center p-6 text-center md:p-10 border-t">
         <div className="container px-4 md:px-6">
            <div className="flex flex-col items-center space-y-4">
@@ -158,6 +143,21 @@ export default function LocationsPage() {
                 </div>
             </div>
           </Tabs>
+        </div>
+      </section>
+
+      <section className="w-full border-t p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+                {cityDescriptions.map((city) => (
+                    <Card key={city.city} className="overflow-hidden">
+                        <CardContent className="p-6 text-left">
+                            <h3 className="text-xl font-semibold">{city.city}</h3>
+                            <p className="mt-2 text-muted-foreground">{city.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
         </div>
       </section>
     </div>
