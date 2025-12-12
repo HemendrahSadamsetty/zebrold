@@ -30,19 +30,19 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 
 const features = [
   {
-    icon: <BrainCircuit className="h-8 w-8 text-muted-foreground" />,
-    title: 'AI-Powered Interface',
-    description: 'Natural language commands and intelligent automation that learns from your behavior.',
+    icon: <Car className="h-8 w-8 text-muted-foreground" />,
+    title: 'Advanced Driver-Assistance',
+    description: 'Our chips power real-time sensor fusion for features like collision avoidance, lane-keeping, and adaptive cruise control.',
   },
   {
-    icon: <Eye className="h-8 w-8 text-muted-foreground" />,
-    title: 'Computer Vision',
-    description: 'Advanced visual recognition for content understanding and context-aware assistance.',
+    icon: <ShieldCheck className="h-8 w-8 text-muted-foreground" />,
+    title: 'In-Vehicle Security',
+    description: 'Hardware-level security modules protect against cyber threats and ensure the integrity of the vehicle\'s systems.',
   },
   {
-    icon: <MessageSquare className="h-8 w-8 text-muted-foreground" />,
-    title: 'Conversational AI',
-    description: 'Chat with your OS using natural language for any task or question.',
+    icon: <Zap className="h-8 w-8 text-muted-foreground" />,
+    title: 'Optimized Performance',
+    description: 'Efficiently manages power and processing for a smooth and responsive in-car infotainment and digital cockpit experience.',
   },
 ];
 
