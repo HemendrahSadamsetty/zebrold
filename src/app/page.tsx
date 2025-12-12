@@ -158,7 +158,7 @@ export default function Home() {
             </p>
             <div className="flex gap-4">
                 <Button asChild variant="outline">
-                    <Link href="/quantum">Quantum</Link>
+                    <Link href="/quantum">Quantum Processor</Link>
                 </Button>
                 <Button asChild variant="outline">
                     <Link href="/automobiles">Automobiles</Link>
