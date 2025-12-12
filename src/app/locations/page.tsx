@@ -83,25 +83,7 @@ export default function LocationsPage() {
             </p>
           </div>
 
-          {upcomingLocations.length > 0 && (
-            <div className="my-12 max-w-4xl mx-auto">
-                <h2 className="text-2xl font-light tracking-tight mb-2">Coming in mid-2026</h2>
-                <p className="text-muted-foreground mb-6">We are excited to announce our global expansion with new offices opening soon.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left">
-                    {upcomingLocations.map(loc => (
-                        <div key={loc.name} className="p-4 rounded-lg border">
-                             <h3 className="font-semibold text-primary">{loc.name}</h3>
-                             <p className="text-sm text-muted-foreground">{loc.city}</p>
-                             <p className="text-xs text-muted-foreground/80">{loc.region}</p>
-                        </div>
-                    ))}
-                </div>
-                 <Separator className="my-12" />
-            </div>
-          )}
-
-
-          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-5xl mx-auto">
+          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-5xl mx-auto mt-12">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-6 bg-transparent p-0">
               {Object.keys(locationsByRegion).map((region) => (
                 <TabsTrigger key={region} value={region} className="text-muted-foreground data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
