@@ -134,13 +134,8 @@ const detailedFeatures = [
     },
     {
       icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Automotive Innovation Hub',
-      address: 'Frankfurt, Germany',
-    },
-    {
-      icon: <MapPin className="h-8 w-8 text-muted-foreground" />,
-      title: 'Mobile Innovation Hub',
-      address: 'Seoul, South Korea',
+      title: 'QPUs processing plant',
+      address: 'Sydney, Australia',
     },
   ];
 
@@ -348,7 +343,7 @@ export default function Home() {
             <div className="max-w-3xl mx-auto">
                 <div className="space-y-4 text-center">
                     <p className="text-muted-foreground leading-relaxed">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Visakhapatnam, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Under the leadership of founder and CEO Hemendrah Kumar, Zebrold continues to push the boundaries of innovation. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
+                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Bangalore, India. The company rose to prominence during the early era of personal computing through its software innovations, and has since expanded into artificial intelligence and a wide range of advanced technology domains. Under the leadership of founder and CEO Hemendrah Kumar, Zebrold continues to push the boundaries of innovation. Widely regarded as a major force in the global tech industry, Zebrold stands among the largest software developers and remains one of the most valuable and recognizable technology brands worldwide.
                     </p>
                 </div>
             </div>
@@ -363,7 +358,7 @@ export default function Home() {
                 Innovating across borders. Our offices are centers of creativity and engineering excellence.
               </p>
           </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
             {locations.map((location) => (
               <div key={location.title} className="flex flex-col items-center gap-4 text-center">
                 {location.icon}
