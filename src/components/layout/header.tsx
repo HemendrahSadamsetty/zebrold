@@ -6,11 +6,14 @@ import {
   SheetContent,
   SheetTrigger,
   SheetClose,
+  SheetTitle,
+  SheetDescription,
 } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { Menu, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 
 const navSections = [
   {
@@ -90,6 +93,12 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="h-full w-full bg-background/95 backdrop-blur-sm p-8 md:p-12 overflow-y-auto">
+              <VisuallyHidden>
+                <SheetTitle>Main Navigation Menu</SheetTitle>
+                <SheetDescription>
+                  Navigate through the main sections of the Zebrold website.
+                </SheetDescription>
+              </VisuallyHidden>
                 <div className="flex justify-between items-start mb-16">
                      <Link
                         href="/"
