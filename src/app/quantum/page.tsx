@@ -260,7 +260,7 @@ export default function QuantumPage() {
                     data-ai-hint={placeholderImages.quantumChip.hint}
                 />
             </div>
-            <p className="mt-2 text-sm text-neutral-500">The Zebrold Crystal 54 (Zcry54) Quantum Processor</p>
+            <p className="mt-2 text-sm text-neutral-500">shot on Zcry54 processor</p>
             <Button asChild variant="ghost" className="mt-8 text-lg text-primary hover:bg-primary/10 p-0 h-auto hover:text-primary">
               <Link href="#">
                 Explore the Pulsar Architecture <ArrowRight className="ml-2 h-5 w-5" />
