@@ -138,7 +138,7 @@ export default function AutomobilesPage() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
-              Core AI-OS Capabilities
+              Core Zebrold processor Capabilities
             </h2>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               ZebroldOS for Automobiles leverages cutting-edge AI to make every drive safer, smarter, and more enjoyable.
