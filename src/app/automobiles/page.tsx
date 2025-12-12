@@ -11,6 +11,11 @@ import {
   Building,
   Users,
   TrendingUp,
+  Atom,
+  FlaskConical,
+  Factory,
+  BrainCircuit,
+  Lock,
 } from 'lucide-react';
 
 const features = [
@@ -73,6 +78,29 @@ const articleSections = [
   },
 ];
 
+const quantumImpacts = [
+    {
+        icon: <FlaskConical className="h-8 w-8 text-muted-foreground" />,
+        title: 'Materials Science & Battery Chemistry',
+        description: 'Quantum computers simulate molecular interactions to design next-gen batteries with higher energy density and discover new lightweight alloys for improved efficiency and safety.',
+    },
+    {
+        icon: <Factory className="h-8 w-8 text-muted-foreground" />,
+        title: 'Manufacturing & Supply Chain Optimization',
+        description: 'Quantum algorithms solve complex logistical puzzles, optimizing factory robot paths, production schedules, and global supply chain routes to increase efficiency and reduce costs.',
+    },
+    {
+        icon: <BrainCircuit className="h-8 w-8 text-muted-foreground" />,
+        title: 'Autonomous Driving & AI',
+        description: 'Quantum machine learning accelerates the training of AI models for autonomous systems, enhancing object detection, and enables large-scale traffic flow optimization to reduce congestion.',
+    },
+    {
+        icon: <Lock className="h-8 w-8 text-muted-foreground" />,
+        title: 'Quantum-Safe Cybersecurity',
+        description: 'As vehicles become more connected, we are developing post-quantum cryptography (PQC) to secure vehicle-to-everything (V2X) communications against future threats.',
+    },
+];
+
 export default function AutomobilesPage() {
   return (
     <div className="flex w-full flex-col bg-background text-foreground">
@@ -128,9 +156,37 @@ export default function AutomobilesPage() {
         </div>
       </section>
 
-      <section className="w-full border-t p-6 text-center md:p-10">
+      <section
+        id="quantum-impact"
+        className="flex w-full flex-col items-center border-t p-6 text-center md:p-10"
+      >
         <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-3xl space-y-4">
+          <div className="flex flex-col items-center space-y-4">
+            <div className='flex items-center gap-4 text-primary'>
+                <Atom className="h-10 w-10" />
+                <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl">
+                Quantum Computing's Impact on the Automotive Industry
+                </h2>
+            </div>
+            <p className="max-w-[900px] text-muted-foreground md:text-lg">
+              Quantum computing impacts the industry by providing cloud-based solutions to complex computational challenges in research, optimization, and AI. It does not run in-car entertainment or basic control functions, but powers the future of backend innovation.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {quantumImpacts.map((item) => (
+              <div key={item.title} className="text-left flex flex-col gap-4 rounded-lg">
+                  {item.icon}
+                  <h3 className="text-xl font-medium">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full border-t bg-muted/30 p-6 md:p-10">
+        <div className="container px-4 md:px-6">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
               Meeting the Challenge
             </h2>
