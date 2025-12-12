@@ -12,11 +12,19 @@ const locationsByRegion = {
   'Asia Pacific': {
     offices: [
       { name: 'Headquarters & regional office', city: 'Bangalore, India', status: 'Opening Soon' },
-      { name: 'QPUs processing plant', city: 'Sydney, Australia', status: 'Opening Soon' },
     ],
     image: {
       src: 'https://picsum.photos/seed/asia/1200/600',
       hint: 'asia map',
+    }
+  },
+  'Australia': {
+    offices: [
+      { name: 'QPUs processing plant', city: 'Sydney, Australia', status: 'Opening Soon' },
+    ],
+    image: {
+      src: 'https://picsum.photos/seed/australia/1200/600',
+      hint: 'australia map',
     }
   },
   'Europe': {
@@ -53,7 +61,7 @@ type Region = keyof typeof locationsByRegion;
 
 const upcomingLocations = [
     { name: 'Headquarters & regional office', city: 'Bangalore, India', region: 'Asia Pacific' },
-    { name: 'QPUs processing plant', city: 'Sydney, Australia', region: 'Asia Pacific' },
+    { name: 'QPUs processing plant', city: 'Sydney, Australia', region: 'Australia' },
 ];
 
 
@@ -93,8 +101,8 @@ export default function LocationsPage() {
           )}
 
 
-          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-4xl mx-auto">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-transparent p-0">
+          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Region)} className="w-full max-w-5xl mx-auto">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-6 bg-transparent p-0">
               {Object.keys(locationsByRegion).map((region) => (
                 <TabsTrigger key={region} value={region} className="text-muted-foreground data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
                   {region}
