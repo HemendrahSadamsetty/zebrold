@@ -2,10 +2,8 @@
 import { Button } from '@/components/ui/button';
 import {
   BrainCircuit,
-  Download,
   Eye,
   MessageSquare,
-  User,
   Monitor,
   Smartphone,
   Server,
@@ -15,9 +13,6 @@ import {
   Mic,
   BarChart,
   Workflow,
-  Linkedin,
-  Mail,
-  Bookmark,
   MapPin,
   Briefcase,
   PenSquare,
@@ -26,30 +21,8 @@ import {
   Atom,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
-const platforms = [
-  {
-    icon: <Monitor className="h-8 w-8 text-muted-foreground" />,
-    name: 'ZebroldOS Desktop',
-    version: 'v2.1.0',
-    size: '4.2GB',
-    href: '/download/desktop',
-  },
-  {
-    icon: <Smartphone className="h-8 w-8 text-muted-foreground" />,
-    name: 'ZebroldOS Mobile',
-    version: 'v2.1.0',
-    size: '1.8GB',
-    href: '/download/mobile',
-  },
-  {
-    icon: <Server className="h-8 w-8 text-muted-foreground" />,
-    name: 'ZebroldOS Server',
-    version: 'v2.1.0',
-    size: '2.9GB',
-    href: '/download/server',
-  },
-];
 
 const features = [
   {
@@ -138,6 +111,40 @@ const detailedFeatures = [
       address: 'Sydney, Australia',
     },
   ];
+  
+const qpus = [
+  {
+    name: 'Zebrold Crystal 54',
+    description: 'A 54-qubit QPU based on superconducting transmon qubits, designed for early-stage quantum advantage research and algorithm development.',
+    features: [
+      '54 qubits with tunable couplers',
+      'Square lattice for error-correction',
+      'High-connectivity layout',
+      'Quantum Volume of 64',
+    ],
+  },
+  {
+    name: 'Zebrold Crystal 20',
+    description: 'A versatile, mid-scale QPU designed for algorithm testing and educational purposes, with full software stack support.',
+    features: [
+      '20-qubit architecture',
+      'Optimized for educational use-cases',
+      'Quantum Volume of 32',
+      'Expected CLOPS rate of ~1800',
+    ],
+  },
+  {
+    name: 'Zebrold Star 24',
+    description: 'Features a unique star-shaped topology for specialized connectivity, aimed at exploring novel quantum error correction codes.',
+    features: [
+      '24-qubit star topology',
+      'Designed for error-correction research',
+      'High-fidelity gates',
+      'Tuned for long coherence times',
+    ],
+  },
+];
+
 
 export default function Home() {
   return (
@@ -374,15 +381,35 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4 text-center">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
-              The Future of Computation
+              Our Quantum Processing Units
             </h2>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               Our quantum processors are at the bleeding edge of technology. Discover how we're building the computers that will solve tomorrow's most complex problems.
             </p>
-            <Button asChild>
-              <Link href="/quantum">Learn About Our Quantum Chips</Link>
-            </Button>
           </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {qpus.map((qpu) => (
+              <Card key={qpu.name} className="flex flex-col">
+                <CardHeader>
+                  <CardTitle>{qpu.name}</CardTitle>
+                  <CardDescription>{qpu.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <h4 className="font-semibold mb-2 text-sm">Key Features:</h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    {qpu.features.map((feature, i) => (
+                      <li key={i}>{feature}</li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+           <div className="mt-12 text-center">
+              <Button asChild>
+                <Link href="/quantum">Learn More About Our QPUs</Link>
+              </Button>
+            </div>
         </div>
       </div>
 
