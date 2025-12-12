@@ -146,7 +146,7 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4">
             <h1 className="text-5xl font-extralight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl/none">
-              The future of quantum chips is here
+              Pioneering the Chips that Power Tomorrow’s Quantum Qorld.
             </h1>
             <p className="max-w-[700px] text-muted-foreground md:text-lg">
               Zebrold is setting a new global standard in technology with proprietary AI and quantum processing units, where innovation meets the future.
