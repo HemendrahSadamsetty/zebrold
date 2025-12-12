@@ -321,55 +321,26 @@ export default function Home() {
                         About Zebrold Corporation
                     </h2>
                     <p className="text-muted-foreground leading-relaxed">
-                        Zebrold Corporation is an Indian multinational technology conglomerate headquartered in Bangalore, India. Founded in 2024 by visionary entrepreneur Hemendrah Kumar, Zebrold began as an ambitious startup with a bold mission: to revolutionize how people interact with and benefit from cutting-edge technology.
+                        Founded in 2024 by visionary entrepreneur Hemendrah Kumar, Zebrold is an Indian multinational technology company on a mission to revolutionize how we interact with technology. What began as a small startup in Bangalore has quickly grown into a global force, driven by a belief that technology should be powerful, accessible, and transformative.
                     </p>
                 </div>
 
                 <div>
-                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Origins and Early Breakthroughs</h3>
+                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">From Startup to Global Player</h3>
                     <p className="text-muted-foreground leading-relaxed text-center">
-                        Zebrold’s first public breakthrough came with its innovative software platforms designed to enhance performance, user experience, and scalability. These early products—built on modern cloud-native architectures—garnered attention for their intuitive design, efficiency, and adaptability across industries. Within months of launching, these solutions were being adopted by enterprises seeking agile alternatives to legacy systems. The company’s commitment to quality and forward-looking vision helped it secure seed funding and strategic partnerships, catalyzing rapid growth during its formative year.
+                        Our first breakthrough came from innovative software platforms that set new standards for performance and user experience. As we matured, we expanded into the most challenging and promising fields in technology:
                     </p>
-                </div>
-
-                <div>
-                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Growth into Advanced Technology Domains</h3>
-                     <p className="text-muted-foreground leading-relaxed text-center mb-6">
-                        As Zebrold matured, it expanded beyond software development into a spectrum of advanced technology domains:
-                    </p>
-                    <ul className="space-y-4 text-muted-foreground list-disc list-inside">
-                        <li><strong>Artificial Intelligence & Machine Learning:</strong> Zebrold’s AI labs focus on ethical, scalable, and explainable AI systems that power intelligent automation, predictive analytics, and next-generation digital assistants.</li>
-                        <li><strong>Quantum Computing:</strong> Recognizing the transformative potential of quantum technologies, Zebrold established dedicated research units to develop quantum-ready software and hardware partnerships that advance computational frontiers.</li>
-                        <li><strong>Cybersecurity:</strong> With rising global threats, Zebrold built robust security frameworks and adaptive defenses tailored to modern digital ecosystems.</li>
-                        <li><strong>IoT and Edge Computing:</strong> By integrating edge compute solutions with connected devices, Zebrold helps businesses optimize data flows and responsiveness in real time.</li>
-                        <li><strong>Developer Ecosystem Tools:</strong> To foster innovation across the tech community, Zebrold releases SDKs, APIs, and tooling that empower developers to build faster, safer, and smarter.</li>
+                    <ul className="mt-6 space-y-4 text-muted-foreground list-disc list-inside text-center max-w-2xl mx-auto">
+                        <li><strong>Artificial Intelligence:</strong> We build ethical and scalable AI systems that power everything from predictive analytics to intelligent digital assistants.</li>
+                        <li><strong>Quantum Computing:</strong> We're at the forefront of the quantum revolution, developing the hardware and software to solve tomorrow's most complex problems.</li>
+                        <li><strong>Developer Tools:</strong> We empower the broader tech community with SDKs, APIs, and tools to build faster, safer, and smarter.</li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Leadership and Vision</h3>
+                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Our Vision</h3>
                     <p className="text-muted-foreground leading-relaxed text-center">
-                       Under the guidance of Founder and CEO Hemendrah Kumar, Zebrold has nurtured a culture of curiosity, collaboration, and excellence. Hemendrah’s leadership blends pragmatic business strategy with a futurist perspective—challenging conventions while anchoring decisions in user-centric outcomes. His commitment to ethical innovation and social responsibility has shaped Zebrold’s values, ensuring that growth goes hand-in-hand with community impact, sustainability, and global inclusivity.
-                    </p>
-                </div>
-
-                <div>
-                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Global Influence and Brand Identity</h3>
-                    <p className="text-muted-foreground leading-relaxed text-center mb-6">
-                        Despite its startup origins, Zebrold’s approach to innovation, strategic partnerships, and ecosystem engagement has propelled it onto the global technology stage. Today, the company is widely regarded as a major force in the global tech industry—recognized for:
-                    </p>
-                    <ul className="space-y-2 text-muted-foreground list-disc list-inside">
-                        <li>Cutting-edge software and platform solutions</li>
-                        <li>Research and contributions in AI and quantum computing</li>
-                        <li>Strategic collaborations with enterprises, research institutions, and governments</li>
-                        <li>A growing presence in major international markets</li>
-                    </ul>
-                </div>
-
-                 <div>
-                    <h3 className="text-2xl font-semibold tracking-tight mb-4 text-center">Looking Ahead</h3>
-                    <p className="text-muted-foreground leading-relaxed text-center">
-                        With a vision that extends well beyond current technology horizons, Zebrold continues to push boundaries—championing innovations that redefine computing, reimagine human-machine collaboration, and unlock new opportunities for individuals and organizations around the world.
+                       Under the guidance of Founder and CEO Hemendrah Kumar, we nurture a culture of curiosity, collaboration, and excellence. We believe in innovation that not only disrupts but also delivers measurable impact. Our commitment to ethical practices ensures that our growth goes hand-in-hand with a positive impact on our communities and the world.
                     </p>
                 </div>
             </div>
