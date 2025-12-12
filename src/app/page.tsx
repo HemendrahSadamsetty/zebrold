@@ -177,7 +177,7 @@ export default function Home() {
             <Atom className="h-16 w-16 text-primary-foreground/80" />
             <div className="flex-1">
               <h2 className="text-3xl font-light tracking-tighter sm:text-4xl">
-                Coming Soon: Zebrold Quantum
+                Zebrold Quantum
               </h2>
               <p className="max-w-[700px] text-primary-foreground/80 md:text-lg">
                 We are pioneering the next leap in computation. Get ready to explore the future of quantum computing with Zebrold.
