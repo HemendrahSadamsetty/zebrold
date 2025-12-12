@@ -9,25 +9,49 @@ import { Badge } from '@/components/ui/badge';
 
 const locationsByRegion = {
   'Asia Pacific': {
+    image: {
+        src: 'https://picsum.photos/seed/asia/600/400',
+        hint: 'asia cityscape',
+    },
     offices: [
       { name: 'Headquarters & regional office', city: 'Bangalore, India', status: 'Opening Soon' },
     ],
   },
   'Australia': {
+    image: {
+        src: 'https://picsum.photos/seed/australia/600/400',
+        hint: 'australia landmark',
+    },
     offices: [
       { name: 'QPUs processing plant', city: 'Sydney, Australia', status: 'Opening Soon' },
     ],
   },
   'Europe': {
+    image: {
+        src: 'https://picsum.photos/seed/europe/600/400',
+        hint: 'europe architecture',
+    },
     offices: [],
   },
   'North America': {
+    image: {
+        src: 'https://picsum.photos/seed/northamerica/600/400',
+        hint: 'america city',
+    },
       offices: [],
   },
   'Latin America': {
+    image: {
+        src: 'https://picsum.photos/seed/latinamerica/600/400',
+        hint: 'latin america',
+    },
       offices: [],
   },
   'Africa & Middle East': {
+    image: {
+        src: 'https://picsum.photos/seed/africa/600/400',
+        hint: 'africa landscape',
+    },
       offices: [],
   },
 };
@@ -101,8 +125,17 @@ export default function LocationsPage() {
             </TabsList>
             
             <div className="mt-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <Card className="md:col-span-1">
+                <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
+                    <Card className="md:col-span-1 overflow-hidden">
+                        <div className="relative h-56 w-full">
+                            <Image
+                                src={activeRegionData.image.src}
+                                alt={`${activeTab} region`}
+                                fill
+                                className="object-cover"
+                                data-ai-hint={activeRegionData.image.hint}
+                            />
+                        </div>
                         <CardContent className="p-6">
                              <h2 className="text-2xl font-semibold mb-4 text-left">{activeTab}</h2>
                             <div className="space-y-4 text-left">
