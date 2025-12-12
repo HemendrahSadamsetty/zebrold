@@ -19,6 +19,8 @@ import {
   BookOpen,
   TrendingUp,
   Atom,
+  Car,
+  Cpu,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -42,60 +44,24 @@ const features = [
   },
 ];
 
-const detailedFeatures = [
+const whatWeDoFeatures = [
     {
-      icon: <Mic className="h-6 w-6" />,
-      title: 'Voice & Language',
-      items: [
-        'Natural voice commands in 50+ languages',
-        'Real-time speech-to-text conversion',
-        'AI-powered language translation',
-      ],
+      icon: <Car className="h-8 w-8" />,
+      title: 'Automotive Technology',
+      description: "We are at the forefront of the software-defined vehicle revolution, providing the core operating system and AI capabilities that power next-generation driver assistance, intelligent infotainment, and enhanced vehicle security.",
+      href: "/automobiles"
     },
     {
-      icon: <FileText className="h-6 w-6" />,
-      title: 'Document Intelligence',
-      items: [
-        'Automatic document summarization',
-        'Content generation and editing',
-        'Smart file organization',
-      ],
+      icon: <Cpu className="h-8 w-8" />,
+      title: 'Quantum Processors',
+      description: "Our team designs and builds cutting-edge quantum processing units (QPUs). From materials science to complex optimization, our quantum computers are built to tackle problems previously thought unsolvable.",
+      href: "/quantum"
     },
     {
-      icon: <Image className="h-6 w-6" />,
-      title: 'Visual AI',
-      items: [
-        'Image recognition and tagging',
-        'Real-time object detection',
-        'AI-powered photo editing',
-      ],
-    },
-    {
-      icon: <Code className="h-6 w-6" />,
-      title: 'Development Tools',
-      items: [
-        'AI code completion and suggestions',
-        'Automated debugging assistance',
-        'Intelligent refactoring tools',
-      ],
-    },
-    {
-      icon: <BarChart className="h-6 w-6" />,
-      title: 'Analytics & Insights',
-      items: [
-        'Predictive system analytics',
-        'Usage pattern recognition',
-        'Performance optimization suggestions',
-      ],
-    },
-    {
-      icon: <Workflow className="h-6 w-6" />,
-      title: 'Smart Automation',
-      items: [
-        'Workflow automation creation',
-        'Task scheduling and management',
-        'Intelligent notifications',
-      ],
+      icon: <BrainCircuit className="h-8 w-8" />,
+      title: 'Integrated AI',
+      description: "Artificial intelligence is not just a feature; it's the foundation of everything we build. We integrate on-device AI to create intuitive, predictive, and secure experiences across all our platforms.",
+      href: "/ai"
     },
   ];
 
@@ -214,25 +180,28 @@ export default function Home() {
                 What We Do
                 </h2>
                 <p className="max-w-[700px] text-muted-foreground md:text-lg">
-                Explore the powerful AI capabilities built into the core of ZebroldOS.
+                We are a vertically integrated technology company, pioneering advancements in quantum computing, automotive systems, and artificial intelligence to build the platforms of tomorrow.
                 </p>
             </div>
-            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {detailedFeatures.map((feature) => (
-                    <div key={feature.title} className="text-center flex flex-col items-center gap-4">
-                        <div className="flex items-center gap-4">
-                            {feature.icon}
-                            <h3 className="text-lg font-medium">{feature.title}</h3>
-                        </div>
-                        <ul className="mt-2 space-y-2 text-muted-foreground text-sm">
-                            {feature.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                               - {item}
-                            </li>
-                            ))}
-                        </ul>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {whatWeDoFeatures.map((feature) => (
+                <Card key={feature.title} className="text-center flex flex-col">
+                  <CardHeader className="items-center">
+                    <div className="p-3 bg-muted rounded-full mb-2">
+                      {feature.icon}
                     </div>
-                ))}
+                    <CardTitle>{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                  <div className="p-6 pt-0">
+                    <Button asChild variant="outline">
+                      <Link href={feature.href}>Learn More</Link>
+                    </Button>
+                  </div>
+                </Card>
+              ))}
             </div>
         </div>
       </section>
